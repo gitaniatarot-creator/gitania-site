@@ -1,172 +1,197 @@
-/* Gitania · vista previa 3D: secuencia de imágenes controlada por el scroll (estilo página de producto). */
+/* Gitania · vista previa: UNA sola escena continua (cámara viajando por el cielo), dibujada como secuencia de cuadros ligada al scroll.
+   Sin filtros de desenfoque: lo único que cambia con el scroll es el cuadro, la opacidad y un pequeño desplazamiento del texto. */
 (function () {
   "use strict";
   var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
   var MOBILE = mq("(max-width: 760px)") || (mq("(pointer: coarse)") && Math.min(screen.width, screen.height) < 820);
   var REDUCE = mq("(prefers-reduced-motion: reduce)");
-  var SET = MOBILE ? { dir: "frames/m/", n: 60 } : { dir: "frames/d/", n: 96 };
-  var N = SET.n, imgs = new Array(N), ok = new Array(N);
+  var SET = MOBILE ? { dir: "seq/m/", nj: 100, ns: 80 } : { dir: "seq/d/", nj: 150, ns: 110 };
+  var NJ = SET.nj, NSF = SET.ns, N = NJ + NSF;
+  var imgs = new Array(N), ok = new Array(N), idle = new Array(8);
+  var QS = new URLSearchParams(location.search), FORCE = QS.get("live") === "force", NOLIVE = QS.get("live") === "off", NOLERP = QS.has("nolerp");
   var body = document.body, journey = document.getElementById("journey");
+  var glCanvas = document.getElementById("gl"), live = null, liveReady = false, liveScale = 1, dprCap = 2;
   var canvas = document.getElementById("seq"), ctx = canvas.getContext("2d", { alpha: false });
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   var fill = document.getElementById("progressFill"), pct = document.getElementById("loaderPct");
   var layers = [].slice.call(document.querySelectorAll(".layer"));
-  var G = window.GITANIA_FX = { progress: 0, scrollY: 0, mobile: MOBILE, reduce: REDUCE, canvas: canvas, version: 0 };
-  function url(i) { return SET.dir + "f" + ("00" + i).slice(-3) + ".webp"; }
+  function name(i) { return i < NJ ? "j" + ("00" + i).slice(-3) : "s" + ("00" + (i - NJ)).slice(-3); }
+  function url(i) { return SET.dir + name(i) + ".webp"; }
 
-  /* Orden de carga progresivo: primero el cuadro 0, luego una pasada gruesa y después el resto. */
-  var order = [], seen = {};
+  var order = [], seen = {}, total = 0, loaded = 0, coarse = 0, ready = false, dirty = true, framesStarted = false;
   function push(i) { if (i >= 0 && i < N && !seen[i]) { seen[i] = 1; order.push(i); } }
-  push(0);
-  if (REDUCE) { push(N - 1); } else { [12, 6, 3, 1].forEach(function (s) { for (var i = 0; i < N; i += s) push(i); }); push(N - 1); }
-  var total = order.length, loaded = 0, coarse = Math.min(total, MOBILE ? 11 : 14), ready = false;
-  function markReady() {
-    if (ready) return; ready = true;
-    body.classList.add("is-ready"); body.classList.remove("is-loading");
-    dirty = true;
+  function startFrames() {
+    if (framesStarted) return; framesStarted = true;
+    push(0);
+    if (REDUCE) { push(NJ - 1); for (var s = 0; s < 6; s++) push(NJ + Math.round((s + 0.85) / 6.5 * (NSF - 1))); }
+    else { [20, 10, 5, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) push(i); }); push(N - 1); }
+    total = order.length; coarse = Math.min(total, MOBILE ? 9 : 12);
+    for (var k = 0; k < (MOBILE ? 3 : 5); k++) loadNext();
+    setTimeout(markReady, 6000);
   }
+  function markReady() { if (ready) return; ready = true; body.classList.add("is-ready"); body.classList.remove("is-loading"); dirty = true; if (!live) loadIdle(); }
   function loadNext() {
     if (!order.length) return;
     var i = order.shift(), im = new Image();
     im.decoding = "async";
     im.onload = function () {
-      var done = function () { imgs[i] = im; ok[i] = 1; loaded++; if (pct) pct.textContent = Math.round(Math.min(1, loaded / coarse) * 100) + "%"; if (i === 0) { body.classList.add("seq-on"); dirty = true; } if (loaded >= coarse) markReady(); dirty = true; loadNext(); };
+      var done = function () { imgs[i] = im; ok[i] = 1; loaded++; if (pct) pct.textContent = Math.round(Math.min(1, loaded / coarse) * 100) + "%"; if (i === 0) body.classList.add("seq-on"); if (loaded >= coarse) markReady(); dirty = true; loadNext(); };
       if (im.decode) im.decode().then(done, done); else done();
     };
     im.onerror = function () { loaded++; loadNext(); };
     im.src = url(i);
   }
-  for (var k = 0; k < (MOBILE ? 4 : 6); k++) loadNext();
-  setTimeout(markReady, 6000); // nunca dejar el loader para siempre
+  function loadIdle() { if (REDUCE) return; for (var n = 1; n < 8; n++) (function (n) { var im = new Image(); im.decoding = "async"; im.onload = function () { idle[n] = im; }; im.src = SET.dir + "i" + n + ".webp"; })(n); }
 
   /* Lienzo */
-  var W = 0, H = 0, DPR = 1;
+  var W = 0, H = 0;
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.round(innerWidth * DPR); H = Math.round(innerHeight * DPR);
-    canvas.width = W; canvas.height = H; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; dirty = true; last = -1;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
+    canvas.width = W; canvas.height = H; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; dirty = true;
+    sizeLive();
+  }
+  function sizeLive() {
+    if (!live) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, dprCap) * liveScale;
+    live.resize(Math.max(2, Math.round(innerWidth * dpr)), Math.max(2, Math.round(innerHeight * dpr))); liveKey = "";
   }
   function nearest(i, dir) { for (var j = i; j >= 0 && j < N; j += dir) if (ok[j]) return j; return -1; }
   function cover(im, a) {
     var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
-    ctx.globalAlpha = a; ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.globalAlpha = a; ctx.drawImage(im, Math.round((W - dw) / 2), Math.round((H - dh) / 2), Math.round(dw), Math.round(dh));
   }
-  var last = -1, dirty = true, lastSvc = -1;
-  function draw(f) {
+  function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  var drawnKey = "";
+  function draw(f, idleIm) {
+    var key = f.toFixed(3) + (idleIm ? "i" : "") + W + "x" + H + loaded;
+    if (key === drawnKey) return; drawnKey = key;
+    if (idleIm) { ctx.globalAlpha = 1; cover(idleIm, 1); return; }
     var lo = Math.floor(f), hi = Math.min(N - 1, lo + 1), t = f - lo;
     var a = nearest(lo, -1), b = nearest(hi, 1);
     if (a < 0 && b < 0) return;
     if (a < 0) a = b; if (b < 0) b = a;
-    var span = b - a, w = span > 0 ? (f - a) / span : 0;
     ctx.globalAlpha = 1; cover(imgs[a], 1);
-    if (b !== a && w > 0.001) cover(imgs[b], w);
-    ctx.globalAlpha = 1; G.version++;
+    /* cuadro nítido; solo una mezcla corta justo en el punto medio entre dos cuadros vecinos */
+    var w = (b !== a && b === lo + 1 && a === lo) ? sstep(0.35, 0.65, t) : 0;
+    if (w > 0.002) cover(imgs[b], w);
+    ctx.globalAlpha = 1;
   }
 
   /* Scroll con suavizado (lerp) */
-  var target = 0, cur = 0, prevT = performance.now();
+  var target = 0, cur = 0, svcTarget = 0, svcCur = 0, endAll = 1, prevT = performance.now();
+  var services = document.getElementById("servicios"), svcEls = [].slice.call(document.querySelectorAll(".svc")), NS = svcEls.length;
+  var scrollY = 0;
   function readScroll() {
+    scrollY = window.scrollY || window.pageYOffset || 0;
     var max = Math.max(1, journey.offsetHeight - innerHeight);
-    G.scrollY = window.scrollY || window.pageYOffset || 0;
-    target = Math.min(1, Math.max(0, G.scrollY / max));
-    
+    target = Math.min(1, Math.max(0, scrollY / max));
+    var top = services.getBoundingClientRect().top + scrollY, span = Math.max(1, services.offsetHeight - innerHeight);
+    svcTarget = Math.min(1, Math.max(0, (scrollY - top) / span));
+    endAll = Math.max(1, top + span);
   }
-  function bell(p, a, b, c) {
-    if (p <= a || p >= c) return 0;
-    var x = p < b ? (p - a) / (b - a) : (c - p) / (c - b);
-    return x * x * (3 - 2 * x);
+  function sm(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
+  function bell(p, a, b, c) { if (p <= a || p >= c) return 0; return sm(p < b ? (p - a) / (b - a) : (c - p) / (c - b)); }
+  var base = { hero: 0, drip: 0, w1: -50, w2: -50 };
+  function opacityFor(k, p) {
+    if (k === "hero") return 1 - sm((p - 0.05) / 0.075);
+    if (k === "drip") return 1 - sm((p - 0.0) / 0.05);
+    if (k === "w1") return bell(p, 0.10, 0.19, 0.29);
+    return bell(p, 0.72, 0.84, 0.98);
   }
   function updateLayers(p) {
     for (var i = 0; i < layers.length; i++) {
-      var el = layers[i], a = +el.dataset.in, b = +el.dataset.peak, c = +el.dataset.out, d = +el.dataset.depth || 1;
-      var o = a < 0 ? (p <= b ? 1 : bell(p, b - 1, b, c)) : bell(p, a, b, c);
-      var rel = (p - b) / Math.max(0.01, c - b); // -1..1 aprox
-      var ty = -rel * 90 * d, sc = 1 + Math.max(-0.08, Math.min(0.16, rel * 0.07 * d));
-      if (REDUCE) { ty = 0; sc = 1; }
+      var el = layers[i], k = el.getAttribute("data-k"), o = opacityFor(k, p);
+      var ty = REDUCE ? 0 : (k === "hero" || k === "drip" ? -p * 160 : (k === "w1" ? -(p - 0.19) * 120 : -(p - 0.84) * 120));
       el.style.opacity = o.toFixed(3);
       el.style.visibility = o < 0.002 ? "hidden" : "visible";
-      el.style.transform = "translate3d(0," + (-50 + 0) + "%,0) translateY(" + ty.toFixed(1) + "px) scale(" + sc.toFixed(4) + ")";
-      el.style.filter = o < 0.98 && !REDUCE ? "blur(" + ((1 - o) * 6).toFixed(2) + "px)" : "none";
+      el.style.transform = "translate3d(0," + base[k] + "%,0) translateY(" + ty.toFixed(1) + "px)";
     }
-    G.heroO = layers.length ? +layers[0].style.opacity || 0 : 0;
-    var mo = 0; for (var q = 0; q < layers.length; q++) mo = Math.max(mo, +layers[q].style.opacity || 0);
-    G.layerO = mo;
-    if (fill) fill.style.transform = "scaleY(" + Math.min(1, G.scrollY / (endAll || 1)).toFixed(4) + ")";
+    if (fill) fill.style.transform = "scaleY(" + Math.min(1, scrollY / endAll).toFixed(4) + ")";
   }
-  /* ---- Servicios: una burbuja a la vez, ligada al scroll ---- */
-  var services = document.getElementById("servicios"), svcEls = [].slice.call(document.querySelectorAll(".svc")), NS = svcEls.length;
-  G.svcN = NS; G.svcO = new Array(NS).fill(0); G.svcA = new Array(NS).fill(0); G.svcL = new Array(NS).fill(0);
-  var svcCur = 0, svcTarget = 0, endAll = 1;
-  function sm(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
-  function readSvc() {
-    var top = services.getBoundingClientRect().top + G.scrollY, span = Math.max(1, services.offsetHeight - innerHeight);
-    svcTarget = Math.min(1, Math.max(0, (G.scrollY - top) / span));
-    endAll = Math.max(1, top + span);
-  }
+  /* Servicios: una burbuja a la vez, el texto aparece cuando la burbuja ya está abierta (mismo calendario que los cuadros) */
   function updateSvc(sp) {
     var x = sp * (NS + 0.5);
     for (var i = 0; i < NS; i++) {
       var u = x - i - 0.5, last = i === NS - 1;
-      var a = sm((u + 0.4) / 0.55), l = last ? 0 : sm((u - 0.52) / 0.48);
-      G.svcA[i] = a; G.svcL[i] = l;
       var tIn = sm((u - 0.04) / 0.2), tOut = last ? 0 : sm((u - 0.5) / 0.2), o = tIn * (1 - tOut);
       var el = svcEls[i];
       el.style.opacity = o.toFixed(3);
       el.style.visibility = o < 0.003 ? "hidden" : "visible";
       el.style.pointerEvents = o > 0.6 ? "auto" : "none";
-      var ty = REDUCE ? 0 : (1 - tIn) * 34 - tOut * 26;
-      el.style.transform = "translate(-50%," + ty.toFixed(1) + "px)";
-      el.style.filter = REDUCE || o > 0.98 ? "none" : "blur(" + ((1 - o) * 5).toFixed(2) + "px)";
-      G.svcO[i] = o;
+      el.style.transform = "translate(-50%," + (REDUCE ? 0 : ((1 - tIn) * 28 - tOut * 22)).toFixed(1) + "px)";
     }
   }
-  function frameFor(p) {
-    if (!REDUCE) return p * (N - 1);
-    return p < 0.7 ? 0 : N - 1; // movimiento reducido: solo dos cuadros fijos
+  function frameFor(p, sp) {
+    if (REDUCE) {
+      if (sp > 0.001) { var x = Math.min(NS - 0.15, Math.floor(sp * (NS + 0.5)) + 0.85); return NJ + x / 6.5 * (NSF - 1); }
+      return p < 0.7 ? 0 : NJ - 1;
+    }
+    if (sp > 0.0005) return NJ + sp * (NSF - 1);
+    return p * (NJ - 1);
+  }
+  /* Parpadeo en reposo: 7 cuadros extra del cuadro inicial (mismo rostro recortado), cada pocos segundos si está quieta */
+  var idleIm = null, idleFi = 0, idleBusy = false, liveKey = "", emaDt = 16, nSlow = 0, nFast = 0, lastLiveT = 0, lastRender = 0;
+  if (!REDUCE) setInterval(function () {
+    if (idleBusy || scrollY > 30 || document.hidden || !ready) return;
+    if (!live) for (var n = 1; n < 8; n++) if (!idle[n]) return;
+    idleBusy = true; var seq = [1, 2, 3, 4, 5, 6, 7, 0];
+    seq.forEach(function (f, n) { setTimeout(function () { idleIm = (f && !live) ? idle[f] : null; idleFi = f; dirty = true; drawnKey = ""; if (n === seq.length - 1) idleBusy = false; }, n * 60); });
+  }, 4200);
+  var lastP = -1, lastS = -1;
+  function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function liveState(now) {
+    var q = cur, x = -1, sp = svcCur;
+    if (REDUCE) {
+      if (sp > 0.001) { x = Math.min(NS - 0.15, Math.floor(sp * (NS + 0.5)) + 0.85); q = 1; } else q = cur < 0.7 ? 0 : 1;
+    } else if (sp > 0.0005) { x = sp * (NS + 0.5); q = 1; }
+    var fi = 0;
+    if (x < 0 && q < 0.17 && !REDUCE) { var ph = (q / 0.07) % 1; fi = q < 0.002 ? idleFi : Math.floor(ph * 8); }
+    var fx = 0, fy = 0;
+    if (!REDUCE && x < 0 && q < 0.3) { var fw = 1 - sstep(0.12, 0.3, q); fy = 0.007 * Math.sin(now / 1300) * fw; fx = 0.003 * Math.sin(now / 1900 + 1) * fw; }
+    return { q: q, x: x, fi: fi, fx: fx, fy: fy };
+  }
+  function renderLive(now) {
+    var S = liveState(now), key = S.q.toFixed(5) + "|" + S.x.toFixed(5) + "|" + S.fi + "|" + S.fx.toFixed(4) + S.fy.toFixed(4);
+    if (key === liveKey) { lastLiveT = 0; return; }
+    if (S.fx !== 0 && now - lastRender < 30) return; // en reposo con flotado: ~30 cuadros/s
+    liveKey = key; lastRender = now; live.render(S);
+    if (!FORCE && lastLiveT) { /* adaptar resolución: medimos el tiempo entre cuadros consecutivos */
+      var d = now - lastLiveT; if (d < 250) { emaDt += (d - emaDt) * 0.15; }
+      if (emaDt > 34) { nSlow++; nFast = 0; } else if (emaDt < 19) { nFast++; nSlow = 0; } else { nSlow = nFast = 0; }
+      if (nSlow > 24) { nSlow = 0; if (liveScale > 0.56) { liveScale = Math.max(0.55, liveScale * 0.82); sizeLive(); } else if (emaDt > 70) { toSequence(); } }
+      else if (nFast > 150 && liveScale < 1) { nFast = 0; liveScale = Math.min(1, liveScale * 1.12); sizeLive(); }
+    }
+    lastLiveT = now;
+  }
+  function toSequence() {
+    if (!live) return; live.lose(); live = null; body.classList.remove("live-on"); startFrames(); dirty = true; drawnKey = "";
   }
   function tick(now) {
     var dt = Math.min(64, now - prevT) / 16.667; prevT = now;
     readScroll();
-    var k = REDUCE ? 1 : 1 - Math.pow(1 - 0.085, dt);
-    cur += (target - cur) * k;
-    if (Math.abs(target - cur) < 0.00005) cur = target;
-    G.progress = cur;
-    readSvc(); svcCur += (svcTarget - svcCur) * k; if (Math.abs(svcTarget - svcCur) < 0.00005) svcCur = svcTarget;
-    var svcChanged = Math.abs(svcCur - lastSvc) > 0.00005;
-    if (svcChanged) { updateSvc(svcCur); lastSvc = svcCur; }
-    G.svc = svcCur;
-    var f = frameFor(cur);
-    if (dirty || Math.abs(f - last) > 0.002) { draw(f); last = f; dirty = false; updateLayers(cur); }
+    var kk = (REDUCE || NOLERP) ? 1 : 1 - Math.pow(1 - 0.12, dt);
+    cur += (target - cur) * kk; if (Math.abs(target - cur) < 0.00005) cur = target;
+    svcCur += (svcTarget - svcCur) * kk; if (Math.abs(svcTarget - svcCur) < 0.00005) svcCur = svcTarget;
+    if (Math.abs(cur - lastP) > 0.00002 || dirty) { updateLayers(cur); lastP = cur; }
+    if (Math.abs(svcCur - lastS) > 0.00002 || dirty) { updateSvc(svcCur); lastS = svcCur; }
+    if (live) { if (liveReady) renderLive(now); }
+    else {
+      var f = frameFor(cur, svcCur);
+      var useIdle = idleIm && cur < 0.002 && svcCur < 0.001 ? idleIm : null;
+      draw(f, useIdle);
+    }
+    dirty = false;
     requestAnimationFrame(tick);
   }
   addEventListener("resize", resize);
-  resize(); readScroll(); cur = target; updateLayers(cur);
+  if (!NOLIVE && window.GT_LIVE_INIT && glCanvas) {
+    live = window.GT_LIVE_INIT(glCanvas, {
+      faceUrl: "face-atlas.webp", iconsUrl: "icons-atlas.webp",
+      onready: function () { liveReady = true; sizeLive(); body.classList.add("live-on"); markReady(); dirty = true; },
+      onerror: function () { toSequence(); }
+    });
+  }
+  if (!live) startFrames(); else setTimeout(function () { if (!liveReady) { toSequence(); } }, 8000);
+  resize(); readScroll(); cur = target; svcCur = svcTarget; updateLayers(cur); updateSvc(svcCur);
   requestAnimationFrame(tick);
-
-  /* ---- Rostro parpadeando: los mismos 8 cuadros del sitio (assets/portrait/blink-frames), con el mismo parpadeo ligado al scroll ---- */
-  (function () {
-    var img = document.getElementById("faceImg"); if (!img) return;
-    var holder = img.parentNode, FRAMES = 8, CYCLE = 500, layers = [img], cur = 0;
-    for (var i = 1; i < FRAMES; i++) {
-      var im = new Image(); im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
-      im.style.opacity = "0"; im.src = "../assets/portrait/blink-frames/frame-" + i + ".webp"; holder.appendChild(im); layers.push(im);
-    }
-    function show(f) {
-      if (f > 0 && !(layers[f].complete && layers[f].naturalWidth)) f = 0;
-      if (f === cur) return;
-      if (cur > 0) layers[cur].style.opacity = "0";
-      if (f > 0) layers[f].style.opacity = "1";
-      cur = f;
-    }
-    function onScroll() { var y = Math.max(0, window.scrollY || 0); show(Math.floor(((y % CYCLE) / CYCLE) * FRAMES) % FRAMES); }
-    addEventListener("scroll", function () { requestAnimationFrame(onScroll); }, { passive: true });
-    /* parpadeo suave cada pocos segundos si la persona está quieta (no en movimiento reducido) */
-    if (!REDUCE) {
-      var seq = [1, 2, 3, 4, 5, 6, 7, 0], busy = false;
-      setInterval(function () {
-        if (busy || (window.scrollY || 0) > 40 || document.hidden) return; busy = true;
-        seq.forEach(function (f, n) { setTimeout(function () { show(f); if (n === seq.length - 1) busy = false; }, n * 55); });
-      }, 4200);
-    }
-  })();
 })();
