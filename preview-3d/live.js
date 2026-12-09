@@ -6,7 +6,7 @@ precision highp float;
 #define NB 26
 uniform vec2 uRes; uniform float uQ,uCamZ,uDP0,uPost,uT,uPo,uFaceA,uFaceS,uFaceY,uFaceCell,uRR,uHeroW,uXp,uBoostGlow;
 uniform vec2 uPC;
-uniform float uGl; uniform float uN; uniform vec2 uFloat; uniform vec4 uA[NB]; uniform vec4 uB[NB];
+uniform float uGl; uniform float uTime; uniform float uBeads; uniform float uN; uniform vec2 uFloat; uniform vec4 uA[NB]; uniform vec4 uB[NB];
 uniform sampler2D uFace; uniform sampler2D uIcons;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
@@ -150,6 +150,15 @@ void main(){
     col+=GOLD*.30*po*smoothstep(rr*.012,0.,abs(pd-rr*.985));
     col+=GOLD*.22*po*exp(-abs(pd-rr*1.04)/(rr*.18))*(1.-inside);
     col+=GOLD*.07*po*exp(-abs(pd-rr)/(rr*.5));
+    float bw=(1.-po)*uBeads;
+    if(bw>.002){
+     float tr=uTime*.22; float n2=12.; float a2=mod(ang-tr+3.14159,6.28318)/6.28318*n2; float ai2=floor(a2);
+     float aa2=(ai2+.5)/n2*6.28318-3.14159+tr; vec2 bp2=pc+vec2(cos(aa2),sin(aa2))*rr*1.2; float bd2=length(uv-bp2); float bs2=rr*.07;
+     vec3 bc2=mix(GOLD*1.12,vec3(.37,.88,.8),mod(ai2,2.));
+     float pu=clamp(.6+.4*sin(uTime*3.2-ai2*.52)+uGl*.9,0.,1.);
+     col=mix(col,bc2,smoothstep(bs2,bs2*.4,bd2)*bw*pu);
+     col+=bc2*.18*bw*pu*exp(-bd2/(bs2*2.4));
+    }
     float n=28.; float a=mod(ang+3.14159,6.28318)/6.28318*n; float ai=floor(a);
     float aa=(ai+.5)/n*6.28318-3.14159; vec2 bp=pc+vec2(cos(aa),sin(aa))*rr*1.13;
     float bd=length(uv-bp); float bsz=rr*.028;
@@ -313,7 +322,7 @@ function setState(S){
  const baseRects=inX?rectsFor(1):rectsFor(q);
  applyAvoid(sky,baseRects); applyAvoid(cos,inX?svcRects(x).concat(baseRects):baseRects);
  for(const b of svc) applyAvoid([b],svcRects(x,b.idx).concat(rectsFor(1)));
- const portalObs={u:0,v:pcy,rr:rr*1.18,a:1,pri:5,kind:9};
+ const portalObs={u:0,v:pcy,rr:rr*1.32,a:1,pri:5,kind:9};
  pairAvoid(sky.concat([portalObs]));
  pairAvoid(cos.concat(svc));
  const all=sky.concat(cos,svc);
@@ -324,7 +333,7 @@ function setState(S){
  const cnt=n; for(;n<NB;n++){A[n*4+3]=0;B[n*4+2]=0;B[n*4]=99;}
  gl.uniform1f(U('uN'),cnt);gl.uniform2f(U('uFloat'),S.fx||0,S.fy||0);
  gl.uniform4fv(U('uA[0]'),A);gl.uniform4fv(U('uB[0]'),B);
- gl.uniform1f(U('uQ'),qq);gl.uniform1f(U('uGl'),S.gl||0);gl.uniform1f(U('uCamZ'),cz);gl.uniform1f(U('uDP0'),dP0);gl.uniform1f(U('uPost'),post);gl.uniform1f(U('uT'),t);
+ gl.uniform1f(U('uQ'),qq);gl.uniform1f(U('uTime'),S.tm||0);gl.uniform1f(U('uBeads'),S.bd==null?1:S.bd);gl.uniform1f(U('uGl'),S.gl||0);gl.uniform1f(U('uCamZ'),cz);gl.uniform1f(U('uDP0'),dP0);gl.uniform1f(U('uPost'),post);gl.uniform1f(U('uT'),t);
  gl.uniform1f(U('uPo'),inX?1:po);gl.uniform1f(U('uFaceA'),faceA);gl.uniform1f(U('uFaceS'),1.3);gl.uniform1f(U('uFaceY'),-.05);gl.uniform1f(U('uFaceCell'),S.fi||0);
  gl.uniform1f(U('uRR'),rr);gl.uniform2f(U('uPC'),0,pcy);gl.uniform1f(U('uHeroW'),heroW);
 }

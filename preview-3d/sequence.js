@@ -137,7 +137,7 @@
     idleBusy = true; var seq = [1, 2, 3, 4, 5, 6, 7, 0];
     seq.forEach(function (f, n) { setTimeout(function () { idleIm = (f && !live) ? idle[f] : null; idleFi = f; dirty = true; drawnKey = ""; if (n === seq.length - 1) idleBusy = false; }, n * 60); });
   }, 4200);
-  var lastP = -1, lastS = -1, glow = 0, gPrev = 0, gPrevS = 0;
+  var readyAt = 0, lastP = -1, lastS = -1, glow = 0, gPrev = 0, gPrevS = 0;
   function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function liveState(now) {
     var q = cur, x = -1, sp = svcCur;
@@ -148,7 +148,7 @@
     if (x < 0 && q < 0.17 && !REDUCE) { var ph = (q / 0.07) % 1; fi = q < 0.002 ? idleFi : Math.floor(ph * 8); }
     var fx = 0, fy = 0;
     if (!REDUCE && x < 0 && q < 0.3) { var fw = 1 - sstep(0.12, 0.3, q); fy = 0.007 * Math.sin(now / 1300) * fw; fx = 0.003 * Math.sin(now / 1900 + 1) * fw; }
-    return { q: q, x: x, fi: fi, fx: fx, fy: fy, gl: (x < 0 ? glow * (1 - sstep(0.1, 0.22, q)) : 0) + (!REDUCE && x < 0 && q < 0.2 ? 0.06 * (0.5 + 0.5 * Math.sin(now / 1500)) : 0) };
+    return { q: q, x: x, fi: fi, fx: fx, fy: fy, tm: REDUCE ? 0 : now / 1000, bd: REDUCE ? 1 : sstep(0, 1, (now - (readyAt || now)) / 1600), gl: (x < 0 ? glow * (1 - sstep(0.1, 0.22, q)) : 0) + (!REDUCE && x < 0 && q < 0.2 ? 0.06 * (0.5 + 0.5 * Math.sin(now / 1500)) : 0) };
   }
   function renderLive(now) {
     var S = liveState(now), key = S.q.toFixed(5) + "|" + S.x.toFixed(5) + "|" + S.fi + "|" + S.fx.toFixed(4) + S.fy.toFixed(4);
@@ -189,7 +189,7 @@
   if (!NOLIVE && window.GT_LIVE_INIT && glCanvas) {
     live = window.GT_LIVE_INIT(glCanvas, {
       faceUrl: "face-atlas.webp", iconsUrl: "icons-atlas.webp",
-      onready: function () { liveReady = true; sizeLive(); body.classList.add("live-on"); markReady(); dirty = true; },
+      onready: function () { liveReady = true; readyAt = performance.now(); sizeLive(); body.classList.add("live-on"); markReady(); dirty = true; },
       onerror: function () { toSequence(); }
     });
   }
