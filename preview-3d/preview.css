@@ -40,7 +40,7 @@ body.seq-on #seq{opacity:1}
 .progress i{position:absolute;left:50%;top:calc(var(--p)*100%);width:7px;height:7px;margin:-3.5px;border-radius:50%;border:1px solid rgba(236,200,115,.7);background:var(--void-deep)}
 body.past .progress{opacity:0}
 @media (max-width:760px){.progress{display:none}}
-@media (max-height:760px){.face{width:clamp(100px,20vh,150px);margin-bottom:14px}.hero-eyebrow{margin-bottom:14px}.scroll-hint{display:none}}
+@media (max-height:760px){.face{width:clamp(130px,31vh,230px);margin-bottom:12px}.hero-eyebrow{margin-bottom:14px}.scroll-hint{display:none}}
 /* ---------- WhatsApp (como el sitio) ---------- */
 .wa-float{position:fixed;right:clamp(14px,2.4vw,30px);top:50%;margin-top:-26px;z-index:45;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;box-shadow:0 10px 26px rgba(200,30,63,.35);transition:transform .18s ease}
 .wa-float:hover,.wa-float:focus-visible{transform:translateY(-2px) scale(1.04)}
@@ -78,7 +78,7 @@ body.no-webgl .svc-icon{display:block}
 @media (max-width:760px){.svc{top:52%}.svc h2{font-size:clamp(24px,7vw,32px)}.copy{font-size:14px;line-height:1.55;margin-top:12px}.cta{margin-top:20px}.svc .eyebrow{font-size:10px;margin-bottom:10px}}
 @media (max-height:700px){.copy{font-size:13.5px;line-height:1.5}.cta{margin-top:16px}}
 /* ---------- rostro ---------- */
-.face{position:relative;display:block;width:clamp(130px,28vh,290px);aspect-ratio:380/362;margin:0 auto 30px;-webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);filter:drop-shadow(0 0 22px rgba(236,200,115,.5)) drop-shadow(0 0 50px rgba(212,160,23,.32))}
+.face{position:relative;display:block;width:clamp(160px,36vh,380px);aspect-ratio:380/362;margin:0 auto 30px;-webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);filter:drop-shadow(0 0 22px rgba(236,200,115,.5)) drop-shadow(0 0 50px rgba(212,160,23,.32))}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .foot{text-align:center;padding:40px 20px 110px;font-size:12px;letter-spacing:.06em;color:var(--ivory-m);line-height:1.7}
 .foot p{margin:6px auto;max-width:640px}
@@ -92,7 +92,7 @@ body.no-webgl .svc-icon{display:block}
 
 .drip{top:auto!important;bottom:5vh;height:48px}
 .drip i{display:block;width:1px;height:42px;margin:0 auto;background:linear-gradient(var(--gold-b),transparent);animation:drip 2.4s var(--ease) infinite;transform-origin:top}
-@media (max-width:760px){.face{width:clamp(110px,19vh,170px);margin-bottom:22px}.hero-copy{margin-top:24px}.hero-ctas{margin-top:34px;flex-direction:column;align-items:center;gap:12px}.hero h1{font-size:clamp(44px,13.5vw,70px)}}
+@media (max-width:760px){.face{width:clamp(150px,25vh,230px);margin-bottom:20px}.hero-copy{margin-top:24px}.hero-ctas{margin-top:34px;flex-direction:column;align-items:center;gap:12px}.hero h1{font-size:clamp(44px,13.5vw,70px)}}
 @media (prefers-reduced-motion:reduce){.drip i{animation:none}}
 
 .hero::before{content:"";position:absolute;z-index:-1;inset:-14% -12%;background:radial-gradient(ellipse at 50% 52%,rgba(13,34,43,.42),transparent 68%);pointer-events:none}
