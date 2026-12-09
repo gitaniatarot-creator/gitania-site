@@ -6,7 +6,7 @@ precision highp float;
 #define NB 26
 uniform vec2 uRes; uniform float uQ,uCamZ,uDP0,uPost,uT,uPo,uFaceA,uFaceS,uFaceY,uFaceCell,uRR,uHeroW,uXp,uBoostGlow;
 uniform vec2 uPC;
-uniform float uN; uniform vec2 uFloat; uniform vec4 uA[NB]; uniform vec4 uB[NB];
+uniform float uGl; uniform float uN; uniform vec2 uFloat; uniform vec4 uA[NB]; uniform vec4 uB[NB];
 uniform sampler2D uFace; uniform sampler2D uIcons;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
@@ -73,6 +73,9 @@ void main(){
  vec3 col=mix(vec3(.10,.37,.47),vec3(.05,.17,.34),smoothstep(-.55,.7,uv.y));
  col+=vec3(.25,.80,.85)*.16*smoothstep(.3,-.7,uv.y);
  col+=vec3(.12,.45,.80)*.30*smoothstep(.5,.9,fbm(uv*1.7+vec2(3.,1.)))+vec3(.24,.80,.82)*.22*smoothstep(.55,.9,fbm(uv*2.1+vec2(9.,5.)));
+ float tz=smoothstep(mob>.5?.52:.42,.2,abs(uv.x))*smoothstep(.07,-.02,uv.y-.03)*smoothstep(-.52,-.40,uv.y);
+ vec3 neb=cosmos(uv*1.15+vec2(2.3,-1.1)+vec2(0.,camZ*.015), t*.5+4.);
+ col=col*.28+neb*(.9-.40*uHeroW*tz);
  vec2 su=uv+vec2(0.,camZ*.01);
  col+=stars(su,18.,1.)*1.7+stars(su,44.,4.)*1.1+stars(su,90.,6.)*.6;
  float mr=mob>.5?.04:.055;
@@ -107,7 +110,9 @@ void main(){
    vec2 pn=pv/max(rr,.0001); float dn=length(pn);
    float zz=sqrt(max(1.-dn*dn,0.));
    inC=inC*1.04+vec3(.05,.10,.14)*(.30+.70*zz);
-   inC+=vec3(1.,.93,.78)*.20*exp(-dn*dn*2.4)*uFaceA;
+   vec2 hq=pn-vec2(0.,.12); float hd=length(hq);
+   inC+=vec3(1.,.78,.34)*(.30+1.25*uGl)*exp(-hd*hd*2.6)*uFaceA;
+   inC+=vec3(1.,.90,.60)*.34*uGl*exp(-hd*hd*12.)*uFaceA;
    if(uFaceA>.002){
     vec2 q2=(pn-vec2(0.,uFaceY))/(uFaceS*.78);
     vec2 fu=q2*.5+.5;
@@ -120,12 +125,13 @@ void main(){
      fc*=lit;
      fc=mix(fc,vec3(.35,.62,.82),.10);
      fc+=vec3(1.,.9,.75)*.10*smoothstep(.1,.9,-pn.x+.3)*ft.a;
+     fc+=vec3(1.,.85,.5)*.12*uGl*ft.a;
      float fm=smoothstep(1.0,.80,dn)*smoothstep(0.,.14,fu.y+.02);
      inC=mix(inC,fc,ft.a*fm*uFaceA);
     }
    }
    // (b) mezcla burbuja -> portal
-   vec3 inT=mix(inC,cosC,pm);
+   vec3 inT=mix(inC,cosC*1.12+vec3(.02,.0,.04),pm);
    col=mix(col,inT,inside);
    // brillo de borde: burbuja iridiscente -> anillo dorado
    float z2=sqrt(max(1.-dn*dn,0.)); float fr2=pow(1.-z2,2.2)*step(dn,1.)*(1.-po);
@@ -136,7 +142,7 @@ void main(){
    col+=vec3(1.)*spc*.9;
    // halo
    float hb=exp(-max(pd-rr,0.)/(rr*.22));
-   col+=mix(vec3(.75,.9,1.),GOLD,po)*(.16*(1.-po)+.0*po)*hb*(1.-inside)*(dP0>.06?1.:0.);
+   col+=mix(vec3(.75,.9,1.),GOLD,clamp(po+uGl*.8,0.,1.))*(.16*(1.-po)+.0*po+.22*uGl*uFaceA)*hb*(1.-inside)*(dP0>.06?1.:0.);
    if(dP0>.06){
     float ang=atan(pv.y,pv.x);
     float ring=smoothstep(rr*.07,0.,abs(pd-rr*1.035))*po;
@@ -166,11 +172,11 @@ void main(){
   vec2 w=uv*d; w.x+=float(i)*3.7; w.y+=-.15;
   float cy=uv.y*d;
   float dens=fbm(w*.75+vec2(float(i)*11.3,t*.15))+.09*(noise(w*5.2+float(i)*3.1)-.5);
-  float band=.46*smoothstep(-.55,-1.7,cy)+.26*smoothstep(.9,2.2,abs(uv.x*d))*smoothstep(1.2,-.6,cy);
+  float band=.17*smoothstep(-.55,-1.7,cy)+.26*smoothstep(.9,2.2,abs(uv.x*d))*smoothstep(1.2,-.6,cy);
   float top=.16*smoothstep(.7,1.8,cy)+.12*smoothstep(.6,1.6,abs(uv.x*d))*smoothstep(-.4,.4,cy);
   float clear=.30*smoothstep(1.,0.,length(uv-pc)*d/max(1.,d*.25))*approach;
-  float dd=dens+band+top-.74-clear;
-  float al=smoothstep(.10,.26,dd)*fade;
+  float dd=dens+band+top-.82-clear;
+  float al=smoothstep(.10,.26,dd)*fade*.6;
   // nubes delante: nunca sobre su burbuja ni sobre titulo/botones
   if(zi<zP){
    float nearHer=smoothstep(rr*.85,rr*1.25,pd);
@@ -186,6 +192,7 @@ void main(){
   cc=mix(cc,vec3(.14,.40,.56),smoothstep(3.,9.,d)*.4);
   cc+=vec3(1.,.93,.78)*.30*pow(clamp(lit-.55,0.,1.),2.);
   cc+=vec3(1.,.97,.9)*.28*rim*clamp(lit,.35,1.2);
+  cc=mix(cc,cc*vec3(.88,.80,1.10)+vec3(.05,.0,.09),.4);
   cc=mix(cc,cc*vec3(.42,.58,.78),.85*w1W*tband);
   col=mix(col,cc,al*.93);
  }
@@ -317,7 +324,7 @@ function setState(S){
  const cnt=n; for(;n<NB;n++){A[n*4+3]=0;B[n*4+2]=0;B[n*4]=99;}
  gl.uniform1f(U('uN'),cnt);gl.uniform2f(U('uFloat'),S.fx||0,S.fy||0);
  gl.uniform4fv(U('uA[0]'),A);gl.uniform4fv(U('uB[0]'),B);
- gl.uniform1f(U('uQ'),qq);gl.uniform1f(U('uCamZ'),cz);gl.uniform1f(U('uDP0'),dP0);gl.uniform1f(U('uPost'),post);gl.uniform1f(U('uT'),t);
+ gl.uniform1f(U('uQ'),qq);gl.uniform1f(U('uGl'),S.gl||0);gl.uniform1f(U('uCamZ'),cz);gl.uniform1f(U('uDP0'),dP0);gl.uniform1f(U('uPost'),post);gl.uniform1f(U('uT'),t);
  gl.uniform1f(U('uPo'),inX?1:po);gl.uniform1f(U('uFaceA'),faceA);gl.uniform1f(U('uFaceS'),1.3);gl.uniform1f(U('uFaceY'),-.05);gl.uniform1f(U('uFaceCell'),S.fi||0);
  gl.uniform1f(U('uRR'),rr);gl.uniform2f(U('uPC'),0,pcy);gl.uniform1f(U('uHeroW'),heroW);
 }

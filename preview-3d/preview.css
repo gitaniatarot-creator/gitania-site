@@ -97,7 +97,7 @@ main{position:relative;z-index:10}
 .hero::before{content:"";position:absolute;z-index:-1;inset:-14% -12%;background:radial-gradient(ellipse at 50% 52%,rgba(13,34,43,.42),transparent 68%);pointer-events:none}
 .foot{background:linear-gradient(to bottom,transparent,rgba(13,34,43,.7) 40%)}
 .hero-ctas .gt-sec{background:rgba(18,64,98,.72)}
-.svc::before{content:"";position:absolute;z-index:-1;inset:-18% -16%;background:radial-gradient(ellipse at 50% 52%,rgba(13,34,43,.62),rgba(13,34,43,.3) 55%,transparent 72%);pointer-events:none}
+.svc::before{content:"";position:absolute;z-index:-1;inset:-18% -16%;background:radial-gradient(ellipse at 50% 52%,rgba(13,34,43,.34),rgba(13,34,43,.14) 55%,transparent 74%);pointer-events:none}
 
 .hero h1{margin-top:0}
 .word.w1{top:83%}
