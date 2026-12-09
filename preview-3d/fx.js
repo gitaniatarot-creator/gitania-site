@@ -136,7 +136,7 @@ function start(THREE) {
 
   /* ---- Burbujas de servicio: una a la vez, vienen desde el fondo y se abren con su texto ---- */
   const NSV = G.svcN || 0;
-  const SVC_IMG = ["../assets/portals/lecturas.webp", "../assets/sparks/la-estratega.webp", "../assets/portals/melomancia.webp", "../assets/portals/vip.webp", "../assets/portals/blog.webp", "../assets/whatsapp-gitania.png"];
+  const SVC_IMG = ["../assets/portals/lecturas.webp", "tienda-icon.webp", "../assets/portals/melomancia.webp", "../assets/portals/vip.webp", "../assets/portals/blog.webp", "../assets/whatsapp-gitania.png"];
   const loader = new THREE.TextureLoader();
   const svcGeo = new THREE.SphereGeometry(1, MOBILE ? 40 : 64, MOBILE ? 28 : 44);
   const svcMeshes = [];
