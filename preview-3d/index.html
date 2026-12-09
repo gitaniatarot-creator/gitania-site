@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d222b">
+<title>Gitania | Vista previa 3D</title>
+<meta name="description" content="Vista previa inmersiva en 3D de gitania.gold.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&display=swap">
+<link rel="preload" as="image" href="frames/d/f000.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="frames/m/f000.webp" media="(max-width: 760px)">
+<link rel="stylesheet" href="../assets/gt-buy.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body class="is-loading">
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-ring" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><span class="loader-core"></span></div>
+  <p class="loader-brand">GITANIA</p>
+  <p class="loader-text"><span data-t="loader">Abriendo el portal</span> <b id="loaderPct">0%</b></p>
+</div>
+
+<div class="stage" aria-hidden="true">
+  <div class="poster"></div>
+  <canvas id="seq"></canvas>
+  <canvas id="fx"></canvas>
+  <div class="vignette"></div>
+</div>
+
+<header class="top">
+  <a class="brand" href="../"><img src="../assets/logo.webp" alt="" width="34" height="34">Gitania</a>
+  <div class="top-right">
+    <a class="top-cta" href="../lectura-express.html" data-t="hdr.express">Lectura Express · $444</a>
+    <a class="top-link" href="../tienda.html" data-t="nav.tienda">Tienda</a>
+    <div class="langbar" id="langbar" aria-label="Idioma"></div>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true"><span class="progress-fill" id="progressFill"></span><i style="--p:0"></i><i style="--p:0.26"></i><i style="--p:0.44"></i><i style="--p:0.6"></i><i style="--p:0.86"></i><i style="--p:1"></i></div>
+
+<a class="wa-float" href="https://wa.me/5215515245147" target="_blank" rel="noopener" data-t-aria="wa" aria-label="Escríbeme por WhatsApp"><img src="../assets/whatsapp-gitania.png" alt="" width="54" height="54"></a>
+
+<main>
+  <section class="journey" id="journey">
+    <div class="sticky">
+      <div class="hero layer" data-in="-1" data-peak="0" data-out=".13" data-depth="1">
+        <p class="hero-eyebrow"><a href="../lecturas.html" data-t="link.tarot">Tarot</a><i>·</i><a href="../melomancia.html" data-t="link.melomancia">Melomancia</a><i>·</i><a href="../hipnosis.html" data-t="link.hipnosis">Hipnosis</a><i>·</i><a href="../joyeria.html" data-t="link.joyeria">Joyería</a><i>·</i><a href="../simbolos-vivos.html" data-t="link.simbolos">Símbolos vivos</a><i>·</i><a href="../tienda.html" data-t="nav.tienda">Tienda</a></p>
+        <h1>GITANIA</h1>
+        <p class="hero-copy" data-t="hero.copy">Haz una pregunta en silencio. Una canción llega para acompañar tu reflexión.</p>
+        <p class="hero-ctas"><a class="gt-buy" href="../lectura-express.html" data-t="lecturas.pay">Pedir mi Lectura Express · $444</a><a class="gt-sec" href="../tienda.html" data-t="hero.tienda">Ir a la Tienda</a></p>
+        <p class="scroll-hint"><span data-t="scroll">Desliza para entrar</span><i></i></p>
+      </div>
+      <p class="word layer" data-in=".15" data-peak=".26" data-out=".36" data-depth="2" data-t="w1">MÁS LEJOS</p>
+      <p class="word layer" data-in=".34" data-peak=".44" data-out=".53" data-depth="2" data-t="w2">EN SILENCIO</p>
+      <p class="word layer" data-in=".51" data-peak=".60" data-out=".68" data-depth="2.4" data-t="w3">CRUZA EL PORTAL</p>
+      <p class="word layer" data-in=".76" data-peak=".86" data-out=".97" data-depth="1.6" data-t="w4">HACIA ADENTRO</p>
+    </div>
+  </section>
+
+  <section class="cosmos" id="cosmos">
+    <header class="cosmos-head reveal">
+      <p class="eyebrow"><span data-t="cosmos.eyebrow">Del otro lado del portal</span></p>
+      <h2><span data-t="cosmos.title">Elige tu camino</span></h2>
+    </header>
+    <div class="cards">
+<article class="card reveal">
+  <a class="ring" href="../lectura-express.html" tabindex="-1" aria-hidden="true"><img src="../assets/portals/lecturas.webp" alt="" loading="lazy" width="160" height="160"></a>
+  <p class="eyebrow"><span data-t="nav.lecturas">Lecturas Express</span></p><h3><span data-t="lecturas.title">Una pregunta: un sí o un no, y su porqué</span></h3><p class="copy"><span data-t="lecturas.copy">Una sola opción: $444 MXN. Hazme tu pregunta y te respondo con un sí o un no, y te explico el porqué. Es una lectura simbólica, breve y al momento: recibes la foto de tu tirada y la respuesta en audio.</span></p><p class="cta"><a class="gt-buy" href="../lectura-express.html" data-t="lecturas.pay">Pedir mi Lectura Express · $444</a></p></article>
+<article class="card reveal">
+  <a class="ring" href="../tienda.html" tabindex="-1" aria-hidden="true"><img src="../assets/sparks/la-estratega.webp" alt="" loading="lazy" width="160" height="160"></a>
+  <p class="eyebrow"><span data-t="nav.tienda">Tienda</span></p><h3><span data-t="tienda.title">Lecturas y joyería</span></h3><p class="copy"><span data-t="tienda.copy">Las lecturas y la joyería de Gitania, reunidas en un solo lugar.</span></p><p class="cta"><a class="gt-buy" href="../tienda.html" data-t="hero.tienda">Ir a la Tienda</a> <a class="gt-sec" href="../joyeria.html" data-t="link.joyeria">Joyería</a></p></article>
+<article class="card reveal">
+  <a class="ring" href="../melomancia.html" tabindex="-1" aria-hidden="true"><img src="../assets/portals/melomancia.webp" alt="" loading="lazy" width="160" height="160"></a>
+  <p class="eyebrow"><span data-t="nav.melomancia">Melomancia</span></p><h3><span data-t="melomancia.title">El oráculo sonoro</span></h3><p class="copy"><span data-t="melomancia.copy">Haz una pregunta en silencio y recibe una canción, elegida para ti en el momento, como punto de partida para reflexionar.</span></p><p class="cta"><a class="gt-sec" href="../melomancia.html" data-t="melo.cta">Abrir el oráculo sonoro</a></p></article>
+<article class="card reveal">
+  <a class="ring" href="../vip.html" tabindex="-1" aria-hidden="true"><img src="../assets/portals/vip.webp" alt="" loading="lazy" width="160" height="160"></a>
+  <p class="eyebrow"><span data-t="nav.vip">Sesiones VIP</span></p><h3><span data-t="vip.title">Tu material, por enlace privado</span></h3><p class="copy"><span data-t="vip.copy">Si ya tomaste una sesión conmigo, tus guías, PDFs y audios te llegan por un enlace privado y personal.</span></p><p class="cta"><a class="gt-sec" href="../vip.html" data-t="vip.cta">Ver Sesiones VIP</a></p></article>
+<article class="card reveal">
+  <a class="ring" href="../blog.html" tabindex="-1" aria-hidden="true"><img src="../assets/portals/blog.webp" alt="" loading="lazy" width="160" height="160"></a>
+  <p class="eyebrow"><span data-t="nav.blog">Blog</span></p><h3><span data-t="blog.title">Notas, símbolos y lecturas del camino</span></h3><p class="copy"><span data-t="blog.copy2">Historia del tarot contada con fuentes, símbolos y mitos.</span></p><p class="cta"><a class="gt-sec" href="../blog.html" data-t="blog.cta">Leer el blog</a></p></article>
+    </div>
+    <div class="agenda reveal">
+      <p class="eyebrow"><span data-t="calendario.eyebrow">Agenda</span></p>
+      <h3><span data-t="calendario.title">Aparta tu sesión</span></h3>
+      <p class="copy"><span data-t="calendario.copy">Escríbeme por WhatsApp: elegimos tu fecha y te envío un enlace de pago seguro para apartar tu lugar.</span></p>
+      <p class="cta"><a class="gt-sec" href="https://wa.me/5215515245147?text=Hola%20Gitania%2C%20quiero%20agendar%20una%20sesi%C3%B3n" target="_blank" rel="noopener" data-t="calendario.cta">Agendar por WhatsApp</a></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-links">Gitania® · <a href="../lecturas.html" data-t="link.tarot">Tarot</a>, <a href="../melomancia.html" data-t="link.melomancia">Melomancia</a>, <a href="../hipnosis.html" data-t="link.hipnosis">Hipnosis</a>, <a href="../joyeria.html" data-t="link.joyeria">Joyería</a>, <a href="../tienda.html" data-t="nav.tienda">Tienda</a> <span data-t="footer.and">y</span> <a href="../simbolos-vivos.html" data-t="link.simbolos">Símbolos vivos</a></p>
+    <p><span data-t="footer.made">Hecho con ❤ e intuición</span></p>
+    <p class="disclaimer"><span data-t="footer.disclaimer">Gitania ofrece lecturas simbólicas de las cartas para la reflexión, la introspección y el autoconocimiento. No sustituye la atención psicológica ni médica.</span></p>
+    <p class="disclaimer"><span data-t="linea">Si necesitas apoyo profesional, en México puedes llamar gratis a la Línea de la Vida: 800 911 2000, las 24 horas.</span></p>
+    <p class="addr">Priv. Alejandrina 9, Hacienda Grande, Tequisquiapan, Qro., CP 76799, México © 2026</p>
+  </footer>
+</main>
+
+<script>window.GITANIA_I18N={"k": {"nav.tienda": {"en": "Store", "fr": "Boutique"}, "nav.blog": {"en": "Blog", "fr": "Blog"}, "nav.lecturas": {"en": "Express Readings", "fr": "Lectures Express"}, "nav.melomancia": {"en": "Melomancy", "fr": "Mélomancie"}, "nav.vip": {"en": "VIP Sessions", "fr": "Séances VIP"}, "link.tarot": {"en": "Tarot", "fr": "Tarot"}, "link.melomancia": {"en": "Melomancy", "fr": "Mélomancie"}, "link.hipnosis": {"en": "Hypnosis", "fr": "Hypnose"}, "link.joyeria": {"en": "Jewelry", "fr": "Bijoux"}, "link.simbolos": {"en": "Living Symbols", "fr": "Symboles vivants"}, "hero.copy": {"en": "Ask a question in silence. A song arrives to accompany your reflection.", "fr": "Pose une question en silence. Une chanson arrive pour accompagner ta réflexion."}, "blog.title": {"en": "Notes, symbols, and readings from the path", "fr": "Notes, symboles et lectures du chemin"}, "lecturas.title": {"en": "One question: a yes or a no, and why", "fr": "Une question : un oui ou un non, et pourquoi"}, "lecturas.copy": {"en": "One option: $444 MXN. Ask me your question and I'll answer with a yes or a no, and explain why. A brief, symbolic reading on the spot: you receive a photo of your spread and the answer as an audio message.", "fr": "Une seule option : 444 MXN. Pose-moi ta question et je te réponds par un oui ou un non, en t'expliquant pourquoi. Une lecture symbolique, brève et immédiate : tu reçois la photo de ton tirage et la réponse en audio."}, "lecturas.pay": {"en": "Get my Express Reading · $444 MXN", "fr": "Demander ma Lecture Express · 444 MXN"}, "calendario.eyebrow": {"en": "Booking", "fr": "Rendez-vous"}, "calendario.title": {"en": "Book your session", "fr": "Réserve ta séance"}, "calendario.copy": {"en": "Message me on WhatsApp: we pick your date and I send you a secure payment link to hold your spot.", "fr": "Écris-moi sur WhatsApp : on choisit ta date et je t'envoie un lien de paiement sécurisé pour réserver ta place."}, "calendario.cta": {"en": "Book on WhatsApp", "fr": "Réserver sur WhatsApp"}, "melomancia.title": {"en": "The sound oracle", "fr": "L'oracle sonore"}, "melomancia.copy": {"en": "Ask a question in silence and receive a song, chosen for you in the moment, as a starting point for reflection.", "fr": "Pose une question en silence et reçois une chanson, choisie pour toi sur l'instant, comme point de départ pour réfléchir."}, "vip.title": {"en": "Your material, by private link", "fr": "Ton matériel, par lien privé"}, "vip.copy": {"en": "If you've already had a session with me, your guides, PDFs, and audios reach you through a private, personal link.", "fr": "Si tu as déjà eu une séance avec moi, tes guides, PDF et audios t'arrivent par un lien privé et personnel."}, "footer.and": {"en": "and", "fr": "et"}, "footer.made": {"en": "Made with ❤ and intuition", "fr": "Fait avec ❤ et intuition"}, "footer.disclaimer": {"en": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological or medical care.", "fr": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique ou médical."}, "w1": {"en": "FURTHER", "fr": "PLUS LOIN"}, "w2": {"en": "QUIETLY", "fr": "EN SILENCE"}, "w3": {"en": "CROSS THE PORTAL", "fr": "TRAVERSE LE PORTAIL"}, "w4": {"en": "INWARD", "fr": "VERS L'INTÉRIEUR"}, "scroll": {"en": "Scroll to enter", "fr": "Fais défiler pour entrer"}, "loader": {"en": "Opening the portal", "fr": "Ouverture du portail"}, "hdr.express": {"en": "Express Reading · $444 MXN", "fr": "Lecture Express · 444 MXN"}, "hero.tienda": {"en": "Visit the Store", "fr": "Voir la boutique"}, "cosmos.eyebrow": {"en": "On the other side of the portal", "fr": "De l'autre côté du portail"}, "cosmos.title": {"en": "Choose your path", "fr": "Choisis ton chemin"}, "tienda.title": {"en": "Readings and jewelry", "fr": "Lectures et bijoux"}, "tienda.copy": {"en": "Gitania's readings and jewelry, gathered in one place.", "fr": "Les lectures et les bijoux de Gitania, réunis en un seul lieu."}, "melo.cta": {"en": "Open the sound oracle", "fr": "Ouvrir l'oracle sonore"}, "vip.cta": {"en": "See VIP Sessions", "fr": "Voir les séances VIP"}, "blog.copy2": {"en": "Tarot history told with sources, symbols, and myths.", "fr": "L'histoire du tarot racontée avec des sources, des symboles et des mythes."}, "blog.cta": {"en": "Read the blog", "fr": "Lire le blog"}, "linea": {"en": "If you need professional support, in Mexico you can call the Línea de la Vida for free: 800 911 2000, 24 hours a day.", "fr": "Si tu as besoin d'un soutien professionnel, au Mexique tu peux appeler gratuitement la Línea de la Vida : 800 911 2000, 24 h/24."}, "wa": {"en": "Message me on WhatsApp", "fr": "Écris-moi sur WhatsApp"}}, "js": {}, "title": {"en": "Gitania | 3D preview", "fr": "Gitania | Aperçu 3D"}, "desc": {"en": "Immersive 3D preview of gitania.gold.", "fr": "Aperçu immersif en 3D de gitania.gold."}};</script>
+<script src="../assets/gitania-i18n.js"></script>
+<script src="sequence.js"></script>
+<script type="module" src="fx.js"></script>
+</body>
+</html>
