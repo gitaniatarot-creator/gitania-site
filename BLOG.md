@@ -68,6 +68,36 @@ Agrega las tres claves (`post.<id>.meta`, `.title`, `.excerpt`) en los tres bloq
 - Se evitan títulos que desmienten o juzgan (por ejemplo «Por qué es un mito», «por qué no se sostiene»). Se prefieren formulaciones como «Lo que dicen los documentos».
 - Si se menciona el nombre Gitania o la figura de la gitana, se honra como tradición artística y cultural viva (una imagen poderosa en el arte, la literatura y el cine), no como un desmentido de la marca.
 
+## Estilo de las ilustraciones (aprobado por Tania, 9 dic 2026)
+
+Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (formato de carta de tarot), en la figura `.post-figure`. Estilo: **collage retro**.
+
+- **Collage retro de recortes fotográficos vintage** de mujeres de los años 40 y 50, con textura de papel y de foto antigua.
+- **Mujeres en escala de grises**, y **una protagonista en carmesí** (vestido o figura en color).
+- **Cartas de tarot en la escena.** La carta que sostiene la protagonista va **al estilo del Codex Seraphinianus**: una lámina enciclopédica imposible con un ser híbrido surrealista, en tinta fina y acuarela suave sobre marfil, con marco de oro. Ejemplo aprobado: **un corazón anatómico fusionado con un árbol y una llave** (un árbol nace de un corazón anatómico carmesí cuya parte inferior se vuelve una llave dorada ornamentada).
+- **Elementos biológicos:** un cerebro, raíces neuronales doradas, corazones anatómicos.
+- **Fondo del sitio:** azul petróleo oscuro con bokeh turquesa y estrellas.
+- **Paleta:** petróleo, turquesa, oro, marfil, carmesí.
+- **Narrativa:** parte de la idea del post. Por ejemplo, en «Trece frases para todos» las mujeres en gris sostienen hojas iguales y en blanco, y la protagonista en carmesí se aparta con una carta propia y única.
+
+**Nunca:**
+
+- Polillas, mariposas ni insectos.
+- Texto dentro de la imagen (ni letras, ni escritura inventada en la carta).
+- Personas reales.
+- Ilustraciones planas o geométricas (círculos, formas vectoriales frías).
+
+**Referencias:**
+
+- Referencia principal: la escena aprobada para «Trece frases para todos» (corazón, árbol y llave en la carta): [`assets/cards/trece-frases-collage-gitania.webp`](assets/cards/trece-frases-collage-gitania.webp).
+- Piezas propias de Tania que son activos públicos del sitio: [`assets/sparks/la-estratega.webp`](assets/sparks/la-estratega.webp), [`assets/portals/blog.webp`](assets/portals/blog.webp) y [`assets/portals/vip.webp`](assets/portals/vip.webp).
+
+**Archivos:**
+
+- Ilustración del post: `assets/cards/<slug>-collage-gitania.webp`, webp optimizado (unos 90 KB), con `width` y `height` en proporción 3:4 (por ejemplo `280` y `373`).
+- Imagen social: `assets/og/og-<slug>.jpg`, 1200×630, menos de 300 KB. El texto a la izquierda y la ilustración a la derecha. Actualiza también `og:image:alt`.
+- `alt` y pie de figura en ES, EN y FR deben describir la escena que se ve. Si cambia la ilustración, se cambian también.
+
 ## Lista de revisión antes de subir
 
 1. `python3 -m http.server 8000` y abre la entrada. Cambia ES → EN → FR con los botones: solo debe verse un `<article>`, y deben cambiar el título de la pestaña, el H1 y el menú.
