@@ -38,19 +38,20 @@
   function sm(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
   function sstep(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function bell(p, a, b, c) { if (p <= a || p >= c) return 0; return sm(p < b ? (p - a) / (b - a) : (c - p) / (c - b)); }
+  function trap(p, a, b, c, d) { if (p <= a || p >= d) return 0; if (p < b) return sm((p - a) / (b - a)); if (p > c) return sm((d - p) / (d - c)); return 1; }
   var base = { hero: 0, drip: 0, w1: -50, w2: -50 };
-  function opacityFor(k, p) {
-    if (k === "hero") return 1 - sm((p - 0.05) / 0.075);
-    if (k === "drip") return 1 - sm((p - 0.0) / 0.05);
-    if (k === "w1") return bell(p, 0.10, 0.19, 0.29);
-    return bell(p, 0.72, 0.84, 0.98);
+  /* Cada texto está visible del todo o no se muestra: la ventana se decide por el scroll y el fundido es corto, por tiempo (CSS) */
+  function onFor(k, p) {
+    if (k === "hero") return p < 0.06;
+    if (k === "drip") return p < 0.025;
+    if (k === "w1") return p > 0.095 && p < 0.28;
+    return p > 0.705 && p < 0.965;
   }
   function updateLayers(p) {
     for (var i = 0; i < layers.length; i++) {
-      var el = layers[i], k = el.getAttribute("data-k"), o = opacityFor(k, p);
+      var el = layers[i], k = el.getAttribute("data-k"), on = onFor(k, p);
       var ty = REDUCE ? 0 : (k === "hero" || k === "drip" ? -p * 160 : (k === "w1" ? -(p - 0.19) * 120 : -(p - 0.84) * 120));
-      el.style.opacity = o.toFixed(3);
-      el.style.visibility = o < 0.002 ? "hidden" : "visible";
+      el.classList.toggle("on", on);
       el.style.transform = "translate3d(0," + base[k] + "%,0) translateY(" + ty.toFixed(1) + "px)";
     }
     if (fill) fill.style.transform = "scaleY(" + Math.min(1, scrollY / endAll).toFixed(4) + ")";
@@ -60,12 +61,10 @@
     var x = sp * (NS + 0.5);
     for (var i = 0; i < NS; i++) {
       var u = x - i - 0.5, last = i === NS - 1;
-      var tIn = sm((u - 0.04) / 0.2), tOut = last ? 0 : sm((u - 0.5) / 0.2), o = tIn * (1 - tOut);
+      var on = u > 0.105 && (last || u < 0.625);
       var el = svcEls[i];
-      el.style.opacity = o.toFixed(3);
-      el.style.visibility = o < 0.003 ? "hidden" : "visible";
-      el.style.pointerEvents = o > 0.6 ? "auto" : "none";
-      el.style.transform = "translate(-50%," + (REDUCE ? 0 : ((1 - tIn) * 28 - tOut * 22)).toFixed(1) + "px)";
+      el.classList.toggle("on", on);
+      el.style.pointerEvents = on ? "auto" : "none";
     }
   }
   /* Parpadeo en reposo (los mismos 8 cuadros del sitio): cada pocos segundos si ella está quieta */

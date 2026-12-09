@@ -17,22 +17,21 @@ vec3 stars(vec2 uv,float sc,float seed){vec3 c=vec3(0);
   float r=h21(id+seed);if(r>.86){vec2 o=vec2(h21(id+1.3),h21(id+2.7))-.5;float d=length(f-o*.7);
    float b=(r-.86)/.14;float sz=.02+.05*b*b;c+=mix(vec3(.85,.92,1.),vec3(1.,.9,.7),h21(id+5.))*smoothstep(sz,sz*.5,d)*(.5+1.3*b);}}
  return c;}
+vec3 GOLD=vec3(.93,.78,.45);
 vec3 cosmos(vec2 q,float t){
- vec3 col=mix(vec3(.04,.12,.22),vec3(.07,.22,.34),smoothstep(1.4,0.,length(q)));
+ // misma paleta que el home: petroleo oscuro + brillos turquesa suaves + toques dorados
+ vec3 col=mix(vec3(.040,.095,.125),vec3(.050,.150,.200),smoothstep(1.4,0.,length(q)));
  vec2 w=q*1.3+vec2(fbm(q*1.1+t*.3),fbm(q*1.1-3.1+t*.2))*1.6;
  float n1=fbm(w*1.2+2.),n2=fbm(w*1.8-5.),n3=fbm(w*2.6+9.);
- vec3 crim=vec3(.98,.12,.34),aqua=vec3(.25,.9,.85),gold=vec3(1.,.80,.28),blue=vec3(.14,.38,.92);
- col+=blue*smoothstep(.35,.85,n1)*.95;
- col+=crim*pow(smoothstep(.42,.95,n2),1.5)*1.0;
- col+=aqua*pow(smoothstep(.45,.95,n1*n3*1.7),1.3)*.95;
- col+=gold*pow(smoothstep(.6,1.,n3),1.8)*.85;
- col+=vec3(1.,.92,.8)*.16*smoothstep(1.0,0.,length(q-vec2(.05,.02)));
- col*=.92+.3*smoothstep(.3,.8,n2);
- float rg=1.-abs(2.*fbm(w*2.4+7.)-1.); col+=mix(aqua,vec3(1.,.8,.95),n3)*.32*pow(rg,9.)*smoothstep(.25,.7,n1+n2*.5);
+ vec3 teal=vec3(.05,.30,.34),teal2=vec3(.05,.24,.32);
+ col+=teal*smoothstep(.35,.85,n1)*.30;
+ col+=teal2*pow(smoothstep(.42,.95,n2),1.5)*.26;
+ col+=vec3(.05,.30,.36)*pow(smoothstep(.45,.95,n1*n3*1.7),1.3)*.28;
+ col+=GOLD*pow(smoothstep(.72,1.,n3),2.4)*.07;
+ float rg=1.-abs(2.*fbm(w*2.4+7.)-1.); col+=vec3(.09,.36,.40)*.16*pow(rg,9.)*smoothstep(.25,.7,n1+n2*.5);
  col*=.9+.2*fbm(q*11.+t*.04);
  col+=stars(q,26.,3.)*1.6+stars(q,60.,9.)*1.0;
  return col;}
-vec3 GOLD=vec3(.93,.78,.45);
 // burbuja iridiscente (ambiente, cosmos o servicio)
 vec3 bubble(vec3 col,vec2 uv,vec4 A,vec4 B,float cosIn){
  float al=A.w; if(al<.004) return col;
@@ -42,7 +41,7 @@ vec3 bubble(vec3 col,vec2 uv,vec4 A,vec4 B,float cosIn){
  float z=sqrt(max(1.-d2,0.));
  float fr=pow(1.-z,2.2);
  float ph=fr*5.+B.y*6.2831+p.y*1.7+p.x*.9;
- vec3 silver=vec3(.86,.93,1.),aqua=vec3(.35,.92,.9),pink=vec3(1.,.55,.75);
+ vec3 silver=vec3(.80,.93,.95),aqua=vec3(.25,.72,.76),pink=GOLD*1.05;
  vec3 iri=mix(mix(silver,aqua,.5+.5*sin(ph)),mix(GOLD*1.1,pink,.4),.5+.5*sin(ph*.8+2.1));
  vec3 L=normalize(vec3(-.45,.6,.65));
  float sp=pow(max(dot(reflect(vec3(0,0,-1),vec3(p,z)),L),0.),24.);
@@ -84,7 +83,7 @@ void main(){
  vec2 g1=gu-vec2(-.58,.10); vec2 g2=gu-vec2(.66,-.12); vec2 g3=gu-vec2(-.42,-.30); vec2 g4=gu-vec2(.40,.30); vec2 g5=gu-vec2(-.18,.36);
  col+=vec3(.05,.34,.42)*(.30*exp(-dot(g1,g1)*26.)+.24*exp(-dot(g2,g2)*20.)+.22*exp(-dot(g3,g3)*34.)+.2*exp(-dot(g4,g4)*30.)+.16*exp(-dot(g5,g5)*40.));
  float nebW=smoothstep(.10,.60,q);
- if(nebW>.01){ vec3 neb=cosmos(uv*1.15+vec2(2.3,-1.1)+vec2(0.,camZ*.015), t*.5+4.); col=mix(col,col*.25+neb*.95,nebW); }
+ if(nebW>.01){ vec3 neb=cosmos(uv*1.15+vec2(2.3,-1.1)+vec2(0.,camZ*.015), t*.5+4.); col=mix(col,neb,nebW); }
  float sq=q*.12;
  col+=stars(uv+vec2(0.,camZ*.004+sq*.3),20.,1.)*1.5+stars(uv+vec2(0.,camZ*.010+sq*.6),50.,4.)*1.1+stars(uv+vec2(0.,camZ*.020+sq),110.,6.)*.8+stars(uv+vec2(0.,camZ*.030+sq*1.4),170.,8.)*.7;
  float approach=smoothstep(0.,7.,camZ);
@@ -108,7 +107,7 @@ void main(){
    if(inside>.002&&pm>.002) cosC=cosmos(R*pv*K, t+post*.6);
    vec3 inC=col; vec2 pn=pv/max(rr,.0001);
    // (b) mezcla burbuja -> portal
-   vec3 inT=mix(inC,cosC*1.12+vec3(.02,.0,.04),pm);
+   vec3 inT=mix(inC,cosC,pm);
    col=mix(col,inT,inside);
    // rostro con su halo dorado (los mismos 8 cuadros del sitio), nitido y luminoso
    if(uFaceA>.002){
@@ -135,7 +134,7 @@ void main(){
     if(bw>.002){
      float tr=uTime*.22; float n2=12.; float a2=mod(ang-tr+3.14159,6.28318)/6.28318*n2; float ai2=floor(a2);
      float aa2=(ai2+.5)/n2*6.28318-3.14159+tr; vec2 bp2=pc+vec2(0.,.012)+vec2(cos(aa2),sin(aa2))*rr*1.24; float bd2=length(uv-bp2); float bs2=rr*.07;
-     vec3 bc2=mix(GOLD*1.12,vec3(.37,.88,.8),mod(ai2,2.));
+     vec3 bc2=GOLD*1.12; /* un solo tono: dorado suave */
      float pu=clamp(.6+.4*sin(uTime*3.2-ai2*.52)+uGl*.9,0.,1.);
      float fa2=1.-faceAlpha(uv,pc);
      col=mix(col,bc2,smoothstep(bs2,bs2*.4,bd2)*bw*pu*fa2);
@@ -271,6 +270,17 @@ function pairAvoid(list){ // entre burbujas: la mas importante / grande manda
  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const A=list[i],B=list[j];if(A.a<=.01||B.a<=0)continue;
   const e=Math.hypot(A.u-B.u,A.v-B.v)-A.rr-B.rr; const f=sm(.0,.05,e); B.a*=1-Math.min(1,A.a*2.2)*(1-f);}
 }
+// espacio libre para el rostro: entre el encabezado y el primer texto del hero, con un margen comodo
+let HS={w:-1,h:-1,fw:.3,y0:.2};
+function heroSpace(){
+ const Hh=innerHeight||1; if(HS.w===innerWidth&&HS.h===Hh) return HS;
+ const hero=document.querySelector('.hero'),eye=document.querySelector('.hero-eyebrow'),top=document.querySelector('.top');
+ const hb=top?top.getBoundingClientRect().bottom:76; const eyeT=(hero&&eye)?hero.offsetTop+eye.offsetTop:Hh*.55;
+ const gap=Math.max(30,.045*Hh), a=hb+10, b=eyeT-gap, space=Math.max(120,b-a);
+ const fwMax=MOB?.25:.34, fw=Math.min(fwMax,space/(1.30*Hh));
+ HS={w:innerWidth,h:Hh,fw:fw,y0:(Hh/2-(a+space/2))/Hh}; return HS;}
+function heroFW(){return heroSpace().fw}
+function heroY0(){return heroSpace().y0}
 function setState(S){
  const q=S.q,x=S.x, inX=x>=0;
  let cz,dP0,post,t;
@@ -278,10 +288,13 @@ function setState(S){
  else{const c1=cam(1);cz=c1.camZ+x*.9;dP0=c1.dP0;post=1+x*.06;t=1+x*.12;}
  const qq=inX?1:q;
  const rrBase=.62/Math.max(dP0,.001)*cl(asp*1.5,.62,1);
- const r0=MOB?.105:.14, b0=r0/(.62/7.3*cl(asp*1.5,.62,1))-1;
- const rr=inX?9:rrBase*(1+b0*(1-sm(0,.2,qq)));
- const y0=MOB?.21:.18;
- const pcy=y0+(.04-y0)*sm(0,.32,qq);
+ const r0=heroFW()*.412, b0=r0/(.62/7.3*cl(asp*1.5,.62,1))-1;
+ let rr=inX?9:rrBase*(1+b0*(1-sm(0,.2,qq)));
+ const y0=heroY0();
+ let pcy=y0+(.04-y0)*sm(0,.32,qq);
+ {const Hh=innerHeight||1, hb=((document.querySelector('.top')||{getBoundingClientRect:()=>({bottom:76})}).getBoundingClientRect().bottom+16)/Hh;
+  const topMax=.5-hb, K=1.36, botMin=-.5+14/Hh;
+  if(!inX && pcy+K*rr>topMax){ const avail=topMax-botMin; if(2*K*rr>avail) rr=avail/(2*K); pcy=topMax-K*rr; }}
  const po=sm(.08,.30,qq), faceA=1-sm(.04,.17,qq), heroW=1-sm(.06,.13,qq);
  const sky=[],cos=[],svc=[];
  if(!inX) for(const s of SKY){const d=s.z-cz; const a=d<.5?0:sm(.5,1.3,d);
@@ -316,8 +329,9 @@ function setState(S){
  gl.uniform1f(U('uN'),cnt);gl.uniform2f(U('uFloat'),S.fx||0,S.fy||0);
  gl.uniform4fv(U('uA[0]'),A);gl.uniform4fv(U('uB[0]'),B);
  gl.uniform1f(U('uQ'),qq);gl.uniform1f(U('uTime'),S.tm||0);gl.uniform1f(U('uBeads'),S.bd==null?1:S.bd);gl.uniform1f(U('uGl'),S.gl||0);gl.uniform1f(U('uCamZ'),cz);gl.uniform1f(U('uDP0'),dP0);gl.uniform1f(U('uPost'),post);gl.uniform1f(U('uT'),t);
- gl.uniform1f(U('uPo'),inX?1:po);gl.uniform1f(U('uFaceA'),faceA);gl.uniform1f(U('uFaceW'),MOB?.25:.34);gl.uniform1f(U('uFaceCell'),S.fi||0);
+ gl.uniform1f(U('uPo'),inX?1:po);gl.uniform1f(U('uFaceA'),faceA);gl.uniform1f(U('uFaceW'),heroFW());gl.uniform1f(U('uFaceCell'),S.fi||0);
  gl.uniform1f(U('uRR'),rr);gl.uniform2f(U('uPC'),0,pcy);gl.uniform1f(U('uHeroW'),heroW);
+ window.__GT={pcy:pcy,rr:rr,fw:heroFW(),faceA:faceA,po:po,dP0:dP0,q:qq,MOB:MOB,asp:asp,inX:inX};
 }
 
   function tex(unit, url, done) {

@@ -48,8 +48,9 @@ body.past .progress{opacity:0}
 main{position:relative;z-index:10}
 .journey{height:560vh;position:relative}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.layer{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;will-change:transform,opacity;opacity:0}
-.hero{top:51.5%;padding:0 20px;opacity:1}
+.layer{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;will-change:transform,opacity;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+.layer.on{opacity:1;visibility:visible;transition:opacity .3s ease .14s,visibility 0s}
+.hero{top:calc(51.5% + 36px);padding:0 20px}
 .hero-eyebrow{margin:0 0 16px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-m)}
 .hero-eyebrow a{text-decoration:none}
 .hero-eyebrow a:hover{color:var(--ivory)}
@@ -65,7 +66,8 @@ main{position:relative;z-index:10}
 /* ---------- servicios: una burbuja a la vez ---------- */
 .services{height:calc(100vh + 715vh);position:relative;margin-top:-100vh}
 .svc-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.svc{position:absolute;left:50%;top:54%;width:min(560px,86vw);margin:0;transform:translate(-50%,0);text-align:center;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.svc{position:absolute;left:50%;top:54%;width:min(560px,86vw);margin:0;transform:translate(-50%,14px);text-align:center;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity;transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+.svc.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .32s ease .14s,transform .45s ease .14s,visibility 0s}
 .svc .eyebrow{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-b);padding-left:.34em}
 .svc h2{margin:0;font-weight:400;font-size:clamp(26px,3.6vw,46px);line-height:1.2;letter-spacing:.04em;text-shadow:0 4px 30px rgba(13,34,43,.75)}
 .copy{margin:16px auto 0;max-width:470px;font-size:15px;line-height:1.65;color:var(--ivory-m);text-shadow:0 2px 18px rgba(13,34,43,.8)}
@@ -82,6 +84,7 @@ main{position:relative;z-index:10}
 .addr{opacity:.6;font-size:11px}
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
+  .layer,.layer.on,.svc,.svc.on{transition:none}
   .loader-ring,.loader-ring i,.scroll-hint i{animation:none}.loader-ring i{opacity:.8}
 }
 
@@ -96,11 +99,12 @@ main{position:relative;z-index:10}
 .svc::before{content:"";position:absolute;z-index:-1;inset:-18% -16%;background:radial-gradient(ellipse at 50% 52%,rgba(13,34,43,.34),rgba(13,34,43,.14) 55%,transparent 74%);pointer-events:none}
 
 .hero h1{margin-top:0}
-.word.w1{top:83%}
+.word.w1{top:86%;max-width:1400px;font-size:clamp(26px,3.5vw,50px)}
 .word.w2{top:50%}
 .word::before{content:"";position:absolute;z-index:-1;inset:-40% 0;background:radial-gradient(ellipse at 50% 50%,rgba(12,38,58,.82),rgba(12,38,58,.5) 48%,transparent 74%);pointer-events:none}
 .word.w1{text-shadow:0 2px 14px rgba(8,28,44,.9),0 0 34px rgba(8,28,44,.8)}
-@media (max-width:760px){.hero{top:46%}.hero-ctas{margin-top:28px}.word.w1{top:80%}}
+.hero-eyebrow{margin-bottom:12px}.hero-copy{margin-top:16px}.hero-note{margin-top:10px}.hero-ctas{margin-top:14px}
+@media (max-width:760px){.hero{top:calc(46% + 26px)}.hero-ctas{margin-top:28px}.word.w1{top:80%}}
 
 .hero-note{max-width:520px;margin:14px auto 0;font-size:13px;line-height:1.5;color:var(--ivory-m);text-shadow:0 2px 14px rgba(13,34,43,.8)}
 .hero-eyebrow a{color:inherit;text-decoration:none}
@@ -108,6 +112,6 @@ main{position:relative;z-index:10}
 .face-static{display:none}
 /* modo estático (sin WebGL): cielo estrellado fijo con su rostro y el halo dorado */
 .stage{background:radial-gradient(ellipse at 20% 30%,rgba(26,110,125,.35),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(24,90,120,.3),transparent 50%),linear-gradient(180deg,#0d3345 0%,#0e2a3b 50%,#0b1f2c 100%)}
-body.static-mode .face-static{display:block;position:absolute;left:50%;bottom:calc(100% + 10px);width:clamp(150px,34vh,330px);aspect-ratio:380/362;transform:translateX(-50%)}
+body.static-mode .face-static{display:block;position:absolute;left:50%;bottom:calc(100% + 48px);width:clamp(150px,34vh,330px);aspect-ratio:380/362;transform:translateX(-50%)}
 body.static-mode .face-static img{width:100%;height:100%;display:block}
 @media (max-width:760px){.hero-eyebrow{font-size:9.5px;letter-spacing:.18em;line-height:2}.hero-note{font-size:12px;margin-top:10px}.hero-ctas{margin-top:16px}body.static-mode .face-static{width:clamp(140px,25vh,230px)}}
