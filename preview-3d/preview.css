@@ -17,13 +17,9 @@ body.is-ready #loader{opacity:0;visibility:hidden;transform:scale(1.05)}
 @keyframes pulse{0%,100%{opacity:.25}40%{opacity:1}}
 /* ---------- stage ---------- */
 .stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0f3a45}
-.poster{position:absolute;inset:0;background:url(seq/d/j000.webp) center/cover no-repeat,linear-gradient(180deg,#0f3a45 0%,#14304a 40%,#0d222b 100%)}
-@media (max-width:760px){.poster{background-image:url(seq/m/j000.webp),linear-gradient(180deg,#0f3a45 0%,#14304a 40%,#0d222b 100%)}}
-#seq,#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl{opacity:0;transition:opacity .6s var(--ease)}
 body.live-on #gl{opacity:1}
-#seq{opacity:0;transition:opacity .6s var(--ease)}
-body.seq-on #seq{opacity:1}
 .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(13,34,43,.30) 100%)}
 /* ---------- header (mismo estilo que el sitio) ---------- */
 .top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) clamp(20px,4vw,56px) 18px;color:var(--ivory)}
@@ -53,14 +49,14 @@ main{position:relative;z-index:10}
 .journey{height:560vh;position:relative}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .layer{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;will-change:transform,opacity;opacity:0}
-.hero{top:46%;padding:0 20px;opacity:1}
-.hero-eyebrow{margin:0 0 22px;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-b)}
+.hero{top:51.5%;padding:0 20px;opacity:1}
+.hero-eyebrow{margin:0 0 16px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-m)}
 .hero-eyebrow a{text-decoration:none}
 .hero-eyebrow a:hover{color:var(--ivory)}
 .hero-eyebrow i{font-style:normal;opacity:.55;margin:0 .6em}
-.hero h1{margin:0;font-weight:400;font-size:clamp(52px,9.5vw,128px);letter-spacing:.06em;padding-left:.06em;line-height:.95;text-shadow:0 4px 28px rgba(13,34,43,.55),0 0 60px rgba(95,224,205,.18)}
-.hero-copy{max-width:600px;margin:26px auto 0;font-size:clamp(20px,2.6vw,30px);font-weight:400;line-height:1.28;color:var(--ivory);text-shadow:0 2px 18px rgba(13,34,43,.7)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:44px 0 0}
+.hero h1{margin:0;font-weight:400;font-size:clamp(52px,8.4vw,112px);letter-spacing:.06em;padding-left:.06em;line-height:.95;text-shadow:0 4px 28px rgba(13,34,43,.55),0 0 60px rgba(95,224,205,.18)}
+.hero-copy{max-width:600px;margin:22px auto 0;font-size:clamp(19px,2.1vw,28px);font-weight:400;line-height:1.28;color:var(--ivory);text-shadow:0 2px 18px rgba(13,34,43,.7)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:20px 0 0}
 .scroll-hint{margin:28px auto 0;max-width:460px;font-size:11px;letter-spacing:.12em;line-height:1.6;text-transform:uppercase;color:var(--ivory-m);display:flex;flex-direction:column;align-items:center;gap:12px}
 .scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--gold-b),transparent);animation:drip 2.2s var(--ease) infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
@@ -104,4 +100,14 @@ main{position:relative;z-index:10}
 .word.w2{top:50%}
 .word::before{content:"";position:absolute;z-index:-1;inset:-40% 0;background:radial-gradient(ellipse at 50% 50%,rgba(12,38,58,.82),rgba(12,38,58,.5) 48%,transparent 74%);pointer-events:none}
 .word.w1{text-shadow:0 2px 14px rgba(8,28,44,.9),0 0 34px rgba(8,28,44,.8)}
-@media (max-width:760px){.hero{top:48.5%}.hero-ctas{margin-top:28px}.word.w1{top:80%}}
+@media (max-width:760px){.hero{top:46%}.hero-ctas{margin-top:28px}.word.w1{top:80%}}
+
+.hero-note{max-width:520px;margin:14px auto 0;font-size:13px;line-height:1.5;color:var(--ivory-m);text-shadow:0 2px 14px rgba(13,34,43,.8)}
+.hero-eyebrow a{color:inherit;text-decoration:none}
+.hero-eyebrow i{font-style:normal;margin:0 .7em;opacity:.55}
+.face-static{display:none}
+/* modo estático (sin WebGL): cielo estrellado fijo con su rostro y el halo dorado */
+.stage{background:radial-gradient(ellipse at 20% 30%,rgba(26,110,125,.35),transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(24,90,120,.3),transparent 50%),linear-gradient(180deg,#0d3345 0%,#0e2a3b 50%,#0b1f2c 100%)}
+body.static-mode .face-static{display:block;position:absolute;left:50%;bottom:calc(100% + 10px);width:clamp(150px,34vh,330px);aspect-ratio:380/362;transform:translateX(-50%)}
+body.static-mode .face-static img{width:100%;height:100%;display:block}
+@media (max-width:760px){.hero-eyebrow{font-size:9.5px;letter-spacing:.18em;line-height:2}.hero-note{font-size:12px;margin-top:10px}.hero-ctas{margin-top:16px}body.static-mode .face-static{width:clamp(140px,25vh,230px)}}

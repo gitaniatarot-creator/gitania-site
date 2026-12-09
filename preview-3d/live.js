@@ -6,7 +6,7 @@ precision highp float;
 #define NB 26
 uniform vec2 uRes; uniform float uQ,uCamZ,uDP0,uPost,uT,uPo,uFaceA,uFaceS,uFaceY,uFaceCell,uRR,uHeroW,uXp,uBoostGlow;
 uniform vec2 uPC;
-uniform float uGl; uniform float uTime; uniform float uBeads; uniform float uN; uniform vec2 uFloat; uniform vec4 uA[NB]; uniform vec4 uB[NB];
+uniform float uFaceW; uniform float uGl; uniform float uTime; uniform float uBeads; uniform float uN; uniform vec2 uFloat; uniform vec4 uA[NB]; uniform vec4 uB[NB];
 uniform sampler2D uFace; uniform sampler2D uIcons;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
@@ -62,6 +62,13 @@ vec3 bubble(vec3 col,vec2 uv,vec4 A,vec4 B,float cosIn){
  a*=mix(1.,cosIn,step(.5,B.z)*(1.-step(1.5,B.z)));
  return mix(col,c,a);
 }
+float faceAlpha(vec2 uv,vec2 pc){
+ float fW=uFaceW; vec2 iu=(uv-pc)/vec2(fW,fW*362./380.)+.5;
+ if(iu.x<=0.||iu.x>=1.||iu.y<=0.||iu.y>=1.) return 0.;
+ vec2 lc=.5+(iu-.5)*vec2(380.,362.)/512.;
+ float cx=mod(uFaceCell,4.),cy=floor(uFaceCell/4.);
+ return texture2D(uFace,vec2((cx+lc.x)*.25,.5*(1.-cy)+lc.y*.5)).a*uFaceA;
+}
 void main(){
  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
  float asp=uRes.x/uRes.y; float q=uQ; float camZ=uCamZ, dP0=uDP0, post=uPost, t=uT; float zP=7.5;
@@ -70,22 +77,16 @@ void main(){
  float pd=length(uv-pc);
  float inside=(dP0<.06)?1.:smoothstep(rr,rr*.985,pd);
  // ---- cielo ----
- vec3 col=mix(vec3(.10,.37,.47),vec3(.05,.17,.34),smoothstep(-.55,.7,uv.y));
- col+=vec3(.25,.80,.85)*.16*smoothstep(.3,-.7,uv.y);
- col+=vec3(.12,.45,.80)*.30*smoothstep(.5,.9,fbm(uv*1.7+vec2(3.,1.)))+vec3(.24,.80,.82)*.22*smoothstep(.55,.9,fbm(uv*2.1+vec2(9.,5.)));
- float tz=smoothstep(mob>.5?.52:.42,.2,abs(uv.x))*smoothstep(.07,-.02,uv.y-.03)*smoothstep(-.52,-.40,uv.y);
- vec3 neb=cosmos(uv*1.15+vec2(2.3,-1.1)+vec2(0.,camZ*.015), t*.5+4.);
- col=col*.28+neb*(.9-.40*uHeroW*tz);
- vec2 su=uv+vec2(0.,camZ*.01);
- col+=stars(su,18.,1.)*1.7+stars(su,44.,4.)*1.1+stars(su,90.,6.)*.6;
- float mr=mob>.5?.04:.055;
- vec2 mo=uv-(mob>.5?vec2(.17,.365):vec2(min(.62,asp*.5-.1),.32+camZ*.012));float md=length(mo);
- vec2 mp=mo/mr; float mz=sqrt(max(1.-dot(mp,mp),0.));
- float mshade=.74+.30*clamp(dot(vec3(mp,mz),normalize(vec3(-.5,.6,.65))),0.,1.);
- float maria=smoothstep(.45,.75,fbm(mp*2.1+3.))*.16+fbm(mp*7.)*.07;
- vec3 mcol=vec3(.97,.94,.84)*mshade*(1.-maria);
- col=mix(col,mcol,smoothstep(1.,.94,length(mp)));
- col+=vec3(1.,.82,.42)*.30*exp(-md*6.*.055/mr)+vec3(1.,.9,.7)*.10*exp(-md*2.2);
+ // ---- cielo: petroleo oscuro, estrellas con paralaje y brillos de nebulosa turquesa; se vuelve nebulosa al descender ----
+ vec3 col=mix(vec3(.040,.100,.140),vec3(.050,.185,.250),smoothstep(-.5,.5,uv.y));
+ vec2 gu=uv+vec2(0.,camZ*.006);
+ col+=vec3(.05,.30,.38)*.16*smoothstep(.45,.9,fbm(gu*1.25+vec2(3.,1.)))+vec3(.04,.24,.34)*.10*smoothstep(.5,.92,fbm(gu*1.9+vec2(9.,5.)));
+ vec2 g1=gu-vec2(-.58,.10); vec2 g2=gu-vec2(.66,-.12); vec2 g3=gu-vec2(-.42,-.30); vec2 g4=gu-vec2(.40,.30); vec2 g5=gu-vec2(-.18,.36);
+ col+=vec3(.05,.34,.42)*(.30*exp(-dot(g1,g1)*26.)+.24*exp(-dot(g2,g2)*20.)+.22*exp(-dot(g3,g3)*34.)+.2*exp(-dot(g4,g4)*30.)+.16*exp(-dot(g5,g5)*40.));
+ float nebW=smoothstep(.10,.60,q);
+ if(nebW>.01){ vec3 neb=cosmos(uv*1.15+vec2(2.3,-1.1)+vec2(0.,camZ*.015), t*.5+4.); col=mix(col,col*.25+neb*.95,nebW); }
+ float sq=q*.12;
+ col+=stars(uv+vec2(0.,camZ*.004+sq*.3),20.,1.)*1.5+stars(uv+vec2(0.,camZ*.010+sq*.6),50.,4.)*1.1+stars(uv+vec2(0.,camZ*.020+sq),110.,6.)*.8+stars(uv+vec2(0.,camZ*.030+sq*1.4),170.,8.)*.7;
  float approach=smoothstep(0.,7.,camZ);
  // zonas libres de nubes (titulo / boton) y alrededor de su burbuja
  float heroW=uHeroW;
@@ -105,44 +106,24 @@ void main(){
    float pm=(dP0<.06)?1.:po;
    vec3 cosC=vec3(0.);
    if(inside>.002&&pm>.002) cosC=cosmos(R*pv*K, t+post*.6);
-   // (a) burbuja: cielo + brillo suave y rostro
-   vec3 inC=col;
-   vec2 pn=pv/max(rr,.0001); float dn=length(pn);
-   float zz=sqrt(max(1.-dn*dn,0.));
-   inC=inC*1.04+vec3(.05,.10,.14)*(.30+.70*zz);
-   vec2 hq=pn-vec2(0.,.12); float hd=length(hq);
-   inC+=vec3(1.,.78,.34)*(.30+1.25*uGl)*exp(-hd*hd*2.6)*uFaceA;
-   inC+=vec3(1.,.90,.60)*.34*uGl*exp(-hd*hd*12.)*uFaceA;
-   if(uFaceA>.002){
-    vec2 q2=(pn-vec2(0.,uFaceY))/(uFaceS*.78);
-    vec2 fu=q2*.5+.5;
-    if(fu.x>0.&&fu.x<1.&&fu.y>0.&&fu.y<1.){
-     float cx=mod(uFaceCell,4.),cy=floor(uFaceCell/4.);
-     vec2 tuv=vec2((cx+fu.x)*.25,.5*(1.-cy)+fu.y*.5);
-     vec4 ft=texture2D(uFace,tuv);
-     vec3 fc=ft.rgb*vec3(.86,.97,1.07);
-     float lit=.90+.16*(pn.x*-.5+.5)+.08*pn.y*.5;
-     fc*=lit;
-     fc=mix(fc,vec3(.35,.62,.82),.10);
-     fc+=vec3(1.,.9,.75)*.10*smoothstep(.1,.9,-pn.x+.3)*ft.a;
-     fc+=vec3(1.,.85,.5)*.12*uGl*ft.a;
-     float fm=smoothstep(1.0,.80,dn)*smoothstep(0.,.14,fu.y+.02);
-     inC=mix(inC,fc,ft.a*fm*uFaceA);
-    }
-   }
+   vec3 inC=col; vec2 pn=pv/max(rr,.0001);
    // (b) mezcla burbuja -> portal
    vec3 inT=mix(inC,cosC*1.12+vec3(.02,.0,.04),pm);
    col=mix(col,inT,inside);
-   // brillo de borde: burbuja iridiscente -> anillo dorado
-   float z2=sqrt(max(1.-dn*dn,0.)); float fr2=pow(1.-z2,2.2)*step(dn,1.)*(1.-po);
-   float ph=fr2*5.+pn.y*1.7+pn.x*.9;
-   vec3 iri=mix(mix(vec3(.86,.93,1.),vec3(.35,.92,.9),.5+.5*sin(ph)),mix(GOLD*1.1,vec3(1.,.55,.75),.4),.5+.5*sin(ph*.8+2.1));
-   col=mix(col,iri*1.1,clamp(fr2*1.1,0.,1.)*inside*(1.-po));
-   vec2 L2=normalize(vec2(-.45,.6)); float spc=pow(max(dot(normalize(vec3(pn,z2)),normalize(vec3(L2*.7,.6))),0.),30.)*inside*(1.-po)*step(dn,1.);
-   col+=vec3(1.)*spc*.9;
-   // halo
-   float hb=exp(-max(pd-rr,0.)/(rr*.22));
-   col+=mix(vec3(.75,.9,1.),GOLD,clamp(po+uGl*.8,0.,1.))*(.16*(1.-po)+.0*po+.22*uGl*uFaceA)*hb*(1.-inside)*(dP0>.06?1.:0.);
+   // rostro con su halo dorado (los mismos 8 cuadros del sitio), nitido y luminoso
+   if(uFaceA>.002){
+    float fW=uFaceW; vec2 iu=(uv-pc)/vec2(fW,fW*362./380.)+.5;
+    float gl0=exp(-pow(length(uv-pc)/(fW*.62),2.));
+    col+=vec3(1.,.78,.32)*(.05+.55*uGl)*gl0*uFaceA;
+    if(iu.x>0.&&iu.x<1.&&iu.y>0.&&iu.y<1.){
+     vec2 lc=.5+(iu-.5)*vec2(380.,362.)/512.;
+     float cx=mod(uFaceCell,4.),cy=floor(uFaceCell/4.);
+     vec2 tuv=vec2((cx+lc.x)*.25,.5*(1.-cy)+lc.y*.5);
+     vec4 ft=texture2D(uFace,tuv);
+     vec3 fc=ft.rgb*(1.+.30*uGl)+vec3(1.,.8,.4)*.10*uGl*ft.a;
+     col=mix(col,fc,ft.a*uFaceA);
+    }
+   }
    if(dP0>.06){
     float ang=atan(pv.y,pv.x);
     float ring=smoothstep(rr*.07,0.,abs(pd-rr*1.035))*po;
@@ -153,11 +134,12 @@ void main(){
     float bw=(1.-po)*uBeads;
     if(bw>.002){
      float tr=uTime*.22; float n2=12.; float a2=mod(ang-tr+3.14159,6.28318)/6.28318*n2; float ai2=floor(a2);
-     float aa2=(ai2+.5)/n2*6.28318-3.14159+tr; vec2 bp2=pc+vec2(cos(aa2),sin(aa2))*rr*1.2; float bd2=length(uv-bp2); float bs2=rr*.07;
+     float aa2=(ai2+.5)/n2*6.28318-3.14159+tr; vec2 bp2=pc+vec2(0.,.012)+vec2(cos(aa2),sin(aa2))*rr*1.24; float bd2=length(uv-bp2); float bs2=rr*.07;
      vec3 bc2=mix(GOLD*1.12,vec3(.37,.88,.8),mod(ai2,2.));
      float pu=clamp(.6+.4*sin(uTime*3.2-ai2*.52)+uGl*.9,0.,1.);
-     col=mix(col,bc2,smoothstep(bs2,bs2*.4,bd2)*bw*pu);
-     col+=bc2*.18*bw*pu*exp(-bd2/(bs2*2.4));
+     float fa2=1.-faceAlpha(uv,pc);
+     col=mix(col,bc2,smoothstep(bs2,bs2*.4,bd2)*bw*pu*fa2);
+     col+=bc2*.18*bw*pu*exp(-bd2/(bs2*2.4))*fa2;
     }
     float n=28.; float a=mod(ang+3.14159,6.28318)/6.28318*n; float ai=floor(a);
     float aa=(ai+.5)/n*6.28318-3.14159; vec2 bp=pc+vec2(cos(aa),sin(aa))*rr*1.13;
@@ -185,7 +167,7 @@ void main(){
   float top=.16*smoothstep(.7,1.8,cy)+.12*smoothstep(.6,1.6,abs(uv.x*d))*smoothstep(-.4,.4,cy);
   float clear=.30*smoothstep(1.,0.,length(uv-pc)*d/max(1.,d*.25))*approach;
   float dd=dens+band+top-.82-clear;
-  float al=smoothstep(.10,.26,dd)*fade*.6;
+  float al=smoothstep(.10,.26,dd)*fade*.34;
   // nubes delante: nunca sobre su burbuja ni sobre titulo/botones
   if(zi<zP){
    float nearHer=smoothstep(rr*.85,rr*1.25,pd);
@@ -201,7 +183,7 @@ void main(){
   cc=mix(cc,vec3(.14,.40,.56),smoothstep(3.,9.,d)*.4);
   cc+=vec3(1.,.93,.78)*.30*pow(clamp(lit-.55,0.,1.),2.);
   cc+=vec3(1.,.97,.9)*.28*rim*clamp(lit,.35,1.2);
-  cc=mix(cc,cc*vec3(.88,.80,1.10)+vec3(.05,.0,.09),.4);
+  cc=mix(vec3(.04,.17,.24),vec3(.20,.60,.68),clamp(lit,0.,1.)*smoothstep(-.05,.35,dd))+vec3(.45,.95,.95)*.20*rim;
   cc=mix(cc,cc*vec3(.42,.58,.78),.85*w1W*tband);
   col=mix(col,cc,al*.93);
  }
@@ -266,7 +248,7 @@ function buildWorld(){SKY.length=0;COS.length=0;
 function rectsFor(q){
  const R=[],W=.5*asp*2;
  const hw=1-sm(.06,.13,q);
- R.push(MOB?[-W,W,-.43,.04,hw]:[-.43,.43,-.43,.04,hw]);
+ R.push(MOB?[-W,W,-.5,.05,hw]:[-.46,.46,-.5,.01,hw]);
  const w1=q<.19?sm(.08,.19,q):1-sm(.19,.29,q); if(w1>0) R.push([-W,W,-.43,-.24,w1]);
  const w2=q<.84?sm(.72,.84,q):1-sm(.84,.98,q); if(w2>0) R.push([-W,W,-.17,.17,w2]);
  R.push([-W,W,.40,.5,1]);
@@ -296,9 +278,9 @@ function setState(S){
  else{const c1=cam(1);cz=c1.camZ+x*.9;dP0=c1.dP0;post=1+x*.06;t=1+x*.12;}
  const qq=inX?1:q;
  const rrBase=.62/Math.max(dP0,.001)*cl(asp*1.5,.62,1);
- const r0=MOB?.155:.135, b0=r0/(.62/7.3*cl(asp*1.5,.62,1))-1;
+ const r0=MOB?.105:.14, b0=r0/(.62/7.3*cl(asp*1.5,.62,1))-1;
  const rr=inX?9:rrBase*(1+b0*(1-sm(0,.2,qq)));
- const y0=MOB?.2:.22;
+ const y0=MOB?.21:.18;
  const pcy=y0+(.04-y0)*sm(0,.32,qq);
  const po=sm(.08,.30,qq), faceA=1-sm(.04,.17,qq), heroW=1-sm(.06,.13,qq);
  const sky=[],cos=[],svc=[];
@@ -334,7 +316,7 @@ function setState(S){
  gl.uniform1f(U('uN'),cnt);gl.uniform2f(U('uFloat'),S.fx||0,S.fy||0);
  gl.uniform4fv(U('uA[0]'),A);gl.uniform4fv(U('uB[0]'),B);
  gl.uniform1f(U('uQ'),qq);gl.uniform1f(U('uTime'),S.tm||0);gl.uniform1f(U('uBeads'),S.bd==null?1:S.bd);gl.uniform1f(U('uGl'),S.gl||0);gl.uniform1f(U('uCamZ'),cz);gl.uniform1f(U('uDP0'),dP0);gl.uniform1f(U('uPost'),post);gl.uniform1f(U('uT'),t);
- gl.uniform1f(U('uPo'),inX?1:po);gl.uniform1f(U('uFaceA'),faceA);gl.uniform1f(U('uFaceS'),1.3);gl.uniform1f(U('uFaceY'),-.05);gl.uniform1f(U('uFaceCell'),S.fi||0);
+ gl.uniform1f(U('uPo'),inX?1:po);gl.uniform1f(U('uFaceA'),faceA);gl.uniform1f(U('uFaceW'),MOB?.25:.34);gl.uniform1f(U('uFaceCell'),S.fi||0);
  gl.uniform1f(U('uRR'),rr);gl.uniform2f(U('uPC'),0,pcy);gl.uniform1f(U('uHeroW'),heroW);
 }
 
