@@ -112,15 +112,20 @@ void main(){
    // rostro con su halo dorado (los mismos 8 cuadros del sitio), nitido y luminoso
    if(uFaceA>.002){
     float fW=uFaceW; vec2 iu=(uv-pc)/vec2(fW,fW*362./380.)+.5;
-    float gl0=exp(-pow(length(uv-pc)/(fW*.62),2.));
-    col+=vec3(1.,.78,.32)*(.05+.55*uGl)*gl0*uFaceA;
+    // halo dorado completo: circulo suave centrado en su cabeza (como la portada), sin el corte plano de la foto
+    vec2 hc=pc; float hd=length(uv-hc); float HR=fW*.60;
+    float halo=exp(-pow(hd/(HR*.70),2.));
+    float haloEdge=1.-smoothstep(HR*.80,HR*1.02,hd);
+    col=mix(col,vec3(.955,.80,.467),clamp(1.15*halo*haloEdge,0.,1.)*uFaceA);
     if(iu.x>0.&&iu.x<1.&&iu.y>0.&&iu.y<1.){
      vec2 lc=.5+(iu-.5)*vec2(380.,362.)/512.;
      float cx=mod(uFaceCell,4.),cy=floor(uFaceCell/4.);
      vec2 tuv=vec2((cx+lc.x)*.25,.5*(1.-cy)+lc.y*.5);
      vec4 ft=texture2D(uFace,tuv);
      vec3 fc=ft.rgb*(1.+.30*uGl)+vec3(1.,.8,.4)*.10*uGl*ft.a;
-     col=mix(col,fc,ft.a*uFaceA);
+     // sus hombros se funden suavemente en la parte baja del halo (sin linea recta)
+     float bf=smoothstep(-fW*.47,-fW*.24,uv.y-pc.y);
+     col=mix(col,fc,ft.a*uFaceA*bf);
     }
    }
    if(dP0>.06){
@@ -133,7 +138,7 @@ void main(){
     float bw=(1.-po)*uBeads;
     if(bw>.002){
      float tr=uTime*.22; float n2=12.; float a2=mod(ang-tr+3.14159,6.28318)/6.28318*n2; float ai2=floor(a2);
-     float aa2=(ai2+.5)/n2*6.28318-3.14159+tr; vec2 bp2=pc+vec2(0.,.012)+vec2(cos(aa2),sin(aa2))*rr*1.24; float bd2=length(uv-bp2); float bs2=rr*.07;
+     float aa2=(ai2+.5)/n2*6.28318-3.14159+tr; vec2 bp2=pc+vec2(cos(aa2),sin(aa2))*uFaceW*.69; float bd2=length(uv-bp2); float bs2=rr*.07;
      vec3 bc2=GOLD*1.12; /* un solo tono: dorado suave */
      float pu=clamp(.6+.4*sin(uTime*3.2-ai2*.52)+uGl*.9,0.,1.);
      float fa2=1.-faceAlpha(uv,pc);
