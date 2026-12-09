@@ -1511,7 +1511,16 @@
       .side-nav--right { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: 14px; transform: none; }
       .whatsapp-rail { width: 46px; height: 46px; }
     }
-</style>
+.joyas-circulos { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 24px); margin: 34px auto 0; }
+    .joyas-circulos img { width: clamp(92px, 22vw, 128px); height: clamp(92px, 22vw, 128px); border-radius: 50%; object-fit: cover; background: #fff;
+      box-shadow: 0 0 0 1px rgba(236, 200, 115, 0.6), 0 0 22px 3px rgba(212, 160, 23, 0.3); transition: transform 260ms ease; }
+    .joyas-circulos img:hover { transform: translateY(-4px) scale(1.04); }
+    .destellos { list-style: none; padding: 0; margin: 22px auto 0; max-width: 46ch; text-align: left; color: var(--ink-muted); font-size: 15px; line-height: 1.7; display: grid; gap: 6px; }
+    .destellos li { display: flex; gap: 10px; }
+    .destellos li::before { content: "✦"; color: var(--gold-bright); flex: none; }
+    .acciones { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 28px auto 0; }
+
+  </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="assets/gt-buy.css?v=2">
@@ -1577,19 +1586,29 @@
   </nav>
 
   <main>
-    <!-- ---------------- Joyería ---------------- -->
+    <!-- ---------------- Joyería: solo el catálogo de joyería (mismas piezas que tienda.html #joyeria) ---------------- -->
     <section class="page-section" id="joyeria" style="position: relative;">
       <div class="section-inner" data-reveal>
-        <a class="portal-button" data-reveal-child href="https://wa.me/5215515245147" target="_blank" rel="noopener" data-i18n-aria="aria.whatsapp" aria-label="Escríbeme por WhatsApp">
-          <span class="portal-ring"><span class="portal-glyph">✦</span></span>
+        <a class="portal-button" data-reveal-child href="https://wa.me/5215515245147?text=Hola%20Tania%2C%20quiero%20cotizar%20una%20joya." target="_blank" rel="noopener" data-i18n-aria="joy.aria" aria-label="Joyería de diseño">
+          <span class="portal-ring"><img src="assets/sparks/la-estratega.webp" alt="" loading="lazy"></span>
         </a>
-        <h1 class="section-eyebrow" data-reveal-child data-i18n="joy.eyebrow">Joyería</h1>
-        <h2 class="section-title" data-reveal-child data-i18n="joy.title">Piezas con intención</h2>
-        <p class="section-copy" data-reveal-child data-i18n="joy.copy">Cada pieza lleva un símbolo y una intención propia. La joyería de diseño se hace por encargo: mírala en la tienda o escríbeme para crear la tuya.</p>
-        <p style="margin:26px 0 0"><a class="gt-sec" href="tienda.html#joyeria" data-i18n="joy.tienda">Ver la joyería en la tienda</a></p>
-        <p class="vip-login-help">
-          <a href="https://wa.me/5215515245147" target="_blank" rel="noopener" data-i18n="joy.whatsapp">Escríbeme por WhatsApp</a>
-        </p>
+        <h1 class="section-eyebrow" data-reveal-child data-i18n="joy.eyebrow">Joyería de diseño</h1>
+        <h2 class="section-title" data-reveal-child data-i18n="joy.title">Collares, pulseras y anillos hechos a mano</h2>
+        <p class="section-copy" data-reveal-child data-i18n="joy.copy">Diseño y tejo cada pieza a mano con piedras semipreciosas y metales trabajados en tramas finas. Cada joya nace con una intención y un símbolo, y puede hacerse a tu medida: eliges piedras, metal y color, o me dejas proponerte una pieza para ti.</p>
+        <div class="joyas-circulos" data-reveal-child>
+          <img src="assets/tienda/joya-982af41c.webp" alt="Collar de piedras volcánicas con cianita azul" loading="lazy" width="800" height="800">
+          <img src="assets/tienda/joya-4ea0ae98.webp" alt="Pulsera tejida en tono petróleo con coral rojo" loading="lazy" width="800" height="800">
+          <img src="assets/tienda/joya-17fdebee.webp" alt="Pulsera tejida roja con cianita" loading="lazy" width="800" height="800">
+          <img src="assets/tienda/joya-179b3e31.webp" alt="Collar negro con turquesas" loading="lazy" width="800" height="800">
+        </div>
+        <div data-reveal-child>
+          <ul class="destellos">
+            <li data-i18n="joy.d1">Piedras semipreciosas: cuarzos, cianita, coral, turquesa, ónix y más.</li>
+            <li data-i18n="joy.d2">Diseños tejidos a mano, únicos.</li>
+            <li data-i18n="joy.d3">Piezas a pedido y cotizaciones personalizadas.</li>
+          </ul>
+          <div class="acciones"><a class="gt-buy block" href="https://wa.me/5215515245147?text=Hola%20Tania%2C%20quiero%20cotizar%20una%20joya." target="_blank" rel="noopener" data-i18n="joy.cta">Pedir o cotizar por WhatsApp</a></div>
+        </div>
       </div>
     </section>
   </main>
@@ -1612,11 +1631,14 @@
         "nav.melomancia": "Melomancia",
         "nav.vip": "Sesiones VIP",
         "aria.whatsapp": "Escríbeme por WhatsApp",
-        "joy.eyebrow": "Joyería",
-        "joy.title": "Piezas con intención",
-        "joy.copy": "Cada pieza lleva un símbolo y una intención propia. La joyería de diseño se hace por encargo: mírala en la tienda o escríbeme para crear la tuya.",
-        "joy.tienda": "Ver la joyería en la tienda",
-        "joy.whatsapp": "Escríbeme por WhatsApp",
+        "joy.eyebrow": "Joyería de diseño",
+        "joy.title": "Collares, pulseras y anillos hechos a mano",
+        "joy.copy": "Diseño y tejo cada pieza a mano con piedras semipreciosas y metales trabajados en tramas finas. Cada joya nace con una intención y un símbolo, y puede hacerse a tu medida: eliges piedras, metal y color, o me dejas proponerte una pieza para ti.",
+        "joy.aria": "Joyería de diseño",
+        "joy.d1": "Piedras semipreciosas: cuarzos, cianita, coral, turquesa, ónix y más.",
+        "joy.d2": "Diseños tejidos a mano, únicos.",
+        "joy.d3": "Piezas a pedido y cotizaciones personalizadas.",
+        "joy.cta": "Pedir o cotizar por WhatsApp",
         "footer.brand": 'Gitania® · <a href="lecturas.html">Tarot</a>, <a href="melomancia.html">Melomancia</a>, <a href="hipnosis.html">Hipnosis</a>, <a href="joyeria.html">Joyería</a> y <a href="simbolos-vivos.html">Símbolos vivos</a>',
         "footer.made": "Hecho con ❤ e intuición",
         "footer.disclaimer": "Gitania ofrece lecturas simbólicas de las cartas para la reflexión, la introspección y el autoconocimiento. No sustituye la atención psicológica ni médica."
@@ -1628,11 +1650,14 @@
         "nav.melomancia": "Melomancy",
         "nav.vip": "VIP Sessions",
         "aria.whatsapp": "Message me on WhatsApp",
-        "joy.eyebrow": "Jewelry",
-        "joy.title": "Pieces with intention",
-        "joy.copy": "Every piece carries a symbol and its own intention. Designer jewelry is made to order: see it in the store or message me to create yours.",
-        "joy.tienda": "See the jewelry in the store",
-        "joy.whatsapp": "Message me on WhatsApp",
+        "joy.eyebrow": "Designer Jewelry",
+        "joy.title": "Handmade necklaces, bracelets and rings",
+        "joy.copy": "I design and weave each piece by hand with semi-precious stones and metals worked into fine patterns. Each jewel is born with an intention and a symbol, and can be made to measure: you choose the stones, metal and color, or let me propose a piece for you.",
+        "joy.aria": "Designer Jewelry",
+        "joy.d1": "Semi-precious stones: quartz, kyanite, coral, turquoise, onyx and more.",
+        "joy.d2": "Unique hand-woven designs.",
+        "joy.d3": "Made-to-order pieces and personalized quotes.",
+        "joy.cta": "Order or get a quote on WhatsApp",
         "footer.brand": 'Gitania® · <a href="lecturas.html">Tarot</a>, <a href="melomancia.html">Melomancy</a>, <a href="hipnosis.html">Hypnosis</a>, <a href="joyeria.html">Jewelry</a> and <a href="simbolos-vivos.html">Living Symbols</a>',
         "footer.made": "Made with ❤ and intuition",
         "footer.disclaimer": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological or medical care."
@@ -1644,11 +1669,14 @@
         "nav.melomancia": "Mélomancie",
         "nav.vip": "Séances VIP",
         "aria.whatsapp": "Écris-moi sur WhatsApp",
-        "joy.eyebrow": "Bijoux",
-        "joy.title": "Des pièces avec intention",
-        "joy.copy": "Chaque pièce porte un symbole et une intention qui lui est propre. Les bijoux de créateur sont faits sur commande : découvre-les dans la boutique ou écris-moi pour créer le tien.",
-        "joy.tienda": "Voir les bijoux dans la boutique",
-        "joy.whatsapp": "Écris-moi sur WhatsApp",
+        "joy.eyebrow": "Bijoux de créateur",
+        "joy.title": "Colliers, bracelets et bagues faits main",
+        "joy.copy": "Je dessine et je tisse chaque pièce à la main avec des pierres semi-précieuses et des métaux travaillés en trames fines. Chaque bijou naît avec une intention et un symbole, et peut être fait sur mesure : tu choisis les pierres, le métal et la couleur, ou tu me laisses te proposer une pièce.",
+        "joy.aria": "Bijoux de créateur",
+        "joy.d1": "Pierres semi-précieuses : quartz, cyanite, corail, turquoise, onyx et plus encore.",
+        "joy.d2": "Créations tissées à la main, uniques.",
+        "joy.d3": "Pièces sur commande et devis personnalisés.",
+        "joy.cta": "Commander ou demander un devis sur WhatsApp",
         "footer.brand": 'Gitania® · <a href="lecturas.html">Tarot</a>, <a href="melomancia.html">Mélomancie</a>, <a href="hipnosis.html">Hypnose</a>, <a href="joyeria.html">Bijoux</a> et <a href="simbolos-vivos.html">Symboles vivants</a>',
         "footer.made": "Fait avec ❤ et intuition",
         "footer.disclaimer": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique ou médical."
@@ -1671,7 +1699,7 @@
       return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.es[key] || key;
     }
     // Títulos, aria-label y alt sin clave propia: se traducen por su texto en español.
-    var GT_X = {"en": {"Gitania | Tarot simbólico, Melomancia y blog del tarot": "Gitania | Symbolic tarot, Melomancy and tarot blog", "Lecturas Express | Gitania": "Express Readings | Gitania", "Melomancia | Gitania": "Melomancy | Gitania", "Hipnosis | Gitania": "Hypnosis | Gitania", "Joyería | Gitania": "Jewelry | Gitania", "Símbolos vivos | Gitania": "Living Symbols | Gitania", "Sesiones VIP | Gitania": "VIP Sessions | Gitania", "Blog de tarot: historia, símbolos y mitos | Gitania": "Tarot blog: history, symbols and myths | Gitania", "Escríbeme por WhatsApp": "Message me on WhatsApp", "Mientras tanto, escríbeme por WhatsApp": "In the meantime, message me on WhatsApp", "Sesiones VIP": "VIP Sessions", "Joyería": "Jewelry", "Lectura Express": "Express Reading", "Lecturas Express": "Express Readings", "Hipnosis": "Hypnosis", "Símbolos vivos": "Living symbols", "Melomancia": "Melomancy", "Tienda": "Store", "Entradas del blog": "Blog posts", "Secciones": "Sections", "Idioma": "Language", "Inicio": "Home", "Carta ilustrada El Mago": "Illustrated card: The Magician", "Carta ilustrada La Estratega": "Illustrated card: The Strategist", "Carta ilustrada El Inicio": "Illustrated card: The Beginning"}, "fr": {"Gitania | Tarot simbólico, Melomancia y blog del tarot": "Gitania | Tarot symbolique, Mélomancie et blog du tarot", "Lecturas Express | Gitania": "Lectures Express | Gitania", "Melomancia | Gitania": "Mélomancie | Gitania", "Hipnosis | Gitania": "Hypnose | Gitania", "Joyería | Gitania": "Bijoux | Gitania", "Símbolos vivos | Gitania": "Symboles vivants | Gitania", "Sesiones VIP | Gitania": "Séances VIP | Gitania", "Blog de tarot: historia, símbolos y mitos | Gitania": "Blog du tarot : histoire, symboles et mythes | Gitania", "Escríbeme por WhatsApp": "Écris-moi sur WhatsApp", "Mientras tanto, escríbeme por WhatsApp": "En attendant, écris-moi sur WhatsApp", "Sesiones VIP": "Séances VIP", "Joyería": "Bijoux", "Lectura Express": "Lecture Express", "Lecturas Express": "Lectures Express", "Hipnosis": "Hypnose", "Símbolos vivos": "Symboles vivants", "Melomancia": "Mélomancie", "Tienda": "Boutique", "Entradas del blog": "Articles du blog", "Secciones": "Sections", "Idioma": "Langue", "Inicio": "Accueil", "Carta ilustrada El Mago": "Carte illustrée : Le Magicien", "Carta ilustrada La Estratega": "Carte illustrée : La Stratège", "Carta ilustrada El Inicio": "Carte illustrée : Le Commencement"}};
+    var GT_X = {"en": {"Gitania | Tarot simbólico, Melomancia y blog del tarot": "Gitania | Symbolic tarot, Melomancy and tarot blog", "Lecturas Express | Gitania": "Express Readings | Gitania", "Melomancia | Gitania": "Melomancy | Gitania", "Hipnosis | Gitania": "Hypnosis | Gitania", "Joyería | Gitania": "Jewelry | Gitania", "Símbolos vivos | Gitania": "Living Symbols | Gitania", "Sesiones VIP | Gitania": "VIP Sessions | Gitania", "Blog de tarot: historia, símbolos y mitos | Gitania": "Tarot blog: history, symbols and myths | Gitania", "Escríbeme por WhatsApp": "Message me on WhatsApp", "Mientras tanto, escríbeme por WhatsApp": "In the meantime, message me on WhatsApp", "Sesiones VIP": "VIP Sessions", "Joyería": "Jewelry", "Lectura Express": "Express Reading", "Lecturas Express": "Express Readings", "Hipnosis": "Hypnosis", "Símbolos vivos": "Living symbols", "Melomancia": "Melomancy", "Tienda": "Store", "Entradas del blog": "Blog posts", "Secciones": "Sections", "Idioma": "Language", "Inicio": "Home", "Carta ilustrada El Mago": "Illustrated card: The Magician", "Carta ilustrada La Estratega": "Illustrated card: The Strategist", "Carta ilustrada El Inicio": "Illustrated card: The Beginning", "Collar de piedras volcánicas con cianita azul": "Lava stone necklace with blue kyanite", "Pulsera tejida en tono petróleo con coral rojo": "Petrol-blue woven bracelet with red coral", "Pulsera tejida roja con cianita": "Red woven bracelet with kyanite", "Collar negro con turquesas": "Black necklace with turquoise"}, "fr": {"Gitania | Tarot simbólico, Melomancia y blog del tarot": "Gitania | Tarot symbolique, Mélomancie et blog du tarot", "Lecturas Express | Gitania": "Lectures Express | Gitania", "Melomancia | Gitania": "Mélomancie | Gitania", "Hipnosis | Gitania": "Hypnose | Gitania", "Joyería | Gitania": "Bijoux | Gitania", "Símbolos vivos | Gitania": "Symboles vivants | Gitania", "Sesiones VIP | Gitania": "Séances VIP | Gitania", "Blog de tarot: historia, símbolos y mitos | Gitania": "Blog du tarot : histoire, symboles et mythes | Gitania", "Escríbeme por WhatsApp": "Écris-moi sur WhatsApp", "Mientras tanto, escríbeme por WhatsApp": "En attendant, écris-moi sur WhatsApp", "Sesiones VIP": "Séances VIP", "Joyería": "Bijoux", "Lectura Express": "Lecture Express", "Lecturas Express": "Lectures Express", "Hipnosis": "Hypnose", "Símbolos vivos": "Symboles vivants", "Melomancia": "Mélomancie", "Tienda": "Boutique", "Entradas del blog": "Articles du blog", "Secciones": "Sections", "Idioma": "Langue", "Inicio": "Accueil", "Carta ilustrada El Mago": "Carte illustrée : Le Magicien", "Carta ilustrada La Estratega": "Carte illustrée : La Stratège", "Carta ilustrada El Inicio": "Carte illustrée : Le Commencement", "Collar de piedras volcánicas con cianita azul": "Collier en pierres volcaniques avec cyanite bleue", "Pulsera tejida en tono petróleo con coral rojo": "Bracelet tissé bleu pétrole avec corail rouge", "Pulsera tejida roja con cianita": "Bracelet tissé rouge avec cyanite", "Collar negro con turquesas": "Collier noir avec turquoises"}};
     function gtExtra() {
       var d = GT_X[lang] || {};
       if (document._esTitle === undefined) document._esTitle = document.title;
