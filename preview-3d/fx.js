@@ -219,7 +219,7 @@ function start(THREE) {
       const inside = 1 - Math.min(1, Math.max(0, (edge - (zone - 0.1)) / 0.1));
       t *= 1 - c * inside;                                   // zona del texto
       if (v.y + p.r > 0.8 && !mobile) t *= Math.max(0, 1 - (v.y + p.r - 0.8) / 0.1) * (Math.abs(v.x) > 0.45 ? 0 : 1); // cabecera
-      if (v.x > 0.78 && v.y < -0.72) t = 0;                  // botón de WhatsApp
+      if (mobile ? (v.x + p.r / asp > 0.55 && v.y - p.r < -0.74) : (v.x + p.r / asp > 0.86 && Math.abs(v.y) < 0.1 + p.r)) t = 0; // botón de WhatsApp
       if (hero > 0.01 && i >= 3) t *= 1 - hero;              // pocas burbujas en la portada
       fadeT[i] = t;
     }
