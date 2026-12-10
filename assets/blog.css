@@ -63,6 +63,8 @@ body {
 .post-meta { margin: 0 0 36px; font-size: 13px; color: var(--ink-muted); }
 .post-figure { margin: 0 0 36px; text-align: center; }
 .post-figure img { width: min(280px, 70%); height: auto; border-radius: 14px; border: 1px solid rgba(236, 200, 115, 0.45); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7); }
+/* Ilustración horizontal 16:9 (p. ej. Libro Rojo, escena aprobada el 10 dic 2026) */
+.post-figure--landscape img { width: 100%; }
 .post-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-muted); }
 
 .post-body { font-size: 18px; line-height: 1.75; }
