@@ -60,6 +60,21 @@ Agrega las tres claves (`post.<id>.meta`, `.title`, `.excerpt`) en los tres bloq
 - Marca: lectura simbólica para la reflexión, la introspección y el autoconocimiento / *symbolic reading for reflection, introspection and self-knowledge* / *lecture symbolique pour la réflexion, l’introspection et la connaissance de soi*. Nunca terapia, predicción, adivinación como servicio, ni promesas de sanar. Se dice “consultantes”.
 - El precio de la Lectura Express es siempre **$444 MXN** (EN “Get my Express Reading · $444 MXN”, FR “Demander ma Lecture Express · 444 MXN”).
 
+## Fuentes (regla de Tania, 10 dic 2026)
+
+- **Nunca usar Wikipedia como fuente.** Tampoco Wikimedia Commons, Wikisource ni Wikidata, ni en el texto, ni en la lista de fuentes, ni en el JSON-LD (`citation`), ni en los pies de figura o créditos de imagen. Hace que el trabajo parezca poco serio.
+- Se prefieren fuentes con prestigio y experiencia:
+  - revistas académicas con revisión por pares;
+  - editoriales universitarias (Princeton UP, Oxford UP, Cambridge UP, etc.);
+  - colecciones de museos, bibliotecas y archivos (Morgan Library, Beinecke, BnF/Gallica, British Museum, Library of Congress, etc.);
+  - especialistas reconocidos (por ejemplo Michael Dummett, Ronald Decker, Thierry Depaulis, Stuart Kaplan);
+  - enciclopedias con entradas firmadas (Britannica, Stanford Encyclopedia of Philosophy, Oxford Reference, Encyclopædia Universalis);
+  - buenas fuentes en otros idiomas: francés, italiano, alemán, español.
+- Solo se cita lo que se abrió y se leyó. Si no hay una fuente sólida para un dato, se suaviza o se quita. Nunca se inventan títulos, fechas ni citas.
+- Textos antiguos de dominio público (Waite, Lévi, etc.): se enlaza a una edición con respaldo serio (sacred-texts, Internet Archive, Gallica), no a Wikisource.
+- Imágenes de cartas: se enlaza a la institución que las guarda (museo, biblioteca) o al texto de la edición, no a Wikimedia Commons.
+- Antes de subir: `grep -i "wikip\|wikim\|wikisource\|wikidata"` no debe encontrar nada en `blog/`, `blog.html`, `index.html` ni `sitemap.xml`.
+
 ## Tono y voz
 
 - El sesgo de la marca es artístico. La voz de cada entrada es la de un texto de arte contemporáneo: evocativa, precisa, sensorial, reflexiva, guiada por la imagen. No es un tono académico-correctivo ni esotérico cursi.
@@ -102,6 +117,6 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 
 1. `python3 -m http.server 8000` y abre la entrada. Cambia ES → EN → FR con los botones: solo debe verse un `<article>`, y deben cambiar el título de la pestaña, el H1 y el menú.
 2. Revisa el índice `blog.html` en los tres idiomas.
-3. `grep -i "in spanish\|en espagnol\|solo en español"` no debe encontrar nada.
+3. `grep -i "in spanish\|en espagnol\|solo en español"` no debe encontrar nada. Tampoco `grep -i "wikip\|wikim\|wikisource\|wikidata"`.
 4. Revisa en móvil (390 px) y escritorio (1440 px).
 5. Agrega la URL a `sitemap.xml` y sube con la cuenta de Gitania (`gitaniatarot-creator`).
