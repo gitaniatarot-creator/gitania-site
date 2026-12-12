@@ -165,8 +165,8 @@ function drawPiece(p) {
 }
 
 
-/* ---------- lámina de taller: ensamblador fotorrealista (bases y piedras reales en capas) ---------- */
-var LAMV = "5";
+/* ---------- lámina de taller: ensamblador a lápiz y acuarela (bases y piedras reales en capas) ---------- */
+var LAMV = "6";
 var LS = {
  sheet:{es:"Lámina de taller",en:"Workshop sheet",fr:"Planche d'atelier"},
  measure:{es:"a tu medida",en:"made to measure",fr:"à ta mesure"},
@@ -179,49 +179,46 @@ var LS = {
 function lamBase(p) { var m = p.metal === "cobre" ? "cobre-" + (p.op || "criterio") : p.metal; return "lamina/base/" + p.tipo + "-" + m + ".webp?v=" + LAMV; }
 function lamStone(id) { return "lamina/st/" + id + ".webp?v=" + LAMV; }
 function deg(r) { return r * 180 / Math.PI; }
-/* posiciones en % de la lámina (medidas sobre cada base fotográfica) */
+/* posiciones en % de la lámina (medidas sobre cada boceto a lápiz y acuarela) */
 function lamSlots(tipo, ids) {
  var n = ids.length, out = [];
  if (tipo === "pulsera") {
-  ids.forEach(function (id, i) { var a = Math.PI / 2 + (i - (n - 1) / 2) * 0.33, x = 50 + 39 * Math.cos(a), y = 46.5 + 16.2 * Math.sin(a);
-   out.push({ id:id, k:id + i, x:x, y:y, s:11.5 * (0.8 + 0.2 * Math.sin(a)), r:deg(Math.atan2(16.2 * Math.cos(a), -39 * Math.sin(a))) - 180, sy:.82 }); });
+  ids.forEach(function (id, i) { var a = Math.PI / 2 + (i - (n - 1) / 2) * 0.33, x = 50 + 37 * Math.cos(a), y = 44.5 + 15 * Math.sin(a);
+   out.push({ id:id, k:id + i, x:x, y:y, s:13 * (0.8 + 0.2 * Math.sin(a)), r:deg(Math.atan2(15 * Math.cos(a), -37 * Math.sin(a))) - 180, sy:.82 }); });
  } else if (tipo === "collar") {
   ids.forEach(function (id, i) {
-   if (i === 0) { out.push({ id:id, k:id + i, x:50, y:73.6, s:8.6, r:90, sy:1 }); return; }
-   var left = i % 2 === 1, k = Math.ceil(i / 2), t = 0.74 - (k - 1) * 0.22, x = 15 + 32.5 * t, y = 56 * t;
-   out.push({ id:id, k:id + i, x:left ? x : 100 - x, y:y, s:6.8, r:left ? 30 : -30, sy:1 });
+   if (i === 0) { out.push({ id:id, k:id + i, x:50, y:64, s:9.6, r:0, sy:1 }); return; }
+   var left = i % 2 === 1, k = Math.ceil(i / 2), dx = 9.8 * k, x = left ? 50 - dx : 50 + dx, y = 64 - 0.0169 * dx * dx;
+   out.push({ id:id, k:id + i, x:x, y:y, s:8.8, r:deg(Math.atan(-0.0338 * (x - 50))), sy:1, left:left });
   });
  } else if (tipo === "anillo") {
   ids.forEach(function (id, i) {
-   if (i === 0) { out.push({ id:id, k:id + i, x:50, y:32.5, s:18, r:0, sy:.9 }); return; }
-   var a = Math.PI / 2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.42; out.push({ id:id, k:id + i, x:50 + 23.5 * Math.cos(a), y:56.5 + 14 * Math.sin(a), s:6.6, r:deg(Math.atan2(14 * Math.cos(a), -23.5 * Math.sin(a))) - 180, sy:.85 });
+   if (i === 0) { out.push({ id:id, k:id + i, x:50.7, y:40.5, s:22, r:0, sy:.8 }); return; }
+   var a = Math.PI / 2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.36; out.push({ id:id, k:id + i, x:51 + 31 * Math.cos(a), y:55.5 + 12 * Math.sin(a), s:10, r:deg(Math.atan2(12 * Math.cos(a), -31 * Math.sin(a))) - 180, sy:.85 });
   });
  } else {
-  var ys = [66.5, 55, 44, 36.5];
-  [38.6, 60.6].forEach(function (cx, side) {
-   ids.forEach(function (id, i) {
-    if (i === 0) out.push({ id:id, k:id + i + "_" + side, x:cx, y:79.2, s:11.6, r:90, sy:1, side:side });
-    else out.push({ id:id, k:id + i + "_" + side, x:cx - 1, y:ys[i - 1], s:i === 1 ? 6 : 5, r:90, sy:1, side:side });
-   });
+  var AR = [[50.8, 20], [76.5, 9], [37.5, 5.8], [68.5, 4.8], [29.5, 4.4]];
+  [34.4, 65.4].forEach(function (cx, side) {
+   ids.forEach(function (id, i) { out.push({ id:id, k:id + i + "_" + side, x:cx, y:AR[i][0], s:AR[i][1], r:0, sy:1, side:side }); });
   });
  }
  return out;
 }
 /* rótulos a lápiz: dónde va cada nombre de piedra */
 function lamLabels(tipo, slots) {
- var seen = {}, labs = [];
+ var seen = {}, labs = [], nl = 0, nr = 0;
  slots.forEach(function (s, i) {
   if (seen[s.id] || s.side === 0) return; seen[s.id] = 1; var L2;
   if (tipo === "pulsera") L2 = { x:s.x, y:79, al:"c" };
-  else if (tipo === "collar") L2 = i === 0 ? { x:60, y:84, al:"l" } : (s.x < 50 ? { x:4, y:s.y + 10, al:"l" } : { x:96, y:s.y + 10, al:"r" });
-  else if (tipo === "anillo") L2 = i === 0 ? { x:5, y:16, al:"l" } : { x:s.x, y:84, al:"c" };
-  else L2 = { x:72, y:s.y + (s.y > 70 ? 2 : 0), al:"l" };
+  else if (tipo === "collar") { if (i === 0) L2 = { x:50, y:51, al:"c" }; else { var kk = Math.ceil(i / 2), row = Math.max(0, 2 - kk); L2 = s.left ? { x:27, y:36 + 6.5 * row, al:"l" } : { x:73, y:36 + 6.5 * row, al:"r" }; } }
+  else if (tipo === "anillo") L2 = i === 0 ? { x:5, y:16, al:"l" } : { x:s.x, y:79, al:"c" };
+  else L2 = { x:79, y:s.y + (s.y > 70 ? 2 : 0), al:"l" };
   L2.sx = s.x; L2.sy = s.y; L2.id = s.id; L2.r = s.s / 2; labs.push(L2);
  });
  /* separa rótulos que chocan */
  if (tipo === "pulsera" || tipo === "anillo") { labs.sort(function (a, b) { return a.x - b.x; }); var minX = 6, gap = 88 / Math.max(1, labs.length);
   labs.forEach(function (l, i) { if (labs.length > 2) l.x = 6 + gap * (i + 0.5); l.y += (i % 2) * 5.5; }); }
- else { ["l", "r"].forEach(function (al) { var g = labs.filter(function (l) { return l.al === al; }).sort(function (a, b) { return a.y - b.y; }); for (var i = 1; i < g.length; i++) if (g[i].y - g[i - 1].y < 6.5) g[i].y = g[i - 1].y + 6.5; }); }
+ else if (tipo === "aretes") { var g = labs.slice().sort(function (a, b) { return a.y - b.y; }); for (var i = 1; i < g.length; i++) if (g[i].y - g[i - 1].y < 8) g[i].y = g[i - 1].y + 8; }
  return labs;
 }
 var lamPrev = {};
@@ -236,9 +233,9 @@ function lamHTML(p, mini) {
  var labs = lamLabels(p.tipo, slots), svg = '<svg class="lam-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
  /* trazos de construcción */
  svg += '<line x1="50" y1="3" x2="50" y2="88" class="ax"/><line x1="4" y1="50" x2="96" y2="50" class="ax"/>';
- if (p.tipo === "pulsera") svg += '<line x1="11" y1="21" x2="89" y2="21" class="dim"/><line x1="11" y1="18.5" x2="11" y2="23.5" class="dim"/><line x1="89" y1="18.5" x2="89" y2="23.5" class="dim"/>';
- else if (p.tipo === "anillo") svg += '<line x1="80" y1="44" x2="80" y2="76" class="dim"/><line x1="77.5" y1="44" x2="82.5" y2="44" class="dim"/><line x1="77.5" y1="76" x2="82.5" y2="76" class="dim"/><ellipse cx="50" cy="31.5" rx="11" ry="9" class="ax"/>';
- else if (p.tipo === "collar") svg += '<line x1="90" y1="58" x2="90" y2="89" class="dim"/><line x1="87.5" y1="58" x2="92.5" y2="58" class="dim"/><line x1="87.5" y1="89" x2="92.5" y2="89" class="dim"/>';
+ if (p.tipo === "pulsera") svg += '<line x1="11" y1="15" x2="89" y2="15" class="dim"/><line x1="11" y1="12.5" x2="11" y2="17.5" class="dim"/><line x1="89" y1="12.5" x2="89" y2="17.5" class="dim"/>';
+ else if (p.tipo === "anillo") svg += '<line x1="91" y1="50" x2="91" y2="73" class="dim"/><line x1="88.5" y1="50" x2="93.5" y2="50" class="dim"/><line x1="88.5" y1="73" x2="93.5" y2="73" class="dim"/><ellipse cx="50.7" cy="40" rx="13.5" ry="10" class="ax"/>';
+ else if (p.tipo === "collar") svg += '<line x1="12" y1="16" x2="88" y2="16" class="dim"/><line x1="12" y1="13.5" x2="12" y2="18.5" class="dim"/><line x1="88" y1="13.5" x2="88" y2="18.5" class="dim"/>';
  else svg += '';
  var txt = "";
  labs.forEach(function (l) {
@@ -247,9 +244,9 @@ function lamHTML(p, mini) {
   txt += '<span class="lam-lab ' + l.al + '" style="left:' + l.x.toFixed(1) + '%;top:' + l.y.toFixed(1) + '%">' + esc(t3(PMAP[l.id][1])) + '</span>';
  });
  svg += "</svg>";
- var dimT = p.tipo === "pulsera" ? '<span class="lam-dim" style="left:50%;top:14.5%">' + esc(t3(LS.measure)) + '</span>'
-  : p.tipo === "anillo" ? '<span class="lam-dim v" style="left:83%;top:60%">' + esc(t3(LS.measure)) + '</span>'
-  : p.tipo === "collar" ? '<span class="lam-dim v" style="left:93%;top:73.5%">' + esc(t3(LS.measure)) + '</span>'
+ var dimT = p.tipo === "pulsera" ? '<span class="lam-dim" style="left:50%;top:8.5%">' + esc(t3(LS.measure)) + '</span>'
+  : p.tipo === "anillo" ? '<span class="lam-dim v" style="left:93.5%;top:55%">' + esc(t3(LS.measure)) + '</span>'
+  : p.tipo === "collar" ? '<span class="lam-dim" style="left:50%;top:9.5%">' + esc(t3(LS.measure)) + '</span>'
   : '<span class="lam-dim" style="left:50%;top:4.2%">' + esc(t3(LS.pair)) + '</span>';
  var metal = p.metal === "cobre" ? (p.op === "criterio" ? t3(METALES[0].n) : t3(METALES[0].n) + " " + t3(opOf(METALES[0], p.op)[1]).toLowerCase()) : metalLabel(p);
  var head = '<span class="lam-head">' + esc(t3(LS.sheet)) + '</span>';
