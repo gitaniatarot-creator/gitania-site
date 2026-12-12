@@ -207,3 +207,10 @@ main{position:relative;z-index:1}
 
 /* aretes: rótulos en dos líneas a la derecha del par */
 .t-aretes .lam-lab{white-space:normal;width:20%;line-height:.95;font-size:4.1cqw}
+
+/* aretes: forma y broche */
+.aretes-opts{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.aretes-opts[hidden]{display:none}
+.ea-row{display:flex;flex-direction:column;gap:6px}
+.ea-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-m)}
+.ea-row .subopts{margin-top:0}
