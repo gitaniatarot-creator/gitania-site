@@ -50,7 +50,7 @@ vec3 bubble(vec3 col,vec2 uv,vec4 A,vec4 B,float cosIn){
  vec3 inner=col*1.06+vec3(.05,.10,.14)*(.35+.65*z);
  float ia=0.;
  if(isS>.5){
-  vec2 iu=p*(.5/.9)+.5; vec2 cell=vec2(mod(B.w,4.),floor(B.w/4.));
+  vec2 iu=p*.497+.5; /* v5: la burbuja entera muestra la imagen circular completa, sin recorte rectangular */ vec2 cell=vec2(mod(B.w,4.),floor(B.w/4.));
   vec2 tuv=vec2((cell.x+iu.x)*.25, .5*(1.-cell.y)+iu.y*.5);
   vec4 ic=texture2D(uIcons,tuv); ia=ic.a*smoothstep(0.,.18,z)*.97;
   vec3 icc=ic.rgb*(.92+.12*z)+vec3(.02,.04,.06);
@@ -345,7 +345,7 @@ function setState(S){
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      var pot = !(im.width & (im.width - 1)) && !(im.height & (im.height - 1)); if (pot) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, pot ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       done();
     };

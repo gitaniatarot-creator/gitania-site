@@ -116,7 +116,7 @@
   addEventListener("resize", function () { sizeLive(); dirty = true; });
   if (!NOLIVE && window.GT_LIVE_INIT && glCanvas) {
     live = window.GT_LIVE_INIT(glCanvas, {
-      faceUrl: "face-atlas.webp", iconsUrl: "icons-atlas.webp",
+      faceUrl: "face-atlas.webp", iconsUrl: "icons-atlas.webp?v=5",
       onready: function () { liveReady = true; readyAt = performance.now(); sizeLive(); body.classList.add("live-on"); markReady(); dirty = true; },
       onerror: toStatic
     });

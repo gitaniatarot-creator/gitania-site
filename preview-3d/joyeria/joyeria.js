@@ -1,132 +1,339 @@
-/* Gitania · Joyería (vista previa): las piezas llegan desde el fondo una a la vez, ligadas al scroll.
-   Sin desenfoques. Cada texto está visible del todo o no se muestra. Con "reducir movimiento" todo queda quieto en columna. */
+/* Gitania · Joyas v3 (vista previa): configurador estilo Ana + catálogo completo + canastita fija con envío y Mercado Pago. ES / EN / FR. */
 (function () {
-  "use strict";
-  var body = document.body;
-  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var QS = new URLSearchParams(location.search), NOLERP = QS.has("nolerp");
-  var canvas = document.getElementById("stars"), ctx = canvas.getContext("2d");
-  var jy = document.getElementById("joyeria");
-  var intro = document.querySelector(".intro"), outro = document.querySelector(".outro"), ring = document.querySelector(".ring");
-  var pieces = [].slice.call(document.querySelectorAll(".piece")), caps = [].slice.call(document.querySelectorAll(".cap"));
-  var glows = [].slice.call(document.querySelectorAll(".sky .glow"));
-  var N = pieces.length, U_INTRO = 1.2, U_PIECE = 2, U_TOTAL = U_INTRO + N * U_PIECE + 1.6;
-  var W = 0, H = 0, MOB = false, PW = 300, dpr = 1, stars = [];
+"use strict";
+var API = "https://gitania-pagos.netlify.app/api/crear-pago";
+var WA = "5215515245147", ENVIO_DESDE = 1499, PRECIO_PIEDRA = 500, MAX_PIEDRAS = 5, KEY = "gitania_canastita_v3";
+var L = function () { return (window.gitaniaLang && window.gitaniaLang()) || "es"; };
+function t3(o) { if (!o) return ""; if (typeof o === "string") return o; var l = L(); return o[l] || o.es; }
+function tr(k) { return t3(S[k]) || k; }
+function money(n) { return "$" + Number(n).toLocaleString("es-MX") + " MXN"; }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function $(id) { return document.getElementById(id); }
 
-  /* ---- estrellas: tres capas con paralaje; nunca detrás del texto visible ---- */
-  function rnd(s) { var x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-  function buildStars() {
-    stars = [];
-    var n = Math.round(W * H / (MOB ? 5200 : 4200));
-    for (var i = 0; i < n; i++) {
-      var L = i % 3, r = rnd(i + 7);
-      stars.push({ x: rnd(i + 1) * W, y: rnd(i + 3) * H, L: L, r: (L === 0 ? 0.45 : L === 1 ? 0.7 : 1.0) + r * 0.5,
-        a: 0.28 + rnd(i + 11) * (L === 2 ? 0.62 : 0.42), c: r > 0.9 ? "255,226,160" : r > 0.75 ? "190,240,235" : "255,250,240" });
-    }
-  }
-  var SPEED = [0.05, 0.12, 0.24], clearRects = [], lastStarKey = "";
-  function textRects() {
-    var R = [];
-    document.querySelectorAll(".fade.on").forEach(function (el) {
-      el.querySelectorAll(".label,.title,.body,.btn,li").forEach(function (c) {
-        var b = c.getBoundingClientRect(); if (b.width > 1) R.push([b.left - 28, b.top - 22, b.right + 28, b.bottom + 22]);
-      });
-    });
-    return R;
-  }
-  function drawStars(sy) {
-    var key = Math.round(sy) + "|" + clearRects.map(function (r) { return r.map(Math.round).join(","); }).join(";");
-    if (key === lastStarKey) return; lastStarKey = key;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i], y = s.y - (REDUCE ? 0 : sy * SPEED[s.L]); y = ((y % H) + H) % H;
-      var a = s.a, j;
-      for (j = 0; j < clearRects.length; j++) {
-        var q = clearRects[j], dx = Math.max(q[0] - s.x, 0, s.x - q[2]), dy = Math.max(q[1] - y, 0, y - q[3]);
-        var d = Math.sqrt(dx * dx + dy * dy); if (d < 40) a *= d / 40;
-      }
-      if (a < 0.03) continue;
-      ctx.fillStyle = "rgba(" + s.c + "," + a.toFixed(3) + ")";
-      ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.2832); ctx.fill();
-    }
-  }
-  function resize() {
-    W = innerWidth; H = innerHeight; MOB = W < 761; dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    PW = MOB ? Math.min(W * 0.66, H * 0.40, 300) : Math.min(W * 0.27, H * 0.48, 400);
-    pieces.forEach(function (p) { p.style.setProperty("--pw", PW.toFixed(1) + "px"); });
-    buildStars(); lastStarKey = ""; dirty = true;
-  }
-  if (REDUCE) {
-    body.classList.add("rm");
-    resize(); clearRects = []; drawStars(0);
-    addEventListener("resize", function () { resize(); drawStars(0); });
-    return;
-  }
-  body.classList.add("js");
+/* ---------- textos ---------- */
+var S = {
+ "nav.config": {es:"Configura",en:"Design",fr:"Compose"}, "nav.cat": {es:"Catálogo",en:"Catalog",fr:"Catalogue"},
+ "hero.eyebrow": {es:"Joyería Gitania · hecha a mano",en:"Gitania jewelry · handmade",fr:"Bijoux Gitania · faits main"},
+ "hero.title": {es:"¿Quieres una joya?",en:"Want a piece of jewelry?",fr:"Tu veux un bijou ?"},
+ "hero.lead": {es:"Te la tejo a mano y a tu medida. Tú eliges la pieza, el metal, las piedras y la intención que va a sostener.",en:"I weave it by hand, made to measure. You choose the piece, the metal, the stones and the intention it will hold.",fr:"Je le tisse à la main, sur mesure. Tu choisis la pièce, le métal, les pierres et l'intention qu'il portera."},
+ "hero.cta1": {es:"Configura tu joya",en:"Design your piece",fr:"Compose ton bijou"}, "hero.cta2": {es:"Ver catálogo completo",en:"See the full catalog",fr:"Voir tout le catalogue"},
+ "hero.f1": {es:"Cobre · Plata · Oro",en:"Copper · Silver · Gold",fr:"Cuivre · Argent · Or"}, "hero.f2": {es:"27 piedras para elegir",en:"27 stones to choose from",fr:"27 pierres au choix"},
+ "hero.f3": {es:"Envío incluido desde $1,499 MXN",en:"Shipping included from $1,499 MXN",fr:"Livraison incluse dès 1 499 MXN"},
+ "cfg.kicker": {es:"Configura tu joya",en:"Design your piece",fr:"Compose ton bijou"},
+ "cfg.title": {es:"Cuatro decisiones y la tejo para ti",en:"Four choices, and I weave it for you",fr:"Quatre choix, et je le tisse pour toi"},
+ "cfg.sub": {es:"Mientras eliges, ves tu pieza y su precio. Si no sabes qué piedra, déjamela a mí.",en:"As you choose, you see your piece and its price. Not sure which stone? Leave it to me.",fr:"Pendant que tu choisis, tu vois ta pièce et son prix. Tu hésites sur la pierre ? Laisse-moi choisir."},
+ "s1": {es:"La pieza",en:"The piece",fr:"La pièce"}, "s2": {es:"El metal",en:"The metal",fr:"Le métal"}, "s3": {es:"Las piedras",en:"The stones",fr:"Les pierres"}, "s4": {es:"La intención",en:"The intention",fr:"L'intention"},
+ "s3.hint": {es:"Elige hasta cinco. Cada piedra suma $500 MXN.",en:"Choose up to five. Each stone adds $500 MXN.",fr:"Jusqu'à cinq. Chaque pierre ajoute 500 MXN."},
+ "s4.hint": {es:"El símbolo que tu pieza va a sostener. La programo con esa intención al tejerla.",en:"The symbol your piece will hold. I program it with that intention as I weave it.",fr:"Le symbole que ton bijou portera. Je le programme avec cette intention en le tissant."},
+ "s4.nota": {es:"Para quién es o qué quieres que sostenga (opcional)",en:"Who it's for, or what you want it to hold (optional)",fr:"Pour qui, ou ce que tu veux qu'il porte (facultatif)"},
+ "cfg.add": {es:"Agregar a mi canastita",en:"Add to my basket",fr:"Ajouter à mon panier"},
+ "cfg.addq": {es:"Agregar para cotizar",en:"Add for a quote",fr:"Ajouter pour un devis"},
+ "cfg.added": {es:"Lista en tu canastita",en:"Added to your basket",fr:"Ajouté à ton panier"},
+ "cfg.fine": {es:"Cada pieza es única: al pagar te envío fotos de las piedras reales para que elijas.",en:"Every piece is unique: after you pay I send you photos of the real stones to choose from.",fr:"Chaque pièce est unique : après le paiement, je t'envoie des photos des vraies pierres pour choisir."},
+ "cat.kicker": {es:"Catálogo completo",en:"Full catalog",fr:"Catalogue complet"},
+ "cat.title": {es:"Piezas que ya salieron de mis manos",en:"Pieces that have already left my hands",fr:"Des pièces déjà sorties de mes mains"},
+ "cat.sub": {es:"Cada joya es única y muchas ya encontraron dueña. Toca «Quiero una así» y te tejo una en su mismo espíritu, o ábrela en el configurador para cambiarle lo que quieras.",en:"Every piece is unique and many have already found their owner. Tap “I want one like this” and I'll weave one in the same spirit, or open it in the designer to change anything.",fr:"Chaque bijou est unique et beaucoup ont déjà trouvé preneur. Touche « J'en veux un comme ça » et j'en tisse un dans le même esprit, ou ouvre-le dans le configurateur pour tout modifier."},
+ "f.all": {es:"Todas",en:"All",fr:"Tout"},
+ "want": {es:"Quiero una así",en:"I want one like this",fr:"J'en veux un comme ça"}, "edit": {es:"Personalizar",en:"Customize",fr:"Personnaliser"},
+ "ask": {es:"Preguntar por WhatsApp",en:"Ask on WhatsApp",fr:"Demander sur WhatsApp"},
+ "likeit": {es:"Una así",en:"One like this",fr:"Un comme ça"}, "art": {es:"Pieza de arte · se platica",en:"Art piece · let's talk",fr:"Pièce d'art · on en parle"},
+ "bk.title": {es:"Tu canastita",en:"Your basket",fr:"Ton panier"}, "bk.total": {es:"Total",en:"Total",fr:"Total"}, "bk.see": {es:"Ver",en:"View",fr:"Voir"},
+ "bk.empty": {es:"Tu canastita está vacía. Configura tu joya o toca «Quiero una así» en el catálogo.",en:"Your basket is empty. Design your piece or tap “I want one like this” in the catalog.",fr:"Ton panier est vide. Compose ton bijou ou touche « J'en veux un comme ça » dans le catalogue."},
+ "bk.pay": {es:"Ir a pagar",en:"Checkout",fr:"Payer"}, "bk.quote": {es:"Pedir cotización",en:"Request a quote",fr:"Demander un devis"},
+ "bk.rm": {es:"Quitar",en:"Remove",fr:"Retirer"},
+ "ship.ok": {es:"Envío incluido a todo México.",en:"Shipping within Mexico included.",fr:"Livraison incluse partout au Mexique."},
+ "ship.left": {es:"Te faltan {x} para el envío incluido.",en:"{x} more for included shipping.",fr:"Encore {x} pour la livraison incluse."},
+ "ship.zero": {es:"Envío incluido desde $1,499 MXN.",en:"Shipping included from $1,499 MXN.",fr:"Livraison incluse dès 1 499 MXN."},
+ "gold.note": {es:"El oro sólido se cotiza el día de compra: llenas tus datos de envío y te mando la cotización por WhatsApp.",en:"Solid gold is quoted on the day of purchase: fill in your shipping details and I'll send the quote on WhatsApp.",fr:"L'or massif est chiffré le jour de l'achat : remplis tes données de livraison et je t'envoie le devis sur WhatsApp."},
+ "env.title": {es:"Datos de envío",en:"Shipping details",fr:"Livraison"}, "env.nombre": {es:"Nombre de quien recibe",en:"Recipient's name",fr:"Nom du destinataire"},
+ "env.tel": {es:"Teléfono (10 dígitos)",en:"Phone (10 digits)",fr:"Téléphone (10 chiffres)"}, "env.calle": {es:"Calle y número",en:"Street and number",fr:"Rue et numéro"},
+ "env.colonia": {es:"Colonia",en:"Neighborhood (colonia)",fr:"Quartier (colonia)"}, "env.cp": {es:"Código postal",en:"Postal code",fr:"Code postal"},
+ "env.ciudad": {es:"Ciudad o municipio",en:"City",fr:"Ville"}, "env.estado": {es:"Estado",en:"State",fr:"État"}, "env.ref": {es:"Referencias (opcional)",en:"Directions (optional)",fr:"Repères (facultatif)"},
+ "env.go": {es:"Pagar con Mercado Pago",en:"Pay with Mercado Pago",fr:"Payer avec Mercado Pago"}, "env.goq": {es:"Enviar mi pedido por WhatsApp",en:"Send my order on WhatsApp",fr:"Envoyer ma commande sur WhatsApp"},
+ "env.fine": {es:"Pago seguro con Mercado Pago: tarjeta, OXXO o tu cuenta.",en:"Secure payment with Mercado Pago: card, OXXO or your account.",fr:"Paiement sécurisé avec Mercado Pago : carte, OXXO ou ton compte."},
+ "env.check": {es:"Revisa: ",en:"Please check: ",fr:"Vérifie : "}, "env.opening": {es:"Abriendo Mercado Pago…",en:"Opening Mercado Pago…",fr:"Ouverture de Mercado Pago…"},
+ "env.fallback": {es:"Ahorita no pude abrir Mercado Pago. Para no perder tu pedido, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">envíamelo por WhatsApp</a> con tus datos y te mando el enlace de pago exacto.",en:"I couldn't open Mercado Pago right now. So your order isn't lost, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">send it to me on WhatsApp</a> with your details and I'll send the exact payment link.",fr:"Je n'ai pas pu ouvrir Mercado Pago pour l'instant. Pour ne pas perdre ta commande, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">envoie-la-moi sur WhatsApp</a> avec tes données et je t'envoie le lien de paiement exact."},
+ "env.sent": {es:"Listo: se abrió WhatsApp con tu pedido y tus datos.",en:"Done: WhatsApp opened with your order and details.",fr:"C'est fait : WhatsApp s'est ouvert avec ta commande et tes données."},
+ "pay.ok": {es:"Gracias, tu pago quedó registrado. Te escribo por WhatsApp para elegir juntas las piedras.",en:"Thank you, your payment went through. I'll message you on WhatsApp to choose the stones together.",fr:"Merci, ton paiement est enregistré. Je t'écris sur WhatsApp pour choisir les pierres ensemble."},
+ "pay.proceso": {es:"Tu pago está en proceso. En cuanto se confirme, te escribo.",en:"Your payment is processing. I'll write as soon as it's confirmed.",fr:"Ton paiement est en cours. Je t'écris dès qu'il est confirmé."},
+ "pay.error": {es:"El pago no se completó. Puedes intentarlo de nuevo o escribirme por WhatsApp.",en:"The payment didn't go through. You can try again or message me on WhatsApp.",fr:"Le paiement n'a pas abouti. Tu peux réessayer ou m'écrire sur WhatsApp."},
+ "f.home": {es:"Inicio",en:"Home",fr:"Accueil"},
+ "f.made": {es:"Joyería hecha a mano en Tequisquiapan, Querétaro. Las piedras y los metales se describen por su simbolismo tradicional; no sustituyen atención médica ni psicológica.",en:"Handmade jewelry from Tequisquiapan, Querétaro. Stones and metals are described by their traditional symbolism; they do not replace medical or psychological care.",fr:"Bijoux faits main à Tequisquiapan, Querétaro. Pierres et métaux sont décrits selon leur symbolisme traditionnel ; ils ne remplacent pas un suivi médical ou psychologique."},
+ "trad": {es:"Se asocia tradicionalmente con",en:"Traditionally associated with",fr:"Traditionnellement associée à"},
+ "intent": {es:"Intención",en:"Intention",fr:"Intention"}, "stones": {es:"Piedras",en:"Stones",fr:"Pierres"}, "metal": {es:"Metal",en:"Metal",fr:"Métal"},
+ "nostones": {es:"Sin piedras, solo el tejido",en:"No stones, just the weave",fr:"Sans pierres, seulement le tissage"},
+ "quote": {es:"Cotización el día de compra",en:"Quoted on the day of purchase",fr:"Devis le jour de l'achat"},
+ "from": {es:"desde",en:"from",fr:"dès"}, "max": {es:"Ya elegiste cinco piedras. Quita una para cambiarla.",en:"You've chosen five stones. Remove one to change it.",fr:"Tu as choisi cinq pierres. Retires-en une pour changer."},
+ "inspired": {es:"Inspirada en",en:"Inspired by",fr:"Inspiré de"}, "yours": {es:"Tu",en:"Your",fr:"Ton"}
+};
+var TIPOS = [
+ {id:"pulsera", n:{es:"Pulsera",en:"Bracelet",fr:"Bracelet"}, pl:{es:"Pulseras",en:"Bracelets",fr:"Bracelets"}},
+ {id:"collar", n:{es:"Collar",en:"Necklace",fr:"Collier"}, pl:{es:"Collares",en:"Necklaces",fr:"Colliers"}},
+ {id:"anillo", n:{es:"Anillo",en:"Ring",fr:"Bague"}, pl:{es:"Anillos",en:"Rings",fr:"Bagues"}},
+ {id:"aretes", n:{es:"Aretes",en:"Earrings",fr:"Boucles d'oreilles"}, pl:{es:"Aretes",en:"Earrings",fr:"Boucles d'oreilles"}}
+];
+var ARTE = {id:"arte", pl:{es:"Piezas de arte",en:"Art pieces",fr:"Pièces d'art"}};
+var METALES = [
+ {id:"cobre", n:{es:"Cobre",en:"Copper",fr:"Cuivre"}, d:{es:"Tejido a mano · eliges el color",en:"Hand-woven · you choose the color",fr:"Tissé main · tu choisis la couleur"}, sw:"radial-gradient(circle at 35% 30%,#f3b98a,#b8733f 55%,#6e3d1c)",
+  ops:[["criterio",{es:"Color a mi criterio",en:"Color of my choosing",fr:"Couleur à mon choix"},"#b8733f"],["natural",{es:"Cobre natural",en:"Natural copper",fr:"Cuivre naturel"},"#c07a42"],["dorado",{es:"Dorado",en:"Golden",fr:"Doré"},"#c9a23a"],["rojo",{es:"Rojo",en:"Red",fr:"Rouge"},"#a8323a"],["rosa",{es:"Rosa",en:"Pink",fr:"Rose"},"#c97a92"],["morado",{es:"Morado",en:"Purple",fr:"Violet"},"#6e4a8e"],["azul",{es:"Azul",en:"Blue",fr:"Bleu"},"#3f63a6"],["verde",{es:"Verde",en:"Green",fr:"Vert"},"#3f7f5a"],["naranja",{es:"Naranja",en:"Orange",fr:"Orange"},"#d0732e"],["cafe",{es:"Café",en:"Brown",fr:"Marron"},"#6b4428"]], def:"criterio"},
+ {id:"plata", n:{es:"Plata",en:"Silver",fr:"Argent"}, d:{es:"Ley 925, 950 o 999",en:"Sterling 925, 950 or 999",fr:"Titre 925, 950 ou 999"}, sw:"radial-gradient(circle at 35% 30%,#ffffff,#c9ced4 55%,#7d858d)",
+  ops:[["925",{es:"925 · la más resistente",en:"925 · the most durable",fr:"925 · la plus résistante"},null,999],["950",{es:"950",en:"950",fr:"950"},null,1111],["999",{es:"999 · plata pura",en:"999 · fine silver",fr:"999 · argent pur"},null,1555]], def:"925"},
+ {id:"oro", n:{es:"Oro",en:"Gold",fr:"Or"}, d:{es:"Sólido de 10k a 24k · se cotiza",en:"Solid 10k to 24k · quoted",fr:"Massif 10k à 24k · sur devis"}, sw:"radial-gradient(circle at 35% 30%,#fff1b8,#e0b444 55%,#8a6410)",
+  ops:[["10k",{es:"10k",en:"10k",fr:"10k"}],["14k",{es:"14k",en:"14k",fr:"14k"}],["18k",{es:"18k",en:"18k",fr:"18k"}],["22k",{es:"22k",en:"22k",fr:"22k"}],["24k",{es:"24k",en:"24k",fr:"24k"}]], def:"14k"}
+];
+var MAT = { cobre:METALES[0].n, plata:METALES[1].n, oro:METALES[2].n,
+ laton:{es:"Latón",en:"Brass",fr:"Laiton"}, aluminio:{es:"Aluminio",en:"Aluminium",fr:"Aluminium"}, gamuza:{es:"Gamuza",en:"Suede",fr:"Daim"}, volcanica:{es:"Piedra volcánica",en:"Lava stone",fr:"Pierre de lave"},
+ cristal:{es:"Cristal",en:"Crystal",fr:"Cristal"}, pirita:{es:"Pirita",en:"Pyrite",fr:"Pyrite"}, resina:{es:"Resina",en:"Resin",fr:"Résine"}, cuentas:{es:"Cuentas",en:"Beads",fr:"Perles"}, "cuarzo-verde":{es:"Cuarzo verde",en:"Green quartz",fr:"Quartz vert"}, ionita:{es:"Ionita",en:"Ionite",fr:"Ionite"} };
+/* piedras: id, nombre, color claro, color profundo, asociación tradicional */
+var PIEDRAS = [
+ ["cuarzo",{es:"Cuarzo blanco",en:"Clear quartz",fr:"Quartz blanc"},"#ffffff","#b9c6cf",{es:"la claridad",en:"clarity",fr:"la clarté"}],
+ ["cuarzo-rosa",{es:"Cuarzo rosa",en:"Rose quartz",fr:"Quartz rose"},"#fbd3db","#d98d9c",{es:"la ternura y el amor propio",en:"tenderness and self-love",fr:"la tendresse et l'amour de soi"}],
+ ["amatista",{es:"Amatista",en:"Amethyst",fr:"Améthyste"},"#c9a2e6","#6c3b8e",{es:"la calma y la templanza",en:"calm and temperance",fr:"le calme et la tempérance"}],
+ ["citrino",{es:"Citrino",en:"Citrine",fr:"Citrine"},"#fde39a","#c98a17",{es:"la luz, el ánimo y la abundancia",en:"light, cheer and abundance",fr:"la lumière, l'entrain et l'abondance"}],
+ ["calcita",{es:"Calcita",en:"Calcite",fr:"Calcite"},"#f8eed3","#cdb98a",{es:"la suavidad para empezar de nuevo",en:"gentleness to begin again",fr:"la douceur pour recommencer"}],
+ ["agata",{es:"Ágata",en:"Agate",fr:"Agate"},"#dcbb98","#7a5236",{es:"el equilibrio y el arraigo",en:"balance and grounding",fr:"l'équilibre et l'ancrage"}],
+ ["cornalina",{es:"Cornalina",en:"Carnelian",fr:"Cornaline"},"#f19a5e","#9e3b18",{es:"la vitalidad y la valentía",en:"vitality and courage",fr:"la vitalité et le courage"}],
+ ["opalo",{es:"Ópalo de fuego",en:"Fire opal",fr:"Opale de feu"},"#ffb766","#d4471c",{es:"el fuego creativo",en:"creative fire",fr:"le feu créatif"}],
+ ["cianita",{es:"Cianita",en:"Kyanite",fr:"Cyanite"},"#9dc0ea","#2b4f8c",{es:"la comunicación serena",en:"calm communication",fr:"la communication sereine"}],
+ ["coral",{es:"Coral rojo",en:"Red coral",fr:"Corail rouge"},"#f17a7d","#9c1c24",{es:"la protección y la vitalidad",en:"protection and vitality",fr:"la protection et la vitalité"}],
+ ["turquesa",{es:"Turquesa",en:"Turquoise",fr:"Turquoise"},"#8fe3da","#1f8b86",{es:"la protección del viajero",en:"the traveler's protection",fr:"la protection du voyageur"}],
+ ["crisocola",{es:"Crisocola",en:"Chrysocolla",fr:"Chrysocolle"},"#6fd0c2","#1c6f86",{es:"la palabra amable",en:"kind speech",fr:"la parole douce"}],
+ ["hematita",{es:"Hematita",en:"Hematite",fr:"Hématite"},"#a9adb3","#2e3136",{es:"la firmeza y el arraigo",en:"steadiness and grounding",fr:"la fermeté et l'ancrage"}],
+ ["ojo-tigre",{es:"Ojo de tigre",en:"Tiger's eye",fr:"Œil-de-tigre"},"#e9bd62","#6b4212",{es:"la voluntad y el enfoque",en:"will and focus",fr:"la volonté et la concentration"}],
+ ["lapislazuli",{es:"Lapislázuli",en:"Lapis lazuli",fr:"Lapis-lazuli"},"#6a86e0","#16245e",{es:"la verdad y la sabiduría",en:"truth and wisdom",fr:"la vérité et la sagesse"}],
+ ["jade",{es:"Jade",en:"Jade",fr:"Jade"},"#9bd9ae","#1f6b46",{es:"la armonía y la buena fortuna",en:"harmony and good fortune",fr:"l'harmonie et la bonne fortune"}],
+ ["piedra-luna",{es:"Piedra luna",en:"Moonstone",fr:"Pierre de lune"},"#ffffff","#a9b9cf",{es:"la intuición y los ciclos",en:"intuition and cycles",fr:"l'intuition et les cycles"}],
+ ["mokaita",{es:"Mokaita",en:"Mookaite",fr:"Mookaïte"},"#eab08f","#8a3d2e",{es:"la presencia en el aquí y el ahora",en:"presence in the here and now",fr:"la présence ici et maintenant"}],
+ ["granate",{es:"Granate",en:"Garnet",fr:"Grenat"},"#d9485f","#5a0f1e",{es:"la pasión y la constancia",en:"passion and constancy",fr:"la passion et la constance"}],
+ ["arena",{es:"Piedra arena",en:"Piedra arena (sand stone)",fr:"Piedra arena (pierre de sable)"},"#e0a476","#6e3f22",{es:"la buena suerte y el ánimo en alto",en:"good luck and high spirits",fr:"la chance et le bon moral"}],
+ ["obsidiana",{es:"Obsidiana dorada",en:"Golden obsidian",fr:"Obsidienne dorée"},"#7a6648","#0f0c0a",{es:"el autoconocimiento",en:"self-knowledge",fr:"la connaissance de soi"}],
+ ["ambar",{es:"Ámbar",en:"Amber",fr:"Ambre"},"#ffc46b","#a2520b",{es:"la calidez y la memoria",en:"warmth and memory",fr:"la chaleur et la mémoire"}],
+ ["venturina",{es:"Venturina",en:"Aventurine",fr:"Aventurine"},"#94dcae","#2c7a4a",{es:"la oportunidad y la frescura",en:"opportunity and freshness",fr:"l'opportunité et la fraîcheur"}],
+ ["ojo-gato",{es:"Ojo de gato",en:"Cat's eye",fr:"Œil-de-chat"},"#f6d6e0","#9b6f9a",{es:"la atracción y el amor",en:"attraction and love",fr:"l'attirance et l'amour"}],
+ ["lepidolita",{es:"Lepidolita",en:"Lepidolite",fr:"Lépidolite"},"#dcc0ea","#7d5a94",{es:"la serenidad",en:"serenity",fr:"la sérénité"}],
+ ["turmalina",{es:"Turmalina negra",en:"Black tourmaline",fr:"Tourmaline noire"},"#66666e","#0b0b0d",{es:"la protección y los límites",en:"protection and boundaries",fr:"la protection et les limites"}],
+ ["aguamarina",{es:"Cuarzo aguamarina",en:"Aquamarine quartz",fr:"Quartz aigue-marine"},"#c6eef3","#4fa7b8",{es:"la fluidez y el mar en calma",en:"flow and a calm sea",fr:"la fluidité et la mer calme"}]
+];
+var PMAP = {}; PIEDRAS.forEach(function (p) { PMAP[p[0]] = p; });
+var INTENCIONES = [["proteccion",{es:"Protección",en:"Protection",fr:"Protection"}],["amor",{es:"Amor y vínculo",en:"Love and bond",fr:"Amour et lien"}],["claridad",{es:"Claridad",en:"Clarity",fr:"Clarté"}],["calma",{es:"Calma",en:"Calm",fr:"Calme"}],["abundancia",{es:"Abundancia",en:"Abundance",fr:"Abondance"}],["comienzo",{es:"Un comienzo",en:"A new beginning",fr:"Un commencement"}],["soltar",{es:"Soltar",en:"Letting go",fr:"Lâcher prise"}],["criterio",{es:"Que la elija Tania",en:"Let Tania choose",fr:"Que Tania choisisse"}]];
+var IMAP = {}; INTENCIONES.forEach(function (i) { IMAP[i[0]] = i[1]; });
+function metalById(id) { for (var i = 0; i < METALES.length; i++) if (METALES[i].id === id) return METALES[i]; return METALES[0]; }
+function tipoById(id) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].id === id) return TIPOS[i]; return TIPOS[0]; }
+function opOf(m, op) { for (var i = 0; i < m.ops.length; i++) if (m.ops[i][0] === op) return m.ops[i]; return m.ops[0]; }
+function basePrice(metal, op) { if (metal === "oro") return null; if (metal === "plata") return opOf(METALES[1], op)[3] || 999; return 999; }
+function priceOf(p) { var b = basePrice(p.metal, p.op); return b == null ? null : b + p.piedras.length * PRECIO_PIEDRA; }
+function gemBg(id) { var p = PMAP[id]; if (!p) return "#ccc"; return "radial-gradient(circle at 34% 30%," + p[2] + " 0%," + p[3] + " 78%)"; }
 
-  /* ---- coreografía ---- */
-  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function sm(x) { x = cl(x); return x * x * (3 - 2 * x); }
-  function restPos(i) {
-    var side = pieces[i].getAttribute("data-side"), ph = PW * 1.25;
-    if (MOB) return { x: W / 2, y: Math.max(84 + ph / 2 + 8, H * 0.36), side: 0 };
-    var off = Math.min(W * 0.17, 260);
-    return { x: side === "l" ? W / 2 - off : W / 2 + off, y: H * 0.52, side: side === "l" ? -1 : 1 };
+/* ---------- estado ---------- */
+var cfg = { tipo:"pulsera", metal:"cobre", op:"criterio", piedras:["amatista"], intencion:"claridad", nota:"", ref:null, refName:null };
+var cart = []; try { cart = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { cart = []; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+
+/* ---------- vista previa SVG de la pieza ---------- */
+function metalColors(m, op) {
+ if (m === "plata") return ["#f4f6f8", "#9aa3ab"];
+ if (m === "oro") return ["#fbe6a2", "#b8860b"];
+ var c = opOf(METALES[0], op)[2] || "#b8733f"; return [shade(c, 40), c];
+}
+function shade(hex, a) { var n = parseInt(hex.slice(1), 16), r = (n >> 16) + a, g = ((n >> 8) & 255) + a, b = (n & 255) + a; function c(x) { return Math.max(0, Math.min(255, x)); } return "#" + ((1 << 24) + (c(r) << 16) + (c(g) << 8) + c(b)).toString(16).slice(1); }
+function gemDefs(ids) { return ids.map(function (id, i) { var p = PMAP[id] || ["", "", "#eee", "#999"]; return '<radialGradient id="g' + i + '" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="' + p[2] + '"/><stop offset="1" stop-color="' + p[3] + '"/></radialGradient>'; }).join(""); }
+function starsSvg() { var s = ""; for (var i = 0; i < 46; i++) { var x = (Math.sin(i * 91.7) * 0.5 + 0.5) * 320, y = (Math.sin(i * 47.3 + 1) * 0.5 + 0.5) * 320, r = 0.4 + ((i * 37) % 10) / 14; s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="#fff7e8" opacity="' + (0.25 + ((i * 13) % 10) / 16).toFixed(2) + '"/>'; } return s; }
+var STARS = starsSvg();
+function ringDots() { var s = ""; for (var i = 0; i < 12; i++) { var a = i / 12 * Math.PI * 2; s += '<circle cx="' + (160 + Math.cos(a) * 146).toFixed(1) + '" cy="' + (160 + Math.sin(a) * 146).toFixed(1) + '" r="2.4" fill="#ecc873"/>'; } return s; }
+var RING = ringDots();
+function gem(x, y, r, i) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="url(#g' + i + ')" stroke="rgba(0,0,0,.35)" stroke-width=".8"/><circle cx="' + (x - r * .35).toFixed(1) + '" cy="' + (y - r * .4).toFixed(1) + '" r="' + (r * .22).toFixed(1) + '" fill="#fff" opacity=".75"/>'; }
+function drawPiece(p) {
+ var mc = metalColors(p.metal, p.op), ids = p.piedras.length ? p.piedras : [], n = ids.length, out = "";
+ var defs = '<defs><linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + mc[0] + '"/><stop offset="1" stop-color="' + mc[1] + '"/></linearGradient>' + gemDefs(ids) + '</defs>';
+ var weave = 'stroke="url(#mt)" fill="none" stroke-linecap="round"';
+ if (p.tipo === "collar") {
+  out += '<path d="M70 70 C 80 190, 240 190, 250 70" ' + weave + ' stroke-width="7"/><path d="M70 70 C 80 190, 240 190, 250 70" stroke="' + mc[1] + '" stroke-width="7" fill="none" stroke-dasharray="2 5" opacity=".55"/>';
+  var cx = 160, cy = 178; out += '<path d="M160 168 L160 182" stroke="url(#mt)" stroke-width="3"/>';
+  if (n) { out += gem(cx, cy + 26, 20, 0); for (var i = 1; i < n; i++) { var tt = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.11, u = 0.5 + tt; var bx = Math.pow(1 - u, 3) * 70 + 3 * Math.pow(1 - u, 2) * u * 80 + 3 * (1 - u) * u * u * 240 + Math.pow(u, 3) * 250; var by = Math.pow(1 - u, 3) * 70 + 3 * Math.pow(1 - u, 2) * u * 190 + 3 * (1 - u) * u * u * 190 + Math.pow(u, 3) * 70; out += gem(bx, by, 10, i); } }
+  else out += '<circle cx="160" cy="200" r="14" fill="none" stroke="url(#mt)" stroke-width="5"/>';
+ } else if (p.tipo === "anillo") {
+  out += '<ellipse cx="160" cy="190" rx="70" ry="60" ' + weave + ' stroke-width="16"/><ellipse cx="160" cy="190" rx="70" ry="60" stroke="' + mc[1] + '" stroke-width="16" fill="none" stroke-dasharray="3 6" opacity=".45"/>';
+  if (n) { out += '<path d="M134 132 Q160 112 186 132" stroke="url(#mt)" stroke-width="6" fill="none"/>' + gem(160, 112, 28, 0); for (var j = 1; j < n; j++) { var a = -Math.PI / 2 + (j % 2 ? -1 : 1) * Math.ceil(j / 2) * 0.42; out += gem(160 + Math.cos(a) * 70, 190 + Math.sin(a) * 60, 9, j); } }
+ } else if (p.tipo === "aretes") {
+  [110, 210].forEach(function (x, k) { out += '<path d="M' + x + ' 70 q 18 -22 26 4" ' + weave + ' stroke-width="4"/><path d="M' + x + ' 74 L' + x + ' 120" stroke="url(#mt)" stroke-width="5"/>';
+   if (n) { for (var q = 0; q < Math.min(n, 3); q++) out += gem(x, 140 + q * 40, q === 0 ? 17 : 12, q); } else out += '<circle cx="' + x + '" cy="140" r="16" fill="none" stroke="url(#mt)" stroke-width="5"/>'; });
+ } else {
+  out += '<ellipse cx="160" cy="168" rx="112" ry="64" ' + weave + ' stroke-width="14"/><ellipse cx="160" cy="168" rx="112" ry="64" stroke="' + mc[1] + '" stroke-width="14" fill="none" stroke-dasharray="3 6" opacity=".45"/>';
+  for (var k = 0; k < n; k++) { var aa = Math.PI / 2 + (k - (n - 1) / 2) * 0.36; out += gem(160 + Math.cos(aa) * 112, 168 + Math.sin(aa) * 64, n > 3 ? 14 : 17, k); }
+ }
+ return defs + STARS + RING + out;
+}
+
+/* ---------- render de textos fijos ---------- */
+function renderStatic() {
+ document.querySelectorAll("[data-s]").forEach(function (el) { var k = el.getAttribute("data-s"); if (S[k]) el.textContent = tr(k); });
+ $("bkClose").setAttribute("aria-label", L() === "en" ? "Close" : L() === "fr" ? "Fermer" : "Cerrar");
+}
+
+/* ---------- configurador ---------- */
+function tipoIcon(id) {
+ var c = 'stroke="#9a7209" fill="none" stroke-width="2.2" stroke-linecap="round"';
+ if (id === "collar") return '<svg viewBox="0 0 54 40"><path d="M8 4 C 10 26, 44 26, 46 4" ' + c + '/><circle cx="27" cy="31" r="5" fill="#9a7209"/></svg>';
+ if (id === "anillo") return '<svg viewBox="0 0 54 40"><ellipse cx="27" cy="25" rx="12" ry="11" ' + c + ' stroke-width="3.2"/><circle cx="27" cy="11" r="5" fill="#9a7209"/></svg>';
+ if (id === "aretes") return '<svg viewBox="0 0 54 40"><path d="M17 6 v14 M37 6 v14" ' + c + '/><circle cx="17" cy="26" r="5" fill="#9a7209"/><circle cx="37" cy="26" r="5" fill="#9a7209"/></svg>';
+ return '<svg viewBox="0 0 54 40"><ellipse cx="27" cy="20" rx="21" ry="12" ' + c + ' stroke-width="3.2"/><circle cx="27" cy="32" r="4.5" fill="#9a7209"/></svg>';
+}
+function renderCfg() {
+ $("optTipo").innerHTML = TIPOS.map(function (t) { return '<button type="button" class="opt" data-tipo="' + t.id + '" aria-pressed="' + (cfg.tipo === t.id) + '">' + tipoIcon(t.id) + '<b>' + esc(t3(t.n)) + '</b></button>'; }).join("");
+ $("optMetal").innerHTML = METALES.map(function (m) { var b = basePrice(m.id, m.id === "plata" ? "925" : null); return '<button type="button" class="opt" data-metal="' + m.id + '" aria-pressed="' + (cfg.metal === m.id) + '"><span class="swatch" style="background:' + m.sw + '"></span><b>' + esc(t3(m.n)) + '</b><small>' + esc(t3(m.d)) + '</small><small>' + (b ? tr("from") + " " + money(b) : esc(tr("quote"))) + '</small></button>'; }).join("");
+ var m = metalById(cfg.metal);
+ $("optMetalOp").innerHTML = m.ops.map(function (o) { return '<button type="button" class="chip" data-op="' + o[0] + '" aria-pressed="' + (cfg.op === o[0]) + '">' + (o[2] ? '<span class="gem" style="display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;background:' + o[2] + '"></span>' : "") + esc(t3(o[1])) + (o[3] ? " · " + money(o[3]) : "") + '</button>'; }).join("");
+ $("optPiedras").innerHTML = PIEDRAS.map(function (p) { return '<button type="button" class="stone" data-st="' + p[0] + '" aria-pressed="' + (cfg.piedras.indexOf(p[0]) > -1) + '" title="' + esc(tr("trad") + " " + t3(p[4])) + '"><span class="gem" style="background:' + gemBg(p[0]) + '"></span>' + esc(t3(p[1])) + '</button>'; }).join("");
+ $("stoneCount").textContent = cfg.piedras.length + " / " + MAX_PIEDRAS;
+ $("optIntencion").innerHTML = INTENCIONES.map(function (i) { return '<button type="button" class="chip" data-int="' + i[0] + '" aria-pressed="' + (cfg.intencion === i[0]) + '">' + esc(t3(i[1])) + '</button>'; }).join("");
+ if ($("cfgNota").value !== cfg.nota) $("cfgNota").value = cfg.nota;
+ renderSummary();
+}
+function pieceTitle(p) { var t = t3(tipoById(p.tipo).n); return p.refName ? t + " · " + tr("inspired").toLowerCase() + " «" + t3(p.refName) + "»" : t + " · " + t3(metalById(p.metal).n); }
+function metalLabel(p) { var m = metalById(p.metal), o = opOf(m, p.op); return t3(m.n) + (p.metal === "cobre" ? " · " + t3(o[1]) : " " + o[0]); }
+function renderSummary() {
+ $("pieceSvg").innerHTML = drawPiece(cfg);
+ $("pieceSvg").setAttribute("aria-label", pieceTitle(cfg));
+ $("sumTitle").textContent = (cfg.refName ? tr("inspired") + " «" + t3(cfg.refName) + "»" : tr("yours") + " " + t3(tipoById(cfg.tipo).n).toLowerCase());
+ var st = cfg.piedras.length ? cfg.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : tr("nostones");
+ $("sumList").innerHTML = '<li><b>' + esc(t3(tipoById(cfg.tipo).n)) + '</b></li><li>' + esc(tr("metal")) + ': <b>' + esc(metalLabel(cfg)) + '</b></li><li>' + esc(tr("stones")) + ': <b>' + esc(st) + '</b></li><li>' + esc(tr("intent")) + ': <b>' + esc(t3(IMAP[cfg.intencion])) + '</b></li>';
+ var pr = priceOf(cfg);
+ $("sumPrice").innerHTML = pr == null ? esc(tr("quote")) + '<small>' + esc(tr("gold.note")) + '</small>' : money(pr) + '<small>' + esc(pr >= ENVIO_DESDE ? tr("ship.ok") : tr("ship.zero")) + '</small>';
+ $("addCfg").textContent = pr == null ? tr("cfg.addq") : tr("cfg.add");
+}
+function bindCfg() {
+ document.getElementById("configura").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tipo) { cfg.tipo = b.dataset.tipo; }
+  else if (b.dataset.metal) { cfg.metal = b.dataset.metal; cfg.op = metalById(cfg.metal).def; }
+  else if (b.dataset.op) { cfg.op = b.dataset.op; }
+  else if (b.dataset.st) {
+   var id = b.dataset.st, i = cfg.piedras.indexOf(id);
+   if (i > -1) cfg.piedras.splice(i, 1);
+   else if (cfg.piedras.length >= MAX_PIEDRAS) { $("stoneNote").textContent = tr("max"); return; }
+   else { cfg.piedras.push(id); $("stoneNote").textContent = t3(PMAP[id][1]) + " · " + tr("trad").toLowerCase() + " " + t3(PMAP[id][4]) + "."; }
   }
-  function setOn(el, on) { if (el.classList.contains("on") !== on) { el.classList.toggle("on", on); starsDirty = true; } }
-  var target = 0, cur = 0, prevT = performance.now(), dirty = true, starsDirty = true, lastCur = -1;
-  function readScroll() {
-    var max = Math.max(1, jy.offsetHeight - H);
-    target = cl((window.scrollY || 0) / max);
-  }
-  function update(p) {
-    var u = p * U_TOTAL;
-    setOn(intro, u < 1.0);
-    setOn(outro, u > U_INTRO + N * U_PIECE + 0.1);
-    /* anillo de 12 circulitos: arriba del título; al bajar se abre como portal y se desvanece */
-    var ib = intro.getBoundingClientRect();
-    var ry0 = Math.max(110, ib.top - (MOB ? 78 : 92)), vx = W / 2, vy = H * (MOB ? 0.40 : 0.44);
-    var k = sm((u - 1.0) / 0.8), rs = 1 + 5 * Math.pow(cl((u - 1.0) / 0.8), 1.5);
-    ring.style.opacity = (1 - k).toFixed(3);
-    ring.style.visibility = k > 0.995 ? "hidden" : "visible";
-    ring.style.transform = "translate3d(" + ((vx - W / 2) * k).toFixed(1) + "px," + (ry0 + (vy - ry0) * k - H / 2).toFixed(1) + "px,0)";
-    ring.style.setProperty("--rr", (56 * rs).toFixed(1) + "px");   /* se abre el radio; los circulitos siguen nítidos */
-    for (var i = 0; i < N; i++) {
-      var lu = u - U_INTRO - i * U_PIECE, el = pieces[i], cap = caps[i];
-      if (lu < 0 || lu > U_PIECE) { el.style.opacity = "0"; el.style.visibility = "hidden"; setOn(cap, false); continue; }
-      var R = restPos(i), ph = PW * 1.25;
-      var a = cl(lu / 0.9), e = 1 - Math.pow(1 - a, 3);
-      var s = 0.08 + 0.92 * e, x = vx + (R.x - vx) * e, y = vy + (R.y - vy) * e, op = cl(a * 5), rot = (1 - e) * R.side * 16;
-      y -= (lu - 1.25) * (MOB ? 14 : 26);               /* paralaje suave mientras descansa */
-      var l = sm((lu - 1.62) / 0.38);                    /* salida: regresa a la profundidad */
-      s *= 1 - 0.72 * l; x += (vx - x) * l * 0.85; y += (H * 0.30 - y) * l * 0.85; rot -= R.side * l * 10;
-      op *= 1 - sm((l - 0.7) / 0.3);
-      el.style.visibility = op < 0.01 ? "hidden" : "visible";
-      el.style.opacity = op.toFixed(3);
-      el.style.transform = "translate3d(" + (x - PW / 2).toFixed(1) + "px," + (y - ph / 2).toFixed(1) + "px,0) rotateY(" + rot.toFixed(2) + "deg) scale(" + s.toFixed(4) + ")";
-      setOn(cap, lu > 0.92 && lu < 1.62);
-    }
-    glows[0].style.transform = "translate3d(0," + (-p * 10).toFixed(2) + "vh,0)";
-    glows[1].style.transform = "translate3d(0," + (-p * 28).toFixed(2) + "vh,0)";
-    glows[2].style.transform = "translate3d(0," + (-p * 46).toFixed(2) + "vh,0)";
-    window.__JY = { u: u, p: p };
-  }
-  function tick(now) {
-    var dt = Math.min(64, now - prevT) / 16.667; prevT = now;
-    readScroll();
-    var kk = NOLERP ? 1 : 1 - Math.pow(1 - 0.12, dt);
-    cur += (target - cur) * kk; if (Math.abs(target - cur) < 0.00004) cur = target;
-    if (dirty || cur * U_TOTAL < 1.9 || Math.abs(cur - lastCur) > 0.00002) { update(cur); lastCur = cur; dirty = false; }
-    if (starsDirty) { clearRects = textRects(); starsDirty = false; lastStarKey = ""; }
-    drawStars(window.scrollY || 0);
-    requestAnimationFrame(tick);
-  }
-  /* los textos terminan su transición: recalcular zonas sin estrellas */
-  document.addEventListener("transitionend", function () { starsDirty = true; });
-  document.addEventListener("gitania:lang", function () { starsDirty = true; dirty = true; });
-  addEventListener("resize", resize);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dirty = true; starsDirty = true; });
-  resize(); readScroll(); cur = target; update(cur);
-  requestAnimationFrame(tick);
+  else if (b.dataset.int) { cfg.intencion = b.dataset.int; }
+  else if (b.id === "addCfg") { addToCart(clonePiece(cfg), b); return; }
+  else return;
+  renderCfg();
+ });
+ $("cfgNota").addEventListener("input", function () { cfg.nota = this.value.slice(0, 200); });
+}
+function clonePiece(p) { return { tipo:p.tipo, metal:p.metal, op:p.op, piedras:p.piedras.slice(), intencion:p.intencion, nota:(p.nota || "").trim(), ref:p.ref || null, refName:p.refName || null, img:p.img || null }; }
+
+/* ---------- catálogo ---------- */
+var J = window.GITANIA_JOYAS || [], filtro = "todas";
+function pieceFrom(j) {
+ var piedras = (j.piedras || []).filter(function (s) { return PMAP[s]; }).slice(0, 3);
+ var metal = j.metal === "plata" ? "plata" : "cobre";
+ return { tipo:j.tipo, metal:metal, op:metal === "plata" ? "925" : "criterio", piedras:piedras, intencion:"criterio", nota:"", ref:j.id, refName:j.nombre || null, img:"../../assets/joyas/" + j.id + "-440.webp" };
+}
+function autoName(j) {
+ var tn = j.tipo === "arte" ? null : tipoById(j.tipo).n, l = L();
+ var parts = []; if (j.metal) parts.push(t3(MAT[j.metal])); (j.piedras || []).slice(0, 2).forEach(function (s) { if (PMAP[s]) parts.push(t3(PMAP[s][1])); });
+ var amp = l === "es" ? " y " : l === "fr" ? " et " : " and ";
+ var joined = parts.length > 1 ? parts.slice(0, -1).join(", ") + amp + parts[parts.length - 1] : (parts[0] || "");
+ if (l === "es") return t3(tn) + " de " + joined.toLowerCase();
+ if (l === "fr") return t3(tn) + " en " + joined.toLowerCase();
+ return joined + " " + t3(tn).toLowerCase();
+}
+function nameOf(j) { return j.nombre ? t3(j.nombre) : autoName(j); }
+function matLine(j) {
+ var a = []; if (j.metal) a.push(t3(MAT[j.metal])); (j.piedras || []).forEach(function (s) { if (PMAP[s]) a.push(t3(PMAP[s][1])); else if (MAT[s]) a.push(t3(MAT[s])); }); (j.extras || []).forEach(function (s) { if (MAT[s]) a.push(t3(MAT[s])); });
+ return a.join(" · ");
+}
+function renderFilters() {
+ var groups = [["todas", {es:tr("f.all")}]].concat(TIPOS.map(function (t) { return [t.id, t.pl]; })).concat([["arte", ARTE.pl]]);
+ $("filters").innerHTML = groups.map(function (g) { var n = g[0] === "todas" ? J.length : J.filter(function (j) { return j.tipo === g[0]; }).length; if (!n) return ""; return '<button type="button" class="chip" role="tab" data-f="' + g[0] + '" aria-pressed="' + (filtro === g[0]) + '">' + esc(g[0] === "todas" ? tr("f.all") : t3(g[1])) + ' · ' + n + '</button>'; }).join("");
+}
+function renderGrid() {
+ var list = J.filter(function (j) { return filtro === "todas" || j.tipo === filtro; });
+ $("grid").innerHTML = list.map(function (j) {
+  var nm = nameOf(j), isArt = j.tipo === "arte", p = isArt ? null : pieceFrom(j), pr = p ? priceOf(p) : null, inCart = cart.some(function (c) { return c.ref === j.id; });
+  var acts = isArt ? '<a class="btn ink" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Hola Tania, me interesa la pieza «" + nm + "» del catálogo de joyas.") + '" target="_blank" rel="noopener">' + esc(tr("ask")) + '</a>'
+   : '<button type="button" class="btn ink' + (inCart ? " added" : "") + '" data-want="' + j.id + '">' + esc(inCart ? tr("cfg.added") : tr("want")) + '</button><button type="button" class="btn edit" data-edit="' + j.id + '">' + esc(tr("edit")) + '</button>';
+  return '<article class="card"><div class="ph"><img src="../../assets/joyas/' + j.id + '-440.webp" srcset="../../assets/joyas/' + j.id + '-440.webp 440w, ../../assets/joyas/' + j.id + '-880.webp 880w" sizes="(max-width:560px) 46vw, 260px" alt="' + esc(nm + " · " + matLine(j) + " · Gitania") + '" width="440" height="440" loading="lazy" decoding="async"></div>' +
+   '<div class="tx"><h3>' + esc(nm) + '</h3><p class="mt">' + esc(matLine(j)) + '</p><p class="pr">' + (isArt ? esc(tr("art")) : esc(tr("likeit")) + ": <b>" + money(pr) + "</b>") + '</p><div class="acts">' + acts + '</div></div></article>';
+ }).join("");
+}
+function bindCat() {
+ $("filters").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; renderFilters(); renderGrid(); });
+ $("grid").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  var id = b.dataset.want || b.dataset.edit, j = J.filter(function (x) { return x.id === id; })[0]; if (!j) return;
+  if (b.dataset.want) { addToCart(pieceFrom(j), b); renderGrid(); }
+  else { var p = pieceFrom(j); cfg = clonePiece(p); if (!cfg.piedras.length) cfg.piedras = []; renderCfg(); document.getElementById("configura").scrollIntoView({ behavior: "smooth" }); }
+ });
+}
+
+/* ---------- canastita ---------- */
+function total() { var s = 0, q = false; cart.forEach(function (p) { var v = priceOf(p); if (v == null) q = true; else s += v; }); return { s: s, quote: q }; }
+function addToCart(p, btn) {
+ p.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); cart.push(p); save(); renderCart(true);
+ if (btn && btn.id === "addCfg") { btn.textContent = tr("cfg.added"); setTimeout(function () { renderSummary(); }, 1400); }
+}
+function itemDesc(p) { var st = p.piedras.length ? p.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : tr("nostones"); return metalLabel(p) + " · " + st + " · " + tr("intent") + ": " + t3(IMAP[p.intencion]); }
+function miniSvg(p) { return '<svg class="mini" viewBox="0 0 320 320">' + drawPiece(p).replace(/id="(g\d|mt)"/g, function (m, a) { return 'id="' + a + p.uid + '"'; }).replace(/url\(#(g\d|mt)\)/g, function (m, a) { return "url(#" + a + p.uid + ")"; }) + '</svg>'; }
+function renderCart(bump) {
+ var T = total(), n = cart.length;
+ ["bkN", "bkN2"].forEach(function (id) { $(id).textContent = n; });
+ var tt = T.quote ? (T.s ? money(T.s) + " + " + tr("quote").toLowerCase() : tr("quote")) : money(T.s);
+ $("bkTot").textContent = tt; $("bkTot2").textContent = n ? tt : "$0 MXN";
+ $("bkShip").textContent = !n ? tr("ship.zero") : T.s >= ENVIO_DESDE || T.quote ? tr("ship.ok") : tr("ship.left").replace("{x}", money(ENVIO_DESDE - T.s));
+ $("bkList").innerHTML = n ? cart.map(function (p) { var v = priceOf(p); return '<li>' + (p.img ? '<img src="' + esc(p.img) + '" alt="" width="52" height="52">' : miniSvg(p)) + '<div class="nm">' + esc(pieceTitle(p)) + '<small>' + esc(itemDesc(p)) + '</small></div><div class="rt">' + (v == null ? esc(tr("quote")) : money(v)) + '<button type="button" class="rm" data-rm="' + p.uid + '">' + esc(tr("bk.rm")) + '</button></div></li>'; }).join("") : '<li class="empty">' + esc(tr("bk.empty")) + '</li>';
+ $("bkPay").disabled = !n; $("bkPay").textContent = T.quote ? tr("bk.quote") : tr("bk.pay");
+ $("envGo").textContent = T.quote ? tr("env.goq") : tr("env.go");
+ $("envFine").textContent = T.quote ? tr("gold.note") : tr("env.fine");
+ if (!n) $("envio").hidden = true;
+ if (bump) { document.querySelectorAll(".bk-ico").forEach(function (el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }); var tb = $("bkTot"); tb.classList.remove("bump"); void tb.offsetWidth; tb.classList.add("bump"); }
+}
+function orderText(d) {
+ var T = total(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + " — " + itemDesc(p) + (p.nota ? " — Nota: " + p.nota : "") + " — " + (v == null ? "cotización" : money(v)); });
+ var s = "Hola Tania, quiero esta joya de Gitania:\n" + lines.join("\n") + "\nTotal: " + (T.quote ? (T.s ? money(T.s) + " + oro por cotizar" : "oro por cotizar") : money(T.s));
+ if (d) s += "\n\nDatos de envío:\n- Recibe: " + d.nombre + "\n- Teléfono: " + d.telefono + "\n- Dirección: " + d.calle + ", col. " + d.colonia + ", CP " + d.cp + ", " + d.ciudad + ", " + d.estado + (d.referencias ? "\n- Referencias: " + d.referencias : "");
+ return s;
+}
+function waUrl(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+function bindCart() {
+ $("bkList").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (!b) return; cart = cart.filter(function (p) { return p.uid !== b.dataset.rm; }); save(); renderCart(true); renderGrid(); });
+ $("bkPay").addEventListener("click", function () { if (!cart.length) return; var f = $("envio"); f.hidden = false; var first = f.querySelector("input:not([value])"); setTimeout(function () { (f.elements.nombre.value ? f.elements.telefono : f.elements.nombre).focus({ preventScroll: false }); }, 60); });
+ $("bkBar").addEventListener("click", function () { $("basket").classList.add("open"); $("bkBar").setAttribute("aria-expanded", "true"); });
+ $("bkClose").addEventListener("click", function () { $("basket").classList.remove("open"); $("bkBar").setAttribute("aria-expanded", "false"); });
+ var f = $("envio"), err = $("envErr"), busy = false;
+ try { var sv = JSON.parse(sessionStorage.getItem("gitania_envio") || "{}"); Object.keys(sv).forEach(function (k) { if (f.elements[k]) f.elements[k].value = sv[k]; }); } catch (e) {}
+ f.addEventListener("input", function (e) { if (e.target.name) e.target.removeAttribute("aria-invalid"); err.textContent = ""; try { sessionStorage.setItem("gitania_envio", JSON.stringify(data())); } catch (x) {} });
+ function data() { var d = {}; ["nombre", "telefono", "calle", "colonia", "cp", "ciudad", "estado", "referencias"].forEach(function (k) { d[k] = (f.elements[k].value || "").replace(/\s+/g, " ").trim(); }); return d; }
+ f.addEventListener("submit", function (e) {
+  e.preventDefault(); if (busy || !cart.length) return;
+  var d = data(), bad = [];
+  function chk(k, ok) { if (!ok) { bad.push(f.querySelector('[name="' + k + '"]').closest("label").querySelector("span").textContent.replace(/ \(.*\)$/, "").toLowerCase()); f.elements[k].setAttribute("aria-invalid", "true"); } }
+  chk("nombre", d.nombre.length >= 3); chk("telefono", d.telefono.replace(/\D/g, "").length >= 10); chk("calle", d.calle.length >= 3); chk("colonia", d.colonia.length >= 2); chk("cp", /^\d{5}$/.test(d.cp)); chk("ciudad", d.ciudad.length >= 2); chk("estado", d.estado.length >= 2);
+  if (bad.length) { err.textContent = tr("env.check") + bad.join(", ") + "."; var b1 = f.querySelector('[aria-invalid="true"]'); if (b1) b1.focus(); return; }
+  var T = total(), msg = orderText(d);
+  if (T.quote) { window.open(waUrl(msg.replace("quiero esta joya", "quiero cotizar esta joya")), "_blank", "noopener"); err.textContent = tr("env.sent"); return; }
+  busy = true; var go = $("envGo"), lab = go.textContent; go.textContent = tr("env.opening"); go.disabled = true;
+  var body = { tipo: "joyeria", piezas: cart.map(function (p) { return { pieza: p.tipo, metal: { id: p.metal, op: p.op }, piedras: p.piedras, intencion: p.intencion, nota: p.nota || "", ref: p.ref || "" }; }), envio: d, total: T.s, idioma: L() };
+  fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+   .then(function (r) { return r.json().then(function (x) { if (!r.ok || !x.init_point) { var er = new Error(x.error || "error"); er.status = r.status; throw er; } return x; }); })
+   .then(function (x) { window.location.href = x.init_point; })
+   .catch(function () { busy = false; go.textContent = lab; go.disabled = false; err.innerHTML = tr("env.fallback").replace("{u}", esc(waUrl(msg))); });
+ });
+ var q = new URLSearchParams(location.search).get("pago");
+ if (q === "ok" || q === "proceso" || q === "error") { var st = $("bkStatus"); st.hidden = false; st.textContent = tr("pay." + q); if (q === "ok") { cart = []; save(); } $("basket").classList.add("open"); }
+}
+
+/* ---------- cielo: estrellas nítidas a resolución real ---------- */
+function sky() {
+ var c = $("stars"), x = c.getContext("2d"), REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, st = [], W, H, dpr;
+ function rnd(s) { var v = Math.sin(s * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
+ function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); st = []; var n = Math.round(W * H / 2600); for (var i = 0; i < n; i++) { var r = rnd(i + 5); st.push({ x: rnd(i + 1) * W, y: rnd(i + 3) * H, r: 0.35 + r * r * 1.15, a: 0.25 + rnd(i + 9) * 0.65, c: r > 0.93 ? "255,226,160" : r > 0.8 ? "190,240,235" : "255,250,240", tw: rnd(i + 17) * 6.28 }); } draw(0); }
+ function draw(t) { x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); for (var i = 0; i < st.length; i++) { var s = st[i], a = s.a * (REDUCE ? 1 : 0.78 + 0.22 * Math.sin(t / 1400 + s.tw)); x.fillStyle = "rgba(" + s.c + "," + a.toFixed(3) + ")"; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.2832); x.fill(); } }
+ size(); addEventListener("resize", size);
+ if (!REDUCE) { var last = 0; (function loop(t) { if (t - last > 120) { draw(t); last = t; } requestAnimationFrame(loop); })(0); }
+}
+
+function renderAll() { renderStatic(); document.querySelector('[data-s="hero.cta2"]').textContent = tr('hero.cta2') + ' · ' + J.length; renderCfg(); renderFilters(); renderGrid(); renderCart(false); }
+document.addEventListener("gitania:lang", function () { renderAll(); });
+sky(); bindCfg(); bindCat(); bindCart(); renderAll();
 })();
