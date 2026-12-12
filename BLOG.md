@@ -111,7 +111,17 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 
 - Ilustración del post: `assets/cards/<slug>-collage-gitania.webp`, webp optimizado (unos 90 KB), con `width` y `height` en proporción 3:4 (por ejemplo `280` y `373`).
 - Imagen social: `assets/og/og-<slug>.jpg`, 1200×630, menos de 300 KB. El texto a la izquierda y la ilustración a la derecha. Actualiza también `og:image:alt`.
-- `alt` y pie de figura en ES, EN y FR deben describir la escena que se ve. Si cambia la ilustración, se cambian también.
+- Si cambia la ilustración, se actualizan también el `alt` y el pie de figura en ES, EN y FR.
+
+## Pies de foto (regla de Tania, 11 dic 2026)
+
+- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `— Tania · Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. — Tania · Gitania`.
+- Cada post lleva su propia frase, sin repetir frases de otros posts.
+- **Nunca** descripciones literales de la escena, notas aclaratorias ni disclaimers («Una evocación nuestra, no una reproducción...», «Ilustración original de Gitania, 2026.»).
+- Lo mismo en EN y FR, con la misma autoría: `— Tania · Gitania`.
+- **Imágenes históricas o de archivo** (cartas antiguas, grabados, piezas de museo): pie igual de breve y limpio, solo con su crédito real (obra, autor o mazo, institución, dominio público). Nunca se atribuyen a Tania.
+- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Tania para Gitania sobre [tema del post]: …» (EN: «Original illustration by Tania for Gitania on …»; FR : « Illustration originale de Tania pour Gitania sur … »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
+- Antes de subir, revisa que ningún `<figcaption>` sea largo, descriptivo o lleve un disclaimer.
 
 ## Lista de revisión antes de subir
 
