@@ -166,7 +166,7 @@ function drawPiece(p) {
 
 
 /* ---------- lámina de taller: ensamblador a lápiz y acuarela (bases y piedras reales en capas) ---------- */
-var LAMV = "10";
+var LAMV = "11";
 var LS = {
  sheet:{es:"Lámina de taller",en:"Workshop sheet",fr:"Planche d'atelier"},
  measure:{es:"a tu medida",en:"made to measure",fr:"à ta mesure"},
@@ -207,7 +207,7 @@ function lamSlots(tipo, ids) {
    out.push({ id:id, k:id + i, x:x, y:y, s:13 * (0.8 + 0.2 * Math.sin(a)), r:deg(Math.atan2(15 * Math.cos(a), -37 * Math.sin(a))) - 180, sy:.82 }); });
  } else if (tipo === "collar") {
   ids.forEach(function (id, i) {
-   if (i === 0) { out.push({ id:id, k:id + i, x:51.9, y:82.6, s:9.6, r:0, sy:1 }); return; }
+   if (i === 0) { out.push({ id:id, k:id + i, x:51.7, y:84.6, s:9.6, r:0, sy:1 }); return; }
    var left = i % 2 === 1, k = Math.ceil(i / 2), dx = 10.5 * k, x = left ? 50 - dx : 50 + dx, y = 73.6 - 0.0179 * dx * dx;
    out.push({ id:id, k:id + i, x:x, y:y, s:7.2, r:deg(Math.atan(-0.0336 * (x - 50))), sy:1, left:left });
   });
