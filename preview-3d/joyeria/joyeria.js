@@ -166,7 +166,7 @@ function drawPiece(p) {
 
 
 /* ---------- lámina de taller: ensamblador a lápiz y acuarela (bases y piedras reales en capas) ---------- */
-var LAMV = "8";
+var LAMV = "9";
 var LS = {
  sheet:{es:"Lámina de taller",en:"Workshop sheet",fr:"Planche d'atelier"},
  measure:{es:"a tu medida",en:"made to measure",fr:"à ta mesure"},
