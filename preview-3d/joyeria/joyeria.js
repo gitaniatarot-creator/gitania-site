@@ -164,6 +164,110 @@ function drawPiece(p) {
  return defs + STARS + RING + out;
 }
 
+
+/* ---------- lámina de taller: ensamblador fotorrealista (bases y piedras reales en capas) ---------- */
+var LAMV = "5";
+var LS = {
+ sheet:{es:"Lámina de taller",en:"Workshop sheet",fr:"Planche d'atelier"},
+ measure:{es:"a tu medida",en:"made to measure",fr:"à ta mesure"},
+ pair:{es:"el par",en:"the pair",fr:"la paire"},
+ woven:{es:"tejido a mano",en:"hand-woven",fr:"tissé main"},
+ pick:{es:"elige tus piedras →",en:"choose your stones →",fr:"choisis tes pierres →"},
+ intent:{es:"intención",en:"intention",fr:"intention"},
+ cap:{es:"Boceto de tu pieza: la real es única y hecha a mano.",en:"A sketch of your piece: the real one is unique and handmade.",fr:"Esquisse de ta pièce : la vraie est unique et faite main."}
+};
+function lamBase(p) { var m = p.metal === "cobre" ? "cobre-" + (p.op || "criterio") : p.metal; return "lamina/base/" + p.tipo + "-" + m + ".webp?v=" + LAMV; }
+function lamStone(id) { return "lamina/st/" + id + ".webp?v=" + LAMV; }
+function deg(r) { return r * 180 / Math.PI; }
+/* posiciones en % de la lámina (medidas sobre cada base fotográfica) */
+function lamSlots(tipo, ids) {
+ var n = ids.length, out = [];
+ if (tipo === "pulsera") {
+  ids.forEach(function (id, i) { var a = Math.PI / 2 + (i - (n - 1) / 2) * 0.33, x = 50 + 39 * Math.cos(a), y = 46.5 + 16.2 * Math.sin(a);
+   out.push({ id:id, k:id + i, x:x, y:y, s:11.5 * (0.8 + 0.2 * Math.sin(a)), r:deg(Math.atan2(16.2 * Math.cos(a), -39 * Math.sin(a))) - 180, sy:.82 }); });
+ } else if (tipo === "collar") {
+  ids.forEach(function (id, i) {
+   if (i === 0) { out.push({ id:id, k:id + i, x:50, y:73.6, s:8.6, r:90, sy:1 }); return; }
+   var left = i % 2 === 1, k = Math.ceil(i / 2), t = 0.74 - (k - 1) * 0.22, x = 15 + 32.5 * t, y = 56 * t;
+   out.push({ id:id, k:id + i, x:left ? x : 100 - x, y:y, s:6.8, r:left ? 30 : -30, sy:1 });
+  });
+ } else if (tipo === "anillo") {
+  ids.forEach(function (id, i) {
+   if (i === 0) { out.push({ id:id, k:id + i, x:50, y:32.5, s:18, r:0, sy:.9 }); return; }
+   var a = Math.PI / 2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.42; out.push({ id:id, k:id + i, x:50 + 23.5 * Math.cos(a), y:56.5 + 14 * Math.sin(a), s:6.6, r:deg(Math.atan2(14 * Math.cos(a), -23.5 * Math.sin(a))) - 180, sy:.85 });
+  });
+ } else {
+  var ys = [66.5, 55, 44, 36.5];
+  [38.6, 60.6].forEach(function (cx, side) {
+   ids.forEach(function (id, i) {
+    if (i === 0) out.push({ id:id, k:id + i + "_" + side, x:cx, y:79.2, s:11.6, r:90, sy:1, side:side });
+    else out.push({ id:id, k:id + i + "_" + side, x:cx - 1, y:ys[i - 1], s:i === 1 ? 6 : 5, r:90, sy:1, side:side });
+   });
+  });
+ }
+ return out;
+}
+/* rótulos a lápiz: dónde va cada nombre de piedra */
+function lamLabels(tipo, slots) {
+ var seen = {}, labs = [];
+ slots.forEach(function (s, i) {
+  if (seen[s.id] || s.side === 0) return; seen[s.id] = 1; var L2;
+  if (tipo === "pulsera") L2 = { x:s.x, y:79, al:"c" };
+  else if (tipo === "collar") L2 = i === 0 ? { x:60, y:84, al:"l" } : (s.x < 50 ? { x:4, y:s.y + 10, al:"l" } : { x:96, y:s.y + 10, al:"r" });
+  else if (tipo === "anillo") L2 = i === 0 ? { x:5, y:16, al:"l" } : { x:s.x, y:84, al:"c" };
+  else L2 = { x:72, y:s.y + (s.y > 70 ? 2 : 0), al:"l" };
+  L2.sx = s.x; L2.sy = s.y; L2.id = s.id; L2.r = s.s / 2; labs.push(L2);
+ });
+ /* separa rótulos que chocan */
+ if (tipo === "pulsera" || tipo === "anillo") { labs.sort(function (a, b) { return a.x - b.x; }); var minX = 6, gap = 88 / Math.max(1, labs.length);
+  labs.forEach(function (l, i) { if (labs.length > 2) l.x = 6 + gap * (i + 0.5); l.y += (i % 2) * 5.5; }); }
+ else { ["l", "r"].forEach(function (al) { var g = labs.filter(function (l) { return l.al === al; }).sort(function (a, b) { return a.y - b.y; }); for (var i = 1; i < g.length; i++) if (g[i].y - g[i - 1].y < 6.5) g[i].y = g[i - 1].y + 6.5; }); }
+ return labs;
+}
+var lamPrev = {};
+function lamHTML(p, mini) {
+ var ids = p.piedras.slice(0, MAX_PIEDRAS), slots = lamSlots(p.tipo, ids), h = "", now = {};
+ h += '<img class="lam-base" src="' + lamBase(p) + '" alt="" draggable="false">';
+ slots.forEach(function (s) { now[s.k] = 1; var isNew = !mini && !lamPrev[s.k];
+  h += '<img class="lam-st' + (isNew ? " drop" : "") + '" src="' + lamStone(s.id) + '" alt="" draggable="false" style="left:' + s.x.toFixed(2) + '%;top:' + s.y.toFixed(2) + '%;width:' + s.s.toFixed(2) + '%;transform:translate(-50%,-50%) rotate(' + s.r.toFixed(1) + 'deg) scaleY(' + s.sy + ')">';
+  if (isNew) h += '<span class="lam-spark" style="left:' + s.x.toFixed(2) + '%;top:' + (s.y - s.s * .25).toFixed(2) + '%"></span>'; });
+ if (mini) return h;
+ lamPrev = now;
+ var labs = lamLabels(p.tipo, slots), svg = '<svg class="lam-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+ /* trazos de construcción */
+ svg += '<line x1="50" y1="3" x2="50" y2="88" class="ax"/><line x1="4" y1="50" x2="96" y2="50" class="ax"/>';
+ if (p.tipo === "pulsera") svg += '<line x1="11" y1="21" x2="89" y2="21" class="dim"/><line x1="11" y1="18.5" x2="11" y2="23.5" class="dim"/><line x1="89" y1="18.5" x2="89" y2="23.5" class="dim"/>';
+ else if (p.tipo === "anillo") svg += '<line x1="80" y1="44" x2="80" y2="76" class="dim"/><line x1="77.5" y1="44" x2="82.5" y2="44" class="dim"/><line x1="77.5" y1="76" x2="82.5" y2="76" class="dim"/><ellipse cx="50" cy="31.5" rx="11" ry="9" class="ax"/>';
+ else if (p.tipo === "collar") svg += '<line x1="90" y1="58" x2="90" y2="89" class="dim"/><line x1="87.5" y1="58" x2="92.5" y2="58" class="dim"/><line x1="87.5" y1="89" x2="92.5" y2="89" class="dim"/>';
+ else svg += '';
+ var txt = "";
+ labs.forEach(function (l) {
+  var ty = l.y - 1.6, dy = l.y > l.sy ? 1 : -1;
+  svg += '<path class="lead" d="M' + l.sx.toFixed(1) + " " + (l.sy + dy * l.r * .8).toFixed(1) + " Q" + ((l.sx + l.x) / 2 + 2).toFixed(1) + " " + ((l.sy + ty) / 2).toFixed(1) + " " + (l.al === "r" ? l.x - 1 : l.al === "l" ? l.x + 1 : l.x).toFixed(1) + " " + (ty - 1.8).toFixed(1) + '"/>';
+  txt += '<span class="lam-lab ' + l.al + '" style="left:' + l.x.toFixed(1) + '%;top:' + l.y.toFixed(1) + '%">' + esc(t3(PMAP[l.id][1])) + '</span>';
+ });
+ svg += "</svg>";
+ var dimT = p.tipo === "pulsera" ? '<span class="lam-dim" style="left:50%;top:14.5%">' + esc(t3(LS.measure)) + '</span>'
+  : p.tipo === "anillo" ? '<span class="lam-dim v" style="left:83%;top:60%">' + esc(t3(LS.measure)) + '</span>'
+  : p.tipo === "collar" ? '<span class="lam-dim v" style="left:93%;top:73.5%">' + esc(t3(LS.measure)) + '</span>'
+  : '<span class="lam-dim" style="left:50%;top:4.2%">' + esc(t3(LS.pair)) + '</span>';
+ var metal = p.metal === "cobre" ? (p.op === "criterio" ? t3(METALES[0].n) : t3(METALES[0].n) + " " + t3(opOf(METALES[0], p.op)[1]).toLowerCase()) : metalLabel(p);
+ var head = '<span class="lam-head">' + esc(t3(LS.sheet)) + '</span>';
+ var empty = ids.length ? "" : '<span class="lam-lab l pick" style="left:6%;top:' + (p.tipo === "collar" ? 40 : 84) + '%">' + esc(t3(LS.pick)) + '</span>';
+ var foot = '<div class="lam-foot"><span><b>' + esc(t3(tipoById(p.tipo).n)) + '</b> · ' + esc(metal) + '<br>' + esc(t3(LS.intent)) + ': ' + esc(t3(IMAP[p.intencion])) + '</span><span class="sig">— Tania · Gitania</span></div>';
+ return h + svg + txt + dimT + head + empty + foot;
+}
+function renderLamina() {
+ var el = $("lamina"); if (!el) return;
+ el.classList.toggle("t-" + cfg.tipo, true); ["pulsera", "collar", "anillo", "aretes"].forEach(function (t) { el.classList.toggle("t-" + t, t === cfg.tipo); });
+ var key = cfg.tipo + "|" + cfg.metal + "|" + cfg.op;
+ if (el.dataset.k !== key) { lamPrev = {}; el.dataset.k = key; el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
+ el.innerHTML = lamHTML(cfg, false);
+ el.setAttribute("aria-label", pieceTitle(cfg));
+ var cap = $("lamCap"); if (cap) cap.textContent = t3(LS.cap);
+}
+function lamPreload() { TIPOS.forEach(function (t) { ["plata", "oro", "cobre-criterio"].forEach(function (m) { var i = new Image(); i.src = "lamina/base/" + t.id + "-" + m + ".webp?v=" + LAMV; }); }); }
+
 /* ---------- render de textos fijos ---------- */
 function renderStatic() {
  document.querySelectorAll("[data-s]").forEach(function (el) { var k = el.getAttribute("data-s"); if (S[k]) el.textContent = tr(k); });
@@ -171,19 +275,13 @@ function renderStatic() {
 }
 
 /* ---------- configurador ---------- */
-function tipoIcon(id) {
- var c = 'stroke="#9a7209" fill="none" stroke-width="2.2" stroke-linecap="round"';
- if (id === "collar") return '<svg viewBox="0 0 54 40"><path d="M8 4 C 10 26, 44 26, 46 4" ' + c + '/><circle cx="27" cy="31" r="5" fill="#9a7209"/></svg>';
- if (id === "anillo") return '<svg viewBox="0 0 54 40"><ellipse cx="27" cy="25" rx="12" ry="11" ' + c + ' stroke-width="3.2"/><circle cx="27" cy="11" r="5" fill="#9a7209"/></svg>';
- if (id === "aretes") return '<svg viewBox="0 0 54 40"><path d="M17 6 v14 M37 6 v14" ' + c + '/><circle cx="17" cy="26" r="5" fill="#9a7209"/><circle cx="37" cy="26" r="5" fill="#9a7209"/></svg>';
- return '<svg viewBox="0 0 54 40"><ellipse cx="27" cy="20" rx="21" ry="12" ' + c + ' stroke-width="3.2"/><circle cx="27" cy="32" r="4.5" fill="#9a7209"/></svg>';
-}
+function tipoIcon(id) { return '<img class="tipo-ph" src="lamina/base/' + id + '-plata.webp?v=' + LAMV + '" alt="" width="64" height="64" loading="lazy">'; }
 function renderCfg() {
  $("optTipo").innerHTML = TIPOS.map(function (t) { return '<button type="button" class="opt" data-tipo="' + t.id + '" aria-pressed="' + (cfg.tipo === t.id) + '">' + tipoIcon(t.id) + '<b>' + esc(t3(t.n)) + '</b></button>'; }).join("");
  $("optMetal").innerHTML = METALES.map(function (m) { var b = basePrice(m.id, m.id === "plata" ? "925" : null); return '<button type="button" class="opt" data-metal="' + m.id + '" aria-pressed="' + (cfg.metal === m.id) + '"><span class="swatch" style="background:' + m.sw + '"></span><b>' + esc(t3(m.n)) + '</b><small>' + esc(t3(m.d)) + '</small><small>' + (b ? tr("from") + " " + money(b) : esc(tr("quote"))) + '</small></button>'; }).join("");
  var m = metalById(cfg.metal);
  $("optMetalOp").innerHTML = m.ops.map(function (o) { return '<button type="button" class="chip" data-op="' + o[0] + '" aria-pressed="' + (cfg.op === o[0]) + '">' + (o[2] ? '<span class="gem" style="display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;background:' + o[2] + '"></span>' : "") + esc(t3(o[1])) + (o[3] ? " · " + money(o[3]) : "") + '</button>'; }).join("");
- $("optPiedras").innerHTML = PIEDRAS.map(function (p) { return '<button type="button" class="stone" data-st="' + p[0] + '" aria-pressed="' + (cfg.piedras.indexOf(p[0]) > -1) + '" title="' + esc(tr("trad") + " " + t3(p[4])) + '"><span class="gem" style="background:' + gemBg(p[0]) + '"></span>' + esc(t3(p[1])) + '</button>'; }).join("");
+ $("optPiedras").innerHTML = PIEDRAS.map(function (p) { return '<button type="button" class="stone" data-st="' + p[0] + '" aria-pressed="' + (cfg.piedras.indexOf(p[0]) > -1) + '" title="' + esc(tr("trad") + " " + t3(p[4])) + '"><span class="gem real" style="background-image:url(' + lamStone(p[0]) + ')"></span>' + esc(t3(p[1])) + '</button>'; }).join("");
  $("stoneCount").textContent = cfg.piedras.length + " / " + MAX_PIEDRAS;
  $("optIntencion").innerHTML = INTENCIONES.map(function (i) { return '<button type="button" class="chip" data-int="' + i[0] + '" aria-pressed="' + (cfg.intencion === i[0]) + '">' + esc(t3(i[1])) + '</button>'; }).join("");
  if ($("cfgNota").value !== cfg.nota) $("cfgNota").value = cfg.nota;
@@ -192,9 +290,8 @@ function renderCfg() {
 function pieceTitle(p) { var t = t3(tipoById(p.tipo).n); return p.refName ? t + " · " + tr("inspired").toLowerCase() + " «" + t3(p.refName) + "»" : t + " · " + t3(metalById(p.metal).n); }
 function metalLabel(p) { var m = metalById(p.metal), o = opOf(m, p.op); return t3(m.n) + (p.metal === "cobre" ? " · " + t3(o[1]) : " " + o[0]); }
 function renderSummary() {
- $("pieceSvg").innerHTML = drawPiece(cfg);
- $("pieceSvg").setAttribute("aria-label", pieceTitle(cfg));
- $("sumTitle").textContent = (cfg.refName ? tr("inspired") + " «" + t3(cfg.refName) + "»" : tr("yours") + " " + t3(tipoById(cfg.tipo).n).toLowerCase());
+ renderLamina();
+ $("sumTitle").textContent = (cfg.refName ? tr("inspired") + " «" + t3(cfg.refName) + "»" : t3({pulsera:{es:"Tu",en:"Your",fr:"Ton"},collar:{es:"Tu",en:"Your",fr:"Ton"},anillo:{es:"Tu",en:"Your",fr:"Ta"},aretes:{es:"Tus",en:"Your",fr:"Tes"}}[cfg.tipo]) + " " + t3(tipoById(cfg.tipo).n).toLowerCase());
  var st = cfg.piedras.length ? cfg.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : tr("nostones");
  $("sumList").innerHTML = '<li><b>' + esc(t3(tipoById(cfg.tipo).n)) + '</b></li><li>' + esc(tr("metal")) + ': <b>' + esc(metalLabel(cfg)) + '</b></li><li>' + esc(tr("stones")) + ': <b>' + esc(st) + '</b></li><li>' + esc(tr("intent")) + ': <b>' + esc(t3(IMAP[cfg.intencion])) + '</b></li>';
  var pr = priceOf(cfg);
@@ -274,7 +371,7 @@ function addToCart(p, btn) {
  if (btn && btn.id === "addCfg") { btn.textContent = tr("cfg.added"); setTimeout(function () { renderSummary(); }, 1400); }
 }
 function itemDesc(p) { var st = p.piedras.length ? p.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : tr("nostones"); return metalLabel(p) + " · " + st + " · " + tr("intent") + ": " + t3(IMAP[p.intencion]); }
-function miniSvg(p) { return '<svg class="mini" viewBox="0 0 320 320">' + drawPiece(p).replace(/id="(g\d|mt)"/g, function (m, a) { return 'id="' + a + p.uid + '"'; }).replace(/url\(#(g\d|mt)\)/g, function (m, a) { return "url(#" + a + p.uid + ")"; }) + '</svg>'; }
+function miniSvg(p) { return '<span class="mini lam-mini">' + lamHTML(p, true) + '</span>'; }
 function renderCart(bump) {
  var T = total(), n = cart.length;
  ["bkN", "bkN2"].forEach(function (id) { $(id).textContent = n; });
@@ -335,5 +432,5 @@ function sky() {
 
 function renderAll() { renderStatic(); document.querySelector('[data-s="hero.cta2"]').textContent = tr('hero.cta2') + ' · ' + J.length; renderCfg(); renderFilters(); renderGrid(); renderCart(false); }
 document.addEventListener("gitania:lang", function () { renderAll(); });
-sky(); bindCfg(); bindCat(); bindCart(); renderAll();
+sky(); bindCfg(); bindCat(); bindCart(); renderAll(); setTimeout(lamPreload, 1200);
 })();
