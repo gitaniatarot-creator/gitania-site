@@ -196,8 +196,8 @@ function formaOf(p) { for (var i = 0; i < FORMAS.length; i++) if (FORMAS[i][0] =
 function brocheOf(p) { for (var i = 0; i < BROCHES.length; i++) if (BROCHES[i][0] === p.broche) return BROCHES[i]; return BROCHES[0]; }
 function aretesBaseName(p) { var f = formaOf(p)[0], b = brocheOf(p)[0]; return "aretes" + (f === "redondo" ? "" : "-" + f) + (b === "poste" ? "-poste" : ""); }
 function aretesDesc(p) { return t3(formaOf(p)[1]) + " · " + t3(EA.brocheL) + " " + t3(brocheOf(p)[1]).toLowerCase(); }
-function lamBase(p) { var m = p.metal === "cobre" ? "cobre-" + (p.op || "criterio") : p.metal; return "lamina/base/" + (p.tipo === "aretes" ? aretesBaseName(p) : p.tipo) + "-" + m + ".webp?v=" + LAMV; }
-function lamStone(id) { return "lamina/st/" + id + ".webp?v=" + LAMV; }
+function lamBase(p) { var m = p.metal === "cobre" ? "cobre-" + (p.op || "criterio") : p.metal; return "/assets/joyeria3d/lamina/base/" + (p.tipo === "aretes" ? aretesBaseName(p) : p.tipo) + "-" + m + ".webp?v=" + LAMV; }
+function lamStone(id) { return "/assets/joyeria3d/lamina/st/" + id + ".webp?v=" + LAMV; }
 function deg(r) { return r * 180 / Math.PI; }
 /* posiciones en % de la lámina (medidas sobre cada boceto a lápiz y acuarela) */
 function lamSlots(tipo, ids) {
@@ -283,7 +283,7 @@ function renderLamina() {
  el.setAttribute("aria-label", pieceTitle(cfg));
  var cap = $("lamCap"); if (cap) cap.textContent = t3(LS.cap);
 }
-function lamPreload() { TIPOS.forEach(function (t) { ["plata", "oro", "cobre-criterio"].forEach(function (m) { var i = new Image(); i.src = "lamina/base/" + t.id + "-" + m + ".webp?v=" + LAMV; }); }); }
+function lamPreload() { TIPOS.forEach(function (t) { ["plata", "oro", "cobre-criterio"].forEach(function (m) { var i = new Image(); i.src = "/assets/joyeria3d/lamina/base/" + t.id + "-" + m + ".webp?v=" + LAMV; }); }); }
 
 /* ---------- render de textos fijos ---------- */
 function renderStatic() {
@@ -292,7 +292,7 @@ function renderStatic() {
 }
 
 /* ---------- configurador ---------- */
-function tipoIcon(id) { return '<img class="tipo-ph" src="lamina/base/' + id + '-plata.webp?v=' + LAMV + '" alt="" width="64" height="64" loading="lazy">'; }
+function tipoIcon(id) { return '<img class="tipo-ph" src="/assets/joyeria3d/lamina/base/' + id + '-plata.webp?v=' + LAMV + '" alt="" width="64" height="64" loading="lazy">'; }
 function renderCfg() {
  $("optTipo").innerHTML = TIPOS.map(function (t) { return '<button type="button" class="opt" data-tipo="' + t.id + '" aria-pressed="' + (cfg.tipo === t.id) + '">' + tipoIcon(t.id) + '<b>' + esc(t3(t.n)) + '</b></button>'; }).join("");
  $("optMetal").innerHTML = METALES.map(function (m) { var b = basePrice(m.id, m.id === "plata" ? "925" : null); return '<button type="button" class="opt" data-metal="' + m.id + '" aria-pressed="' + (cfg.metal === m.id) + '"><span class="swatch" style="background:' + m.sw + '"></span><b>' + esc(t3(m.n)) + '</b><small>' + esc(t3(m.d)) + '</small><small>' + (b ? tr("from") + " " + money(b) : esc(tr("quote"))) + '</small></button>'; }).join("");
@@ -347,7 +347,7 @@ var J = window.GITANIA_JOYAS || [], filtro = "todas";
 function pieceFrom(j) {
  var piedras = (j.piedras || []).filter(function (s) { return PMAP[s]; }).slice(0, 3);
  var metal = j.metal === "plata" ? "plata" : "cobre";
- return { tipo:j.tipo, metal:metal, op:metal === "plata" ? "925" : "criterio", piedras:piedras, intencion:"criterio", nota:"", ref:j.id, refName:j.nombre || null, img:"../../assets/joyas/" + j.id + "-440.webp" };
+ return { tipo:j.tipo, metal:metal, op:metal === "plata" ? "925" : "criterio", piedras:piedras, intencion:"criterio", nota:"", ref:j.id, refName:j.nombre || null, img:"/assets/joyas/" + j.id + "-440.webp" };
 }
 function autoName(j) {
  var tn = j.tipo === "arte" ? null : tipoById(j.tipo).n, l = L();
@@ -373,7 +373,7 @@ function renderGrid() {
   var nm = nameOf(j), isArt = j.tipo === "arte", p = isArt ? null : pieceFrom(j), pr = p ? priceOf(p) : null, inCart = cart.some(function (c) { return c.ref === j.id; });
   var acts = isArt ? '<a class="btn ink" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Hola Tania, me interesa la pieza «" + nm + "» del catálogo de joyas.") + '" target="_blank" rel="noopener">' + esc(tr("ask")) + '</a>'
    : '<button type="button" class="btn ink' + (inCart ? " added" : "") + '" data-want="' + j.id + '">' + esc(inCart ? tr("cfg.added") : tr("want")) + '</button><button type="button" class="btn edit" data-edit="' + j.id + '">' + esc(tr("edit")) + '</button>';
-  return '<article class="card"><div class="ph"><img src="../../assets/joyas/' + j.id + '-440.webp" srcset="../../assets/joyas/' + j.id + '-440.webp 440w, ../../assets/joyas/' + j.id + '-880.webp 880w" sizes="(max-width:560px) 46vw, 260px" alt="' + esc(nm + " · " + matLine(j) + " · Gitania") + '" width="440" height="440" loading="lazy" decoding="async"></div>' +
+  return '<article class="card"><div class="ph"><img src="/assets/joyas/' + j.id + '-440.webp" srcset="/assets/joyas/' + j.id + '-440.webp 440w, /assets/joyas/' + j.id + '-880.webp 880w" sizes="(max-width:560px) 46vw, 260px" alt="' + esc(nm + " · " + matLine(j) + " · Gitania") + '" width="440" height="440" loading="lazy" decoding="async"></div>' +
    '<div class="tx"><h3>' + esc(nm) + '</h3><p class="mt">' + esc(matLine(j)) + '</p><p class="pr">' + (isArt ? esc(tr("art")) : esc(tr("likeit")) + ": <b>" + money(pr) + "</b>") + '</p><div class="acts">' + acts + '</div></div></article>';
  }).join("");
 }
@@ -445,6 +445,7 @@ function bindCart() {
 
 /* ---------- cielo: estrellas nítidas a resolución real ---------- */
 function sky() {
+ if (document.documentElement.classList.contains("g3d")) { var sk = document.querySelector(".sky"); if (sk) sk.style.display = "none"; return; }
  var c = $("stars"), x = c.getContext("2d"), REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, st = [], W, H, dpr;
  function rnd(s) { var v = Math.sin(s * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); st = []; var n = Math.round(W * H / 2600); for (var i = 0; i < n; i++) { var r = rnd(i + 5); st.push({ x: rnd(i + 1) * W, y: rnd(i + 3) * H, r: 0.35 + r * r * 1.15, a: 0.25 + rnd(i + 9) * 0.65, c: r > 0.93 ? "255,226,160" : r > 0.8 ? "190,240,235" : "255,250,240", tw: rnd(i + 17) * 6.28 }); } draw(0); }

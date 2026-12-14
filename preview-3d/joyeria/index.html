@@ -2,131 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0d222b">
-<title>¿Quieres una joya? | Joyería Gitania</title>
-<meta name="description" content="Configura tu joya hecha a mano por Tania: pulsera, collar, anillo o aretes en cobre, plata u oro, con las piedras y la intención que elijas. Catálogo completo.">
+<title>Joyería | Gitania</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://gitania.gold/joyeria.html">
+<meta http-equiv="refresh" content="0; url=/joyeria.html">
+<script>location.replace("/joyeria.html" + location.search + location.hash);</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="joyeria.css?v=11">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d222b;color:#fff7e8;font-family:Karla,-apple-system,"Segoe UI",sans-serif}a{color:#ecc873}</style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
-
-<header class="top">
-  <a class="brand" href="../"><img src="../../assets/logo.webp" alt="" width="40" height="40">Gitania</a>
-  <div class="top-right">
-    <a class="top-link" href="#configura" data-s="nav.config">Configura</a>
-    <a class="top-link" href="#catalogo" data-s="nav.cat">Catálogo</a>
-    <div class="langbar" id="langbar" aria-label="Idioma"></div>
-  </div>
-</header>
-
-<a class="wa-float" href="https://wa.me/5215515245147" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../../assets/whatsapp-gitania.png" alt="" width="54" height="54"></a>
-
-<main>
-  <section class="hero" aria-labelledby="h1">
-    <div class="halo" aria-hidden="true"><span class="ring"></span><span class="glow"></span></div>
-    <p class="eyebrow" data-s="hero.eyebrow">Joyería Gitania · hecha a mano</p>
-    <h1 id="h1" data-s="hero.title">¿Quieres una joya?</h1>
-    <p class="lead" data-s="hero.lead">Te la tejo a mano y a tu medida. Tú eliges la pieza, el metal, las piedras y la intención que va a sostener.</p>
-    <div class="hero-ctas">
-      <a class="btn gold" href="#configura" data-s="hero.cta1">Configura tu joya</a>
-      <a class="btn line" href="#catalogo" data-s="hero.cta2">Ver catálogo completo</a>
-    </div>
-    <ul class="hero-facts">
-      <li data-s="hero.f1">Cobre · Plata · Oro</li>
-      <li data-s="hero.f2">27 piedras para elegir</li>
-      <li data-s="hero.f3">Envío incluido desde $1,499 MXN</li>
-    </ul>
-  </section>
-
-  <div class="shop">
-    <div class="shop-main">
-      <section class="sheet" id="configura" aria-labelledby="cfg-t">
-        <p class="kicker" data-s="cfg.kicker">Configura tu joya</p>
-        <h2 id="cfg-t" data-s="cfg.title">Cuatro decisiones y la tejo para ti</h2>
-        <p class="sub" data-s="cfg.sub">Mientras eliges, ves tu pieza y su precio. Si no sabes qué piedra, déjamela a mí.</p>
-        <div class="cfg">
-          <div class="cfg-steps">
-            <fieldset class="step"><legend><b>1</b><span data-s="s1">La pieza</span></legend><div class="opts tipos" id="optTipo"></div><div class="aretes-opts" id="optAretes" hidden></div></fieldset>
-            <fieldset class="step"><legend><b>2</b><span data-s="s2">El metal</span></legend><div class="opts metales" id="optMetal"></div><div class="subopts" id="optMetalOp"></div></fieldset>
-            <fieldset class="step"><legend><b>3</b><span data-s="s3">Las piedras</span><small id="stoneCount"></small></legend><p class="hint" data-s="s3.hint">Elige hasta cinco. Cada piedra suma $500 MXN.</p><div class="stones" id="optPiedras"></div><p class="stone-note" id="stoneNote" aria-live="polite"></p></fieldset>
-            <fieldset class="step"><legend><b>4</b><span data-s="s4">La intención</span></legend><p class="hint" data-s="s4.hint">El símbolo que tu pieza va a sostener. La programo con esa intención al tejerla.</p><div class="opts chips" id="optIntencion"></div>
-              <label class="field"><span data-s="s4.nota">Para quién es o qué quieres que sostenga (opcional)</span><input id="cfgNota" maxlength="200" autocomplete="off"></label></fieldset>
-          </div>
-          <aside class="cfg-preview" aria-live="polite">
-            <div class="stage lam t-pulsera" id="lamina" role="img" aria-label=""></div>
-            <p class="lam-cap" id="lamCap"></p>
-            <p class="sum-t" id="sumTitle"></p>
-            <ul class="sum-l" id="sumList"></ul>
-            <p class="sum-p" id="sumPrice"></p>
-            <button type="button" class="btn ink block" id="addCfg" data-s="cfg.add">Agregar a mi canastita</button>
-            <p class="fine" data-s="cfg.fine">Cada pieza es única: al pagar te envío fotos de las piedras reales para que elijas.</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="sheet" id="catalogo" aria-labelledby="cat-t">
-        <p class="kicker" data-s="cat.kicker">Catálogo completo</p>
-        <h2 id="cat-t" data-s="cat.title">Piezas que ya salieron de mis manos</h2>
-        <p class="sub" data-s="cat.sub">Cada joya es única y muchas ya encontraron dueña. Toca «Quiero una así» y te tejo una en su mismo espíritu, o ábrela en el configurador para cambiarle lo que quieras.</p>
-        <div class="filters" id="filters" role="tablist"></div>
-        <div class="grid" id="grid"></div>
-      </section>
-    </div>
-
-    <aside class="basket" id="basket" aria-labelledby="bk-t">
-      <button type="button" class="bk-bar" id="bkBar" aria-expanded="false" aria-controls="bkBody">
-        <span class="bk-ico sm" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#basketIcon"/></svg><i class="bk-n" id="bkN2">0</i></span>
-        <span class="bk-bar-t"><small data-s="bk.title">Tu canastita</small><b id="bkTot2">$0 MXN</b></span>
-        <span class="bk-bar-go" data-s="bk.see">Ver</span>
-      </button>
-      <div class="bk-body" id="bkBody">
-        <div class="bk-head">
-          <span class="bk-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#basketIcon"/></svg><i class="bk-n" id="bkN">0</i></span>
-          <div><h2 id="bk-t" data-s="bk.title">Tu canastita</h2><p class="bk-total"><span data-s="bk.total">Total</span> <b id="bkTot">$0 MXN</b></p></div>
-          <button type="button" class="bk-close" id="bkClose" aria-label="Cerrar">×</button>
-        </div>
-        <p class="bk-ship" id="bkShip"></p>
-        <ul class="bk-list" id="bkList"></ul>
-        <button type="button" class="btn ink block" id="bkPay" data-s="bk.pay">Ir a pagar</button>
-        <form class="envio" id="envio" hidden novalidate>
-          <p class="envio-t" data-s="env.title">Datos de envío</p>
-          <label><span data-s="env.nombre">Nombre de quien recibe</span><input name="nombre" autocomplete="name" required></label>
-          <label><span data-s="env.tel">Teléfono (10 dígitos)</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required></label>
-          <label><span data-s="env.calle">Calle y número</span><input name="calle" autocomplete="address-line1" required></label>
-          <label><span data-s="env.colonia">Colonia</span><input name="colonia" autocomplete="address-line2" required></label>
-          <div class="two"><label><span data-s="env.cp">Código postal</span><input name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></label>
-          <label><span data-s="env.ciudad">Ciudad o municipio</span><input name="ciudad" autocomplete="address-level2" required></label></div>
-          <label><span data-s="env.estado">Estado</span><input name="estado" autocomplete="address-level1" required></label>
-          <label><span data-s="env.ref">Referencias (opcional)</span><input name="referencias"></label>
-          <p class="envio-err" id="envErr" role="alert"></p>
-          <button type="submit" class="btn gold block" id="envGo" data-s="env.go">Pagar con Mercado Pago</button>
-          <p class="fine" id="envFine" data-s="env.fine">Pago seguro con Mercado Pago: tarjeta, OXXO o tu cuenta.</p>
-        </form>
-        <p class="bk-status" id="bkStatus" hidden></p>
-      </div>
-    </aside>
-  </div>
-</main>
-
-<footer class="foot">
-  <p>Gitania® · <a href="../" data-s="f.home">Inicio</a> · <a href="../../lectura-express.html">Lectura Express</a> · <a href="../../blog.html">Blog</a> · <a href="https://wa.me/5215515245147" target="_blank" rel="noopener">WhatsApp 55 1524 5147</a></p>
-  <p data-s="f.made">Joyería hecha a mano en Tequisquiapan, Querétaro. Las piedras y los metales se describen por su simbolismo tradicional; no sustituyen atención médica ni psicológica.</p>
-  <p class="addr">Priv. Alejandrina 9, Hacienda Grande, Tequisquiapan, Qro., CP 76799, México © 2026</p>
-</footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="basketIcon" viewBox="0 0 64 64"><path d="M14 26h36l-4 26a4 4 0 0 1-4 3.4H22a4 4 0 0 1-4-3.4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 26c0-8 5.4-14 12-14s12 6 12 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 34v14M32 34v14M40 34v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/></symbol>
-</defs></svg>
-
-<script>window.GITANIA_I18N={k:{},js:{},title:{en:"Want a piece of jewelry? | Gitania Jewelry",fr:"Tu veux un bijou ? | Bijoux Gitania"},desc:{en:"Design your handmade piece by Tania: bracelet, necklace, ring or earrings in copper, silver or gold, with the stones and intention you choose. Full catalog.",fr:"Compose ton bijou fait main par Tania : bracelet, collier, bague ou boucles d'oreilles en cuivre, argent ou or, avec les pierres et l'intention de ton choix. Catalogue complet."}};</script>
-<script src="../../assets/gitania-i18n.js?v=3"></script>
-<script src="catalogo.js?v=3"></script>
-<script src="joyeria.js?v=11"></script>
+<p>Gitania ya vive aquí: <a href="/joyeria.html">gitania.gold/joyeria.html</a></p>
 </body>
 </html>

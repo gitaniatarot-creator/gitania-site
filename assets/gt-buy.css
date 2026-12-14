@@ -1,18 +1,19 @@
 /* Botón único de compra/pago de Gitania: se usa en TODOS los productos y servicios
-   (home, lecturas, tienda, lectura express, mi lectura y páginas VIP). */
+   (home, lecturas, tienda, lectura express, mi lectura y páginas VIP).
+   Dic 2026: dorado de la interfaz 3D; ya no hay botones rojos. */
 .gt-buy {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   box-sizing: border-box; width: auto; max-width: 100%; min-height: 50px;
   margin: 0; padding: 15px 28px; border: none; border-radius: 999px;
-  background: #c81e3f; color: #fff7e8 !important; text-decoration: none !important; text-align: center;
+  background: linear-gradient(180deg, #f2d88f 0%, #e2bd5d 55%, #cfa443 100%); color: #1b150c !important; text-decoration: none !important; text-align: center;
   font-family: "Karla", -apple-system, "Segoe UI", sans-serif; font-weight: 700; font-size: 12.5px; line-height: 1.3;
   letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
-  box-shadow: 0 12px 30px rgba(200, 30, 63, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(236, 200, 115, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.gt-buy:hover, .gt-buy:focus-visible { background: #8c1128; transform: translateY(-2px); box-shadow: 0 16px 36px rgba(140, 17, 40, 0.34); }
-.gt-buy:focus-visible { outline: 2px solid #ecc873; outline-offset: 3px; }
+.gt-buy:hover, .gt-buy:focus-visible { background: linear-gradient(180deg, #f7e2a6 0%, #e9c86c 55%, #d6ad4c 100%); transform: translateY(-2px); box-shadow: 0 14px 36px -10px rgba(236, 200, 115, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.gt-buy:focus-visible { outline: 2px solid #fff7e8; outline-offset: 3px; }
 .gt-buy[disabled], .gt-buy.dis { opacity: 0.55; cursor: not-allowed; transform: none; pointer-events: none; }
 .gt-buy.block { display: flex; width: 100%; }
 /* Botón secundario (no es de pago): contorno dorado, mismas medidas que .gt-buy */
