@@ -53,3 +53,6 @@ El blog es HTML estático en GitHub Pages (repo `gitania-site`, rama `main`). Ca
 - Cada HTML de clienta lleva `<meta name="robots" content="noindex,nofollow">`.
 - No agregues carpetas de clientas a `sitemap.xml` ni a `robots.txt`.
 - Nunca subas al repo medios de clientas ni contraseñas.
+
+## Interfaz 3D (desde el 14 dic 2026)
+Todas las entradas cargan el cielo 3D compartido: `../assets/g3d/g3d.css` y `../assets/g3d/g3d.js` con `data-calm` (cielo quieto detrás del texto), y `<html class="g3d">`. `_plantilla.html` ya lo trae; no lo quites al crear una entrada nueva. El estilo de lectura (panel translúcido, columna de ~68 caracteres) vive en `assets/blog.css`.
