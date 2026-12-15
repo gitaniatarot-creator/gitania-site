@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="g3d">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,39 +9,50 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap');
-    :root{--paper:#FBF7EE;--ink:#17130F;--soft:#55503F;--line:#E3DFD3;--petrol:#1d4a5c;--gold:#B8860B;--gold-ink:#8a6408;--red:#B30E20}
+    :root{--paper:transparent;--ink:#fff7e8;--soft:rgba(255,247,232,.72);--line:rgba(255,247,232,.14);--petrol:#fff7e8;--gold:#ecc873;--gold-ink:#ecc873;--red:#ff9aa6}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Karla",-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+    html.g3d{color-scheme:dark}
+    body{margin:0;background:transparent;color:var(--ink);font-family:"Karla",-apple-system,"Segoe UI",sans-serif;line-height:1.45}
     .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
-    h1{color:var(--petrol);font-size:1.5rem;margin:0}
-    .k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold-ink)}
+    h1{color:var(--ink);font-size:1.5rem;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+    .k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}
     .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
     .top .sp{flex:1}
-    button,.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid #cfd6d8;background:#fff;color:var(--petrol);padding:9px 14px;cursor:pointer;min-height:40px}
-    button.pri{background:var(--petrol);border-color:var(--petrol);color:#fff}
-    button.del{color:var(--red);border-color:#e3b3b8}
-    input,select,textarea{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid #cfd6d8;background:#fff;color:var(--ink);width:100%}
+    button,.btn{font:inherit;font-weight:700;border-radius:999px;border:1px solid rgba(236,200,115,.55);background:rgba(255,247,232,.05);color:var(--gold);padding:9px 16px;cursor:pointer;min-height:40px;transition:background .2s,color .2s}
+    button:hover,button:focus-visible{background:rgba(236,200,115,.14);color:var(--ink)}
+    button.pri{background:linear-gradient(180deg,#f2d88f 0%,#e2bd5d 55%,#cfa443 100%);border-color:transparent;color:#1b150c;box-shadow:0 10px 30px -10px rgba(236,200,115,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+    button.pri:hover,button.pri:focus-visible{background:linear-gradient(180deg,#f7e2a6 0%,#e9c86c 55%,#d6ad4c 100%);color:#1b150c}
+    button:disabled{opacity:.6;cursor:default}
+    button.del{color:var(--red);border-color:rgba(255,154,166,.5);background:rgba(255,154,166,.06)}
+    button.del:hover{background:rgba(255,154,166,.14);color:#ffc2c9}
+    html.g3d input,html.g3d select,html.g3d textarea,input,select,textarea{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,247,232,.2);background:rgba(6,20,28,.62);color:var(--ink);width:100%}
+    html.g3d input:focus,html.g3d select:focus,html.g3d textarea:focus{outline:none;border-color:rgba(236,200,115,.7);box-shadow:0 0 0 3px rgba(236,200,115,.18)}
+    input::placeholder,textarea::placeholder{color:rgba(255,247,232,.5)}
+    select option{background:#0d222b;color:#fff7e8}
+    input[type=checkbox]{accent-color:#ecc873}
     textarea{min-height:80px;resize:vertical}
     label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:var(--soft)}
-    .login{max-width:360px;margin:12vh auto 0;display:flex;flex-direction:column;gap:12px}
+    .login{max-width:380px;margin:12vh auto 0;display:flex;flex-direction:column;gap:12px;padding:26px 24px 22px;border-radius:20px;background:rgba(9,27,36,.72);border:1px solid rgba(255,247,232,.14);box-shadow:0 24px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,247,232,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
     .err{color:var(--red);font-weight:600;min-height:1.2em;margin:0}
     .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 12px}
     .filters label{min-width:180px;flex:1}
     .counts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-    .counts span{background:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;box-shadow:0 1px 0 var(--line)}
-    .counts b{color:var(--petrol)}
-    table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.88rem}
+    .counts span{background:rgba(9,27,36,.62);border:1px solid rgba(255,247,232,.14);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    .counts b{color:var(--gold)}
+    table{width:100%;border-collapse:collapse;background:rgba(9,27,36,.64);border:1px solid rgba(255,247,232,.14);border-radius:14px;overflow:hidden;font-size:.88rem;color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 60px -30px rgba(0,0,0,.7)}
     th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-    th{background:#f3efe6;color:var(--petrol);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+    tbody tr:last-child td{border-bottom:none}
+    th{background:rgba(6,20,28,.55);color:var(--gold);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+    td a{color:var(--gold)}
     td small{color:var(--soft);display:block}
-    .tag{display:inline-block;background:#eef3f4;color:var(--petrol);border-radius:999px;padding:2px 8px;margin:1px 2px 1px 0;font-size:.76rem;font-weight:700}
-    .si{color:#1f7a3a;font-weight:800}.no{color:var(--soft)}
+    .tag{display:inline-block;background:rgba(236,200,115,.14);border:1px solid rgba(236,200,115,.28);color:var(--gold);border-radius:999px;padding:2px 8px;margin:1px 2px 1px 0;font-size:.76rem;font-weight:700}
+    .si{color:#9fe3b4;font-weight:800}.no{color:var(--soft)}
     .empty{text-align:center;color:var(--soft);padding:30px}
-    dialog{border:none;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-    dialog::backdrop{background:rgba(23,19,15,.4)}
+    dialog{border:1px solid rgba(255,247,232,.16);border-radius:18px;padding:0;max-width:560px;width:calc(100% - 24px);background:rgba(8,24,32,.94);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+    dialog::backdrop{background:rgba(3,10,14,.66)}
     .dlg{padding:18px;display:grid;gap:10px;grid-template-columns:1fr 1fr}
     .dlg .full{grid-column:1/-1}
-    .dlg h2{grid-column:1/-1;margin:0;color:var(--petrol);font-size:1.15rem}
+    .dlg h2{grid-column:1/-1;margin:0;color:var(--gold);font-size:1.15rem}
     .checks{display:flex;flex-wrap:wrap;gap:8px;font-weight:600;color:var(--ink)}
     .checks label{flex-direction:row;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
     .checks input{width:auto}
@@ -49,12 +60,16 @@
     @media(max-width:760px){
       thead{display:none}
       table,tbody,tr,td{display:block;width:100%}
-      tr{border-bottom:8px solid var(--paper)}
+      tr{border-bottom:8px solid rgba(3,12,17,.55)}
+      tbody tr:last-child{border-bottom:none}
       td{border-bottom:none;padding:6px 12px}
       .dlg{grid-template-columns:1fr}
+      .top button{flex:1 1 auto}
     }
     [hidden]{display:none!important}
   </style>
+  <link rel="stylesheet" href="/assets/g3d/g3d.css?v=1">
+  <script src="/assets/g3d/g3d.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">
