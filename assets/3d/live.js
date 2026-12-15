@@ -302,6 +302,8 @@ function setState(S){
   if(!inX && pcy+K*rr>topMax){ const avail=topMax-botMin; if(2*K*rr>avail) rr=avail/(2*K); pcy=topMax-K*rr; }}
  const po=sm(.08,.30,qq), faceA=1-sm(.04,.17,qq), heroW=1-sm(.06,.13,qq);
  const sky=[],cos=[],svc=[];
+ const svcBox=document.getElementById("servicios");
+ const lift=svcBox?Math.max(0,(innerHeight-svcBox.getBoundingClientRect().bottom)/(innerHeight||1)):0;
  if(!inX) for(const s of SKY){const d=s.z-cz; const a=d<.5?0:sm(.5,1.3,d);
   sky.push({u:s.x/d,v:(s.y+s.drift*q*.9)/d,rr:s.r/d,a,pri:0,kind:0,s});}
  for(const s of COS){const d=Math.max(s.z-cz,.01); const a=sm(.4,1.6,d)*sm(.3,.6,qq);
@@ -316,7 +318,8 @@ function setState(S){
    const farX=side*(MOB?.2:.275*asp)*DF, farY=.06*DF, e=1-Math.pow(1-a,3);
    let X=farX*(1-e), Y=farY+(openY*DO-farY)*e, d=DF+(DO-DF)*e;
    const el=l*l*(3-2*l); X+=-side*1.0*el; Y+=.7*el; d+=6*el;
-   svc.push({u:X/d,v:Y/d,rr:rW/d,a:Math.min(1,a*1.7)*(1-l),pri:3,kind:2,idx:i,s:{seed:.1*i+.17}});
+   /* al final, la sección deja de estar fija y sube con el pie: la burbuja sube lo mismo para no tapar el texto */
+   svc.push({u:X/d,v:Y/d+lift,rr:rW/d,a:Math.min(1,a*1.7)*(1-l),pri:3,kind:2,idx:i,s:{seed:.1*i+.17}});
   }
  }
  const baseRects=inX?rectsFor(1):rectsFor(q);

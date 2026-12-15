@@ -26,9 +26,11 @@
   /* Scroll con suavizado (lerp) */
   var target = 0, cur = 0, svcTarget = 0, svcCur = 0, endAll = 1, prevT = performance.now();
   var services = document.getElementById("servicios"), svcEls = [].slice.call(document.querySelectorAll(".svc")), NS = svcEls.length;
-  var scrollY = 0;
+  var scrollY = 0, lastScrollMove = -1e9, lastSeenY = -1;
   function readScroll() {
     scrollY = window.scrollY || window.pageYOffset || 0;
+    if (lastSeenY < 0) lastSeenY = scrollY;
+    else if (Math.abs(scrollY - lastSeenY) > 0.5) { lastScrollMove = performance.now(); lastSeenY = scrollY; idleFi = 0; idleGen++; idleBusy = false; }
     var max = Math.max(1, journey.offsetHeight - innerHeight);
     target = Math.min(1, Math.max(0, scrollY / max));
     var top = services.getBoundingClientRect().top + scrollY, span = Math.max(1, services.offsetHeight - innerHeight);
@@ -68,11 +70,13 @@
     }
   }
   /* Parpadeo en reposo (los mismos 8 cuadros del sitio): cada pocos segundos si ella está quieta */
-  var idleFi = 0, idleBusy = false, liveKey = "", emaDt = 16, nSlow = 0, nFast = 0, lastLiveT = 0, lastRender = 0, readyAt = 0, lastP = -1, lastS = -1, glow = 0, gPrev = 0, gPrevS = 0;
+  var idleFi = 0, idleBusy = false, idleGen = 0, liveKey = "", emaDt = 16, nSlow = 0, nFast = 0, lastLiveT = 0, lastRender = 0, readyAt = 0, lastP = -1, lastS = -1, glow = 0, gPrev = 0, gPrevS = 0;
   if (!REDUCE) setInterval(function () {
-    if (idleBusy || scrollY > 30 || document.hidden || !ready || !live) return;
-    idleBusy = true; var seq = [1, 2, 3, 4, 5, 6, 7, 0];
-    seq.forEach(function (f, n) { setTimeout(function () { idleFi = f; if (n === seq.length - 1) idleBusy = false; }, n * 60); });
+    if (idleBusy || document.hidden || !ready || !live) return;
+    if (performance.now() - lastScrollMove < 500) return;
+    if (cur > 0.16) return;
+    idleBusy = true; var gen = idleGen; var seq = [1, 2, 3, 4, 5, 6, 7, 0];
+    seq.forEach(function (f, n) { setTimeout(function () { if (gen !== idleGen) return; idleFi = f; if (n === seq.length - 1) idleBusy = false; }, n * 60); });
   }, 4200);
 
   function liveState(now) {
@@ -81,14 +85,16 @@
       if (sp > 0.001) { x = Math.min(NS - 0.15, Math.floor(sp * (NS + 0.5)) + 0.85); q = 1; } else q = cur < 0.7 ? 0 : 1;
     } else if (sp > 0.0005) { x = sp * (NS + 0.5); q = 1; }
     var fi = 0;
-    if (x < 0 && q < 0.17 && !REDUCE) { var ph = (q / 0.07) % 1; fi = q < 0.002 ? idleFi : Math.floor(ph * 8); }
+    /* el parpadeo sigue su ritmo mientras no hay scroll; al hacer scroll la cara se queda abierta, sin saltar de cuadro */
+    if (x < 0 && q < 0.17 && !REDUCE) { fi = (performance.now() - lastScrollMove < 500) ? 0 : idleFi; }
     var fx = 0, fy = 0;
     if (!REDUCE && x < 0 && q < 0.3) { var fw = 1 - sstep(0.12, 0.3, q); fy = 0.006 * Math.sin(now / 1300) * fw; fx = 0.0025 * Math.sin(now / 1900 + 1) * fw; }
     return { q: q, x: x, fi: fi, fx: fx, fy: fy, tm: REDUCE ? 0 : now / 1000, bd: REDUCE ? 1 : sstep(0, 1, (now - (readyAt || now)) / 1600),
       gl: (x < 0 ? glow * (1 - sstep(0.1, 0.22, q)) : 0) + (!REDUCE && x < 0 && q < 0.2 ? 0.06 * (0.5 + 0.5 * Math.sin(now / 1500)) : 0) };
   }
   function renderLive(now) {
-    var S = liveState(now), key = S.gl.toFixed(3) + "|" + S.q.toFixed(5) + "|" + S.x.toFixed(5) + "|" + S.fi + "|" + S.fx.toFixed(4) + S.fy.toFixed(4) + "|" + S.bd.toFixed(2) + (S.q < 0.3 && !REDUCE ? "|" + Math.floor(now / 33) : "");
+    var S = liveState(now), liftNow = 0, svcBox = document.getElementById("servicios"); if (svcBox) liftNow = Math.max(0, innerHeight - svcBox.getBoundingClientRect().bottom);
+    var key = liftNow.toFixed(1) + "|" + S.gl.toFixed(3) + "|" + S.q.toFixed(5) + "|" + S.x.toFixed(5) + "|" + S.fi + "|" + S.fx.toFixed(4) + S.fy.toFixed(4) + "|" + S.bd.toFixed(2) + (S.q < 0.3 && !REDUCE ? "|" + Math.floor(now / 33) : "");
     if (key === liveKey) { lastLiveT = 0; return; }
     liveKey = key; lastRender = now; live.render(S);
     if (!FORCE && lastLiveT) { /* adaptar resolución: tiempo entre cuadros consecutivos */
@@ -124,4 +130,38 @@
   if (!live) toStatic(); else setTimeout(function () { if (!liveReady) toStatic(); }, 9000);
   readScroll(); cur = target; svcCur = svcTarget; updateLayers(cur); updateSvc(svcCur);
   requestAnimationFrame(tick);
+  /* Cursor: esfera blanca con estela */
+  (function () {
+    if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+    var orb = document.createElement("div");
+    orb.className = "cursor-orb";
+    document.body.appendChild(orb);
+    var targetX = innerWidth / 2, targetY = innerHeight / 2, orbX = targetX, orbY = targetY, started = false, lastTrail = 0;
+    function spawnTrailDot(x, y) {
+      var el = document.createElement("span");
+      el.className = "stardust-sparkle";
+      var size = 3 + Math.random() * 3;
+      el.style.width = size + "px"; el.style.height = size + "px";
+      el.style.left = x + "px"; el.style.top = y + "px";
+      document.body.appendChild(el);
+      el.animate(
+        [{ transform: "translate(-50%, -50%) scale(1)", opacity: 0.9 }, { transform: "translate(-50%, -50%) scale(0.2)", opacity: 0 }],
+        { duration: 420, easing: "ease-out" }
+      ).onfinish = function () { el.remove(); };
+    }
+    function tick() {
+      orbX += (targetX - orbX) * 0.22;
+      orbY += (targetY - orbY) * 0.22;
+      orb.style.transform = "translate(" + orbX + "px, " + orbY + "px) translate(-50%, -50%)";
+      if (started) orb.style.opacity = "1";
+      var now = performance.now();
+      if (started && now - lastTrail > 22) { lastTrail = now; spawnTrailDot(orbX, orbY); }
+      requestAnimationFrame(tick);
+    }
+    window.addEventListener("pointermove", function (e) {
+      targetX = e.clientX; targetY = e.clientY;
+      if (!started) { started = true; orbX = targetX; orbY = targetY; document.body.classList.add("cursor-ready"); }
+    }, { passive: true });
+    requestAnimationFrame(tick);
+  })();
 })();

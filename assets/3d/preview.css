@@ -88,7 +88,7 @@ main{position:relative;z-index:10}
   .loader-ring,.loader-ring i,.scroll-hint i{animation:none}.loader-ring i{opacity:.8}
 }
 
-.drip{top:auto!important;bottom:5vh;height:48px}
+.drip{top:auto!important;bottom:5vh;height:48px;pointer-events:none}
 .drip i{display:block;width:1px;height:42px;margin:0 auto;background:linear-gradient(var(--gold-b),transparent);animation:drip 2.4s var(--ease) infinite;transform-origin:top}
 @media (max-width:760px){.hero-copy{margin-top:24px}.hero-ctas{margin-top:34px;flex-direction:column;align-items:center;gap:12px}.hero h1{font-size:clamp(44px,13.5vw,70px)}}
 @media (prefers-reduced-motion:reduce){.drip i{animation:none}}
@@ -115,3 +115,10 @@ main{position:relative;z-index:10}
 body.static-mode .face-static{display:block;position:absolute;left:50%;bottom:calc(100% + 48px);width:clamp(150px,34vh,330px);aspect-ratio:380/362;transform:translateX(-50%)}
 body.static-mode .face-static img{width:100%;height:100%;display:block}
 @media (max-width:760px){.hero-eyebrow{font-size:9.5px;letter-spacing:.18em;line-height:2}.hero-note{font-size:12px;margin-top:10px}.hero-ctas{margin-top:16px}body.static-mode .face-static{width:clamp(140px,25vh,230px)}}
+
+/* Cursor: esfera blanca chispeante con estela, igual que en el resto del sitio */
+.cursor-orb{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffff 0%,#fdf6e3 38%,rgba(255,255,255,.55) 68%,rgba(255,255,255,0) 100%);box-shadow:0 0 10px 2px rgba(255,255,255,.85),0 0 22px 6px rgba(236,200,115,.35);pointer-events:none;z-index:10000;transform:translate(-50%,-50%) scale(1);opacity:0;will-change:transform,opacity;animation:cursor-orb-twinkle 1.6s ease-in-out infinite}
+@keyframes cursor-orb-twinkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready [role="button"]{cursor:none}
+.stardust-sparkle{position:fixed;top:0;left:0;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9),0 0 12px 2px rgba(255,255,255,.4);pointer-events:none;z-index:9999;opacity:0;transform:translate(-50%,-50%)}
+@media (hover:none){.cursor-orb,.stardust-sparkle{display:none}}
