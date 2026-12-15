@@ -31,7 +31,7 @@ body.live-on #gl{opacity:1}
 .langbar{display:flex;gap:6px;flex-shrink:0}
 .langbtn{font-family:inherit;font-weight:700;font-size:.62rem;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1.5px solid rgba(255,247,232,.35);background:transparent;color:var(--ivory-m);cursor:pointer}
 .langbtn.active{background:var(--ivory);border-color:var(--ivory);color:#1a1410}
-@media (max-width:560px){.langbtn{padding:4px 7px;font-size:.58rem}.top-link{display:none}.brand{font-size:11px;letter-spacing:.26em}.brand img{width:34px;height:34px}.top{padding-left:16px;padding-right:16px}}
+@media (max-width:560px){.langbtn{padding:4px 7px;font-size:.58rem}.top-right{gap:10px}.top-link{display:inline-block;font-size:10.5px;letter-spacing:.12em;padding:12px 2px}.brand{font-size:11px;letter-spacing:.26em}.brand img{width:34px;height:34px}.top{padding-left:16px;padding-right:16px}}
 /* ---------- progress rail ---------- */
 .progress{position:fixed;left:clamp(14px,2.4vw,30px);top:50%;z-index:30;height:200px;width:2px;margin-top:-100px;background:var(--hair);border-radius:2px;transition:opacity .6s}
 .progress-fill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(var(--gold-b),var(--aqua-b));transform-origin:top;transform:scaleY(0)}
@@ -122,3 +122,5 @@ body.static-mode .face-static img{width:100%;height:100%;display:block}
 body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready [role="button"]{cursor:none}
 .stardust-sparkle{position:fixed;top:0;left:0;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9),0 0 12px 2px rgba(255,255,255,.4);pointer-events:none;z-index:9999;opacity:0;transform:translate(-50%,-50%)}
 @media (hover:none){.cursor-orb,.stardust-sparkle{display:none}}
+/* celular angosto: el logo solo, para que Tienda y el idioma siempre quepan en el encabezado */
+@media (max-width:360px){.brand{font-size:0;gap:0;letter-spacing:0}.top-link{font-size:10px;letter-spacing:.08em}}
