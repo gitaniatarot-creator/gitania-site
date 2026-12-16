@@ -69,15 +69,8 @@
       el.style.pointerEvents = on ? "auto" : "none";
     }
   }
-  /* Parpadeo en reposo (los mismos 8 cuadros del sitio): cada pocos segundos si ella está quieta */
+  /* El GIF de la cara no se mueve solo. Los cuadros del parpadeo cambian únicamente con el scroll. */
   var idleFi = 0, idleBusy = false, idleGen = 0, liveKey = "", emaDt = 16, nSlow = 0, nFast = 0, lastLiveT = 0, lastRender = 0, readyAt = 0, lastP = -1, lastS = -1, glow = 0, gPrev = 0, gPrevS = 0;
-  if (!REDUCE) setInterval(function () {
-    if (idleBusy || document.hidden || !ready || !live) return;
-    if (performance.now() - lastScrollMove < 500) return;
-    if (cur > 0.16) return;
-    idleBusy = true; var gen = idleGen; var seq = [1, 2, 3, 4, 5, 6, 7, 0];
-    seq.forEach(function (f, n) { setTimeout(function () { if (gen !== idleGen) return; idleFi = f; if (n === seq.length - 1) idleBusy = false; }, n * 60); });
-  }, 4200);
 
   function liveState(now) {
     var q = cur, x = -1, sp = svcCur;
@@ -85,10 +78,10 @@
       if (sp > 0.001) { x = Math.min(NS - 0.15, Math.floor(sp * (NS + 0.5)) + 0.85); q = 1; } else q = cur < 0.7 ? 0 : 1;
     } else if (sp > 0.0005) { x = sp * (NS + 0.5); q = 1; }
     var fi = 0;
-    /* el parpadeo sigue su ritmo mientras no hay scroll; al hacer scroll la cara se queda abierta, sin saltar de cuadro */
-    if (x < 0 && q < 0.17 && !REDUCE) { fi = (performance.now() - lastScrollMove < 500) ? 0 : idleFi; }
+    /* quieta mientras no hay scroll; el parpadeo avanza solo con la posición del scroll */
+    if (x < 0 && q < 0.17 && !REDUCE && q >= 0.002) { var ph = (q / 0.07) % 1; fi = Math.floor(ph * 8) % 8; }
     var fx = 0, fy = 0;
-    if (!REDUCE && x < 0 && q < 0.3) { var fw = 1 - sstep(0.12, 0.3, q); fy = 0.006 * Math.sin(now / 1300) * fw; fx = 0.0025 * Math.sin(now / 1900 + 1) * fw; }
+    if (!REDUCE && x < 0 && q < 0.3 && (performance.now() - lastScrollMove < 480)) { var fw = 1 - sstep(0.12, 0.3, q); fy = 0.006 * Math.sin(now / 1300) * fw; fx = 0.0025 * Math.sin(now / 1900 + 1) * fw; }
     return { q: q, x: x, fi: fi, fx: fx, fy: fy, tm: REDUCE ? 0 : now / 1000, bd: REDUCE ? 1 : sstep(0, 1, (now - (readyAt || now)) / 1600),
       gl: (x < 0 ? glow * (1 - sstep(0.1, 0.22, q)) : 0) + (!REDUCE && x < 0 && q < 0.2 ? 0.06 * (0.5 + 0.5 * Math.sin(now / 1500)) : 0) };
   }
