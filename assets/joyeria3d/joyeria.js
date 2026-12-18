@@ -43,6 +43,11 @@ var S = {
  "ship.ok": {es:"Envío incluido a todo México.",en:"Shipping within Mexico included.",fr:"Livraison incluse partout au Mexique."},
  "ship.left": {es:"Te faltan {x} para el envío incluido.",en:"{x} more for included shipping.",fr:"Encore {x} pour la livraison incluse."},
  "ship.zero": {es:"Envío incluido desde $1,499 MXN.",en:"Shipping included from $1,499 MXN.",fr:"Livraison incluse dès 1 499 MXN."},
+ "ship.calc": {es:"Elige tu país y escribe tu código postal para ver el envío.",en:"Choose your country and enter your postal code to see shipping.",fr:"Choisis ton pays et écris ton code postal pour voir la livraison."},
+ "ship.line": {es:"Envío",en:"Shipping",fr:"Livraison"}, "ship.pieces": {es:"Piezas",en:"Pieces",fr:"Pièces"}, "ship.incl": {es:"incluido",en:"included",fr:"incluse"},
+ "ship.wa": {es:"Envío por cotizar en WhatsApp",en:"Shipping quoted on WhatsApp",fr:"Livraison sur devis par WhatsApp"},
+ "ship.need": {es:"Falta elegir el envío: revisa tu país y tu código postal arriba.",en:"Shipping is missing: check your country and postal code above.",fr:"Il manque la livraison : vérifie ton pays et ton code postal ci-dessus."},
+ "env.pais": {es:"País",en:"Country",fr:"Pays"},
  "gold.note": {es:"El oro sólido se cotiza el día de compra: llenas tus datos de envío y te mando la cotización por WhatsApp.",en:"Solid gold is quoted on the day of purchase: fill in your shipping details and I'll send the quote on WhatsApp.",fr:"L'or massif est chiffré le jour de l'achat : remplis tes données de livraison et je t'envoie le devis sur WhatsApp."},
  "env.title": {es:"Datos de envío",en:"Shipping details",fr:"Livraison"}, "env.nombre": {es:"Nombre de quien recibe",en:"Recipient's name",fr:"Nom du destinataire"},
  "env.tel": {es:"Teléfono (10 dígitos)",en:"Phone (10 digits)",fr:"Téléphone (10 chiffres)"}, "env.calle": {es:"Calle y número",en:"Street and number",fr:"Rue et numéro"},
@@ -501,27 +506,38 @@ function addToCart(p, btn) {
 }
 function itemDesc(p) { var st = p.piedras.length ? p.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : tr("nostones"); return metalLabel(p) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : "") + " · " + st + " · " + tr("intent") + ": " + intentOf(p) + (medidaTxt(p) ? " · " + t3(MED.k) + ": " + medidaTxt(p) : ""); }
 function miniSvg(p) { return '<span class="mini lam-mini">' + lamHTML(p, true) + '</span>'; }
+/* envío por tabulador (assets/envios): null si todavía no se puede cobrar, false si se cotiza por WhatsApp */
+function envioCalc() { var E = window.GitaniaEnvios; if (!E) return null; var T = total(); return E.calcular(T.quote ? null : T.s); }
 function renderCart(bump) {
  var T = total(), n = cart.length;
+ var EV = envioCalc(), envioOk = EV && EV.estado === "ok", envioSuma = envioOk ? EV.precio : 0;
+ if (window.GitaniaEnvios) window.GitaniaEnvios.setSubtotal(T.quote ? null : T.s);
  ["bkN", "bkN2"].forEach(function (id) { $(id).textContent = n; });
  var tt = T.quote ? (T.s ? money(T.s) + " + " + tr("quote").toLowerCase() : tr("quote")) : money(T.s);
- $("bkTot").textContent = tt; $("bkTot2").textContent = n ? tt : "$0 MXN";
- $("bkShip").textContent = !n ? tr("ship.zero") : T.s >= ENVIO_DESDE || T.quote ? tr("ship.ok") : tr("ship.left").replace("{x}", money(ENVIO_DESDE - T.s));
+ var tg = (!T.quote && envioOk) ? money(T.s + envioSuma) : tt;
+ $("bkTot").textContent = tg; $("bkTot2").textContent = n ? tg : "$0 MXN";
+ $("bkShip").textContent = !n ? tr("ship.zero") : !EV || EV.estado === "cargando" || EV.estado === "pide_cp" || EV.estado === "cp_invalido" ? tr("ship.calc") : EV.cotizar ? tr("ship.wa") : tr("ship.line") + ": " + (EV.incluido ? tr("ship.incl") : money(EV.precio)) + (EV.zonaNombre ? " · " + EV.zonaNombre : "");
+ var dz = $("bkDesg");
+ if (dz) { dz.hidden = !(n && envioOk && !T.quote); if (!dz.hidden) dz.innerHTML = '<div><span>' + esc(tr("ship.pieces")) + '</span><span>' + money(T.s) + '</span></div><div><span>' + esc(tr("ship.line")) + '</span><span>' + (EV.incluido ? esc(tr("ship.incl")) : money(EV.precio)) + '</span></div>'; }
+ var ez = $("envZona"); if (ez) ez.hidden = !n;
  $("bkList").innerHTML = n ? cart.map(function (p) { var v = priceOf(p); return '<li>' + (p.img ? '<img src="' + esc(p.img) + '" alt="" width="52" height="52">' : miniSvg(p)) + '<div class="nm">' + esc(pieceTitle(p)) + '<small>' + esc(itemDesc(p)) + '</small></div><div class="rt">' + (v == null ? esc(tr("quote")) : money(v)) + '<button type="button" class="rm" data-rm="' + p.uid + '">' + esc(tr("bk.rm")) + '</button></div></li>'; }).join("") : '<li class="empty">' + esc(tr("bk.empty")) + '</li>';
  $("bkPay").disabled = !n; $("bkPay").textContent = T.quote ? tr("bk.quote") : tr("bk.pay");
- $("envGo").textContent = T.quote ? tr("env.goq") : tr("env.go");
+ $("envGo").textContent = T.quote || (EV && EV.cotizar) ? tr("env.goq") : tr("env.go");
  $("envFine").textContent = T.quote ? tr("gold.note") : tr("env.fine");
  if (!n) $("envio").hidden = true;
  if (bump) { document.querySelectorAll(".bk-ico").forEach(function (el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }); var tb = $("bkTot"); tb.classList.remove("bump"); void tb.offsetWidth; tb.classList.add("bump"); }
 }
 function orderText(d) {
- var T = total(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + " — " + itemDesc(p) + (p.nota ? " — Nota: " + p.nota : "") + " — " + (v == null ? "cotización" : money(v)); });
+ var T = total(), EV = envioCalc(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + " — " + itemDesc(p) + (p.nota ? " — Nota: " + p.nota : "") + " — " + (v == null ? "cotización" : money(v)); });
  var s = "Hola Tania, quiero esta joya de Gitania:\n" + lines.join("\n") + "\nTotal: " + (T.quote ? (T.s ? money(T.s) + " + oro por cotizar" : "oro por cotizar") : money(T.s));
- if (d) s += "\n\nDatos de envío:\n- Recibe: " + d.nombre + "\n- Teléfono: " + d.telefono + "\n- Dirección: " + d.calle + ", col. " + d.colonia + ", CP " + d.cp + ", " + d.ciudad + ", " + d.estado + (d.referencias ? "\n- Referencias: " + d.referencias : "");
+ if (EV && EV.estado === "ok") s += "\nEnvío (" + (EV.servicio === "expres" ? "exprés" : "estándar") + ", " + EV.paisNombre + "): " + (EV.incluido ? "incluido" : money(EV.precio)) + "\nTotal con envío: " + money(T.s + EV.precio);
+ else if (EV && EV.cotizar) s += "\nEnvío a " + EV.paisNombre + (EV.cp ? ", CP " + EV.cp : "") + ": por cotizar";
+ if (d) s += "\n\nDatos de envío:\n- Recibe: " + d.nombre + "\n- Teléfono: " + d.telefono + "\n- Dirección: " + d.calle + ", col. " + d.colonia + ", CP " + d.cp + ", " + d.ciudad + ", " + d.estado + (d.paisNombre ? ", " + d.paisNombre : "") + (d.referencias ? "\n- Referencias: " + d.referencias : "");
  return s;
 }
 function waUrl(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
 function bindCart() {
+ if (window.GitaniaEnvios) window.GitaniaEnvios.onChange(function () { renderCart(false); });
  $("bkList").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (!b) return; cart = cart.filter(function (p) { return p.uid !== b.dataset.rm; }); save(); renderCart(true); renderGrid(); });
  $("bkPay").addEventListener("click", function () { if (!cart.length) return; var f = $("envio"); f.hidden = false; var first = f.querySelector("input:not([value])"); setTimeout(function () { (f.elements.nombre.value ? f.elements.telefono : f.elements.nombre).focus({ preventScroll: false }); }, 60); });
  $("bkBar").addEventListener("click", function () { $("basket").classList.add("open"); $("bkBar").setAttribute("aria-expanded", "true"); });
@@ -533,13 +549,19 @@ function bindCart() {
  f.addEventListener("submit", function (e) {
   e.preventDefault(); if (busy || !cart.length) return;
   var d = data(), bad = [];
+  var EPI = window.GitaniaEnvios ? window.GitaniaEnvios.pais() : null;
   function chk(k, ok) { if (!ok) { bad.push(f.querySelector('[name="' + k + '"]').closest("label").querySelector("span").textContent.replace(/ \(.*\)$/, "").toLowerCase()); f.elements[k].setAttribute("aria-invalid", "true"); } }
-  chk("nombre", d.nombre.length >= 3); chk("telefono", d.telefono.replace(/\D/g, "").length >= 10); chk("calle", d.calle.length >= 3); chk("colonia", d.colonia.length >= 2); chk("cp", /^\d{5}$/.test(d.cp)); chk("ciudad", d.ciudad.length >= 2); chk("estado", d.estado.length >= 2);
+  chk("nombre", d.nombre.length >= 3); chk("telefono", EPI && EPI.codigo !== "MX" ? (d.telefono.replace(/\D/g, "").length >= 7 && d.telefono.replace(/\D/g, "").length <= 15) : d.telefono.replace(/\D/g, "").length >= 10); chk("calle", d.calle.length >= 3); chk("colonia", d.colonia.length >= 2);
+  chk("cp", EPI && EPI.codigo !== "MX" ? window.GitaniaEnvios.cpOk() : /^\d{5}$/.test(d.cp)); chk("ciudad", d.ciudad.length >= 2); chk("estado", d.estado.length >= 2);
   if (bad.length) { err.textContent = tr("env.check") + bad.join(", ") + "."; var b1 = f.querySelector('[aria-invalid="true"]'); if (b1) b1.focus(); return; }
-  var T = total(), msg = orderText(d);
+  var envSel = window.GitaniaEnvios ? window.GitaniaEnvios.estado() : null;
+  if (envSel && EPI) { d.pais = envSel.pais; d.paisNombre = EPI.nombre.es; d.cp = envSel.cp || d.cp; }
+  var T = total(), msg = orderText(d), EV = envioCalc();
+  if (EV && EV.cotizar) { window.open(window.GitaniaEnvios.waUrl(msg), "_blank", "noopener"); err.textContent = tr("env.sent"); return; }
+  if (!T.quote && !(EV && EV.estado === "ok")) { err.textContent = tr("ship.need"); var zc = document.querySelector("#envZona .envz-cp"); if (zc) zc.focus(); return; }
   if (T.quote) { window.open(waUrl(msg.replace("quiero esta joya", "quiero cotizar esta joya")), "_blank", "noopener"); err.textContent = tr("env.sent"); return; }
   busy = true; var go = $("envGo"), lab = go.textContent; go.textContent = tr("env.opening"); go.disabled = true;
-  var body = { tipo: "joyeria", piezas: cart.map(function (p) { return { pieza: p.tipo, metal: { id: p.metal, op: p.op }, piedras: p.piedras, intencion: p.intencion, medida: medidaTxt(p), nota: (medidaTxt(p) ? "Medida: " + medidaTxt(p) + (p.nota ? ". " : "") : "") + (p.nota || ""), ref: p.ref || "" }; }), envio: d, total: T.s, idioma: L() };
+  var body = { tipo: "joyeria", piezas: cart.map(function (p) { return { pieza: p.tipo, metal: { id: p.metal, op: p.op }, piedras: p.piedras, intencion: p.intencion, medida: medidaTxt(p), nota: (medidaTxt(p) ? "Medida: " + medidaTxt(p) + (p.nota ? ". " : "") : "") + (p.nota || ""), ref: p.ref || "" }; }), envio: d, total: T.s, idioma: L(), envio_tarifa: EV ? { pais: EV.pais, cp: EV.cp, servicio: EV.servicio, zona: EV.zona, precio: EV.precio, incluido: EV.incluido } : null, total_con_envio: EV && EV.estado === "ok" ? T.s + EV.precio : T.s };
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
    .then(function (r) { return r.json().then(function (x) { if (!r.ok || !x.init_point) { var er = new Error(x.error || "error"); er.status = r.status; throw er; } return x; }); })
    .then(function (x) { window.location.href = x.init_point; })

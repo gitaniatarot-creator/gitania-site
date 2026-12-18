@@ -1,0 +1,460 @@
+{
+ "_nota": "Tabulador de envíos de Gitania. Precios en MXN por pedido (caja de 15x10x5 cm, 1 kg, origen 76799 Tequisquiapan). Cotizaciones Skydropx del 18 dic 2026. Para cambiar un precio, edita solo el número. precio null = se cotiza por WhatsApp.",
+ "version": "2026-12-18",
+ "moneda": "MXN",
+ "whatsapp": "5215515245147",
+ "envioIncluido": {
+  "activo": true,
+  "desde": 1499,
+  "paises": [
+   "MX"
+  ],
+  "servicios": [
+   "estandar"
+  ]
+ },
+ "servicios": {
+  "estandar": {
+   "es": "Estándar",
+   "en": "Standard",
+   "fr": "Standard"
+  },
+  "expres": {
+   "es": "Exprés",
+   "en": "Express",
+   "fr": "Express"
+  }
+ },
+ "zonas": {
+  "mx": {
+   "nombre": {
+    "es": "México",
+    "en": "Mexico",
+    "fr": "Mexique"
+   },
+   "estandar": {
+    "precio": 149,
+    "dias": [
+     4,
+     6
+    ]
+   },
+   "expres": {
+    "precio": 189,
+    "dias": [
+     1,
+     2
+    ]
+   }
+  },
+  "mx_expres_lejano": {
+   "nombre": {
+    "es": "México, envío exprés",
+    "en": "Mexico, express",
+    "fr": "Mexique, express"
+   },
+   "expres": {
+    "precio": 239,
+    "dias": [
+     1,
+     2
+    ]
+   }
+  },
+  "norteamerica": {
+   "nombre": {
+    "es": "Estados Unidos y Canadá",
+    "en": "United States and Canada",
+    "fr": "États-Unis et Canada"
+   },
+   "estandar": {
+    "precio": 949,
+    "dias": [
+     4,
+     5
+    ]
+   },
+   "expres": {
+    "precio": 979,
+    "dias": [
+     3,
+     3
+    ]
+   }
+  },
+  "europa": {
+   "nombre": {
+    "es": "Europa",
+    "en": "Europe",
+    "fr": "Europe"
+   },
+   "estandar": {
+    "precio": 1239,
+    "dias": [
+     4,
+     7
+    ]
+   },
+   "expres": {
+    "precio": 1749,
+    "dias": [
+     2,
+     4
+    ]
+   }
+  },
+  "sudamerica": {
+   "nombre": {
+    "es": "Sudamérica",
+    "en": "South America",
+    "fr": "Amérique du Sud"
+   },
+   "estandar": {
+    "precio": 1199,
+    "dias": [
+     5,
+     8
+    ]
+   },
+   "expres": {
+    "precio": 1599,
+    "dias": [
+     3,
+     5
+    ]
+   }
+  },
+  "asia": {
+   "nombre": {
+    "es": "Asia",
+    "en": "Asia",
+    "fr": "Asie"
+   },
+   "estandar": {
+    "precio": 1419,
+    "dias": [
+     4,
+     8
+    ]
+   },
+   "expres": {
+    "precio": 2049,
+    "dias": [
+     2,
+     5
+    ]
+   }
+  },
+  "cotizar": {
+   "nombre": {
+    "es": "Cotización por WhatsApp",
+    "en": "Quote on WhatsApp",
+    "fr": "Devis sur WhatsApp"
+   },
+   "cotizar": true
+  }
+ },
+ "mexicoExpresLejano": {
+  "_nota": "Rangos de CP donde el exprés cotizado fue más caro (Mérida, Yucatán: 97xxx; Hermosillo, Sonora: 83xxx). Solo afecta al exprés.",
+  "rangos": [
+   [
+    83000,
+    83999
+   ],
+   [
+    97000,
+    97999
+   ]
+  ]
+ },
+ "paises": [
+  [
+   "MX",
+   "🇲🇽",
+   "mx",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "México",
+    "en": "Mexico",
+    "fr": "Mexique"
+   }
+  ],
+  [
+   "US",
+   "🇺🇸",
+   "norteamerica",
+   "^\\d{5}(-\\d{4})?$",
+   "5 dígitos",
+   {
+    "es": "Estados Unidos",
+    "en": "United States",
+    "fr": "États-Unis"
+   }
+  ],
+  [
+   "CA",
+   "🇨🇦",
+   "norteamerica",
+   "^[ABCEGHJ-NPRSTVXY]\\d[ABCEGHJ-NPRSTV-Z] ?\\d[ABCEGHJ-NPRSTV-Z]\\d$",
+   "A1A 1A1",
+   {
+    "es": "Canadá",
+    "en": "Canada",
+    "fr": "Canada"
+   }
+  ],
+  [
+   "ES",
+   "🇪🇸",
+   "europa",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "España",
+    "en": "Spain",
+    "fr": "Espagne"
+   }
+  ],
+  [
+   "FR",
+   "🇫🇷",
+   "europa",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "Francia",
+    "en": "France",
+    "fr": "France"
+   }
+  ],
+  [
+   "DE",
+   "🇩🇪",
+   "europa",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "Alemania",
+    "en": "Germany",
+    "fr": "Allemagne"
+   }
+  ],
+  [
+   "GB",
+   "🇬🇧",
+   "europa",
+   "^[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}$",
+   "SW1A 1AA",
+   {
+    "es": "Reino Unido",
+    "en": "United Kingdom",
+    "fr": "Royaume-Uni"
+   }
+  ],
+  [
+   "IT",
+   "🇮🇹",
+   "europa",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "Italia",
+    "en": "Italy",
+    "fr": "Italie"
+   }
+  ],
+  [
+   "PT",
+   "🇵🇹",
+   "europa",
+   "^\\d{4}-?\\d{3}$",
+   "4 o 7 dígitos",
+   {
+    "es": "Portugal",
+    "en": "Portugal",
+    "fr": "Portugal"
+   }
+  ],
+  [
+   "NL",
+   "🇳🇱",
+   "europa",
+   "^\\d{4} ?[A-Z]{2}$",
+   "1234 AB",
+   {
+    "es": "Países Bajos",
+    "en": "Netherlands",
+    "fr": "Pays-Bas"
+   }
+  ],
+  [
+   "BE",
+   "🇧🇪",
+   "europa",
+   "^\\d{4}$",
+   "4 dígitos",
+   {
+    "es": "Bélgica",
+    "en": "Belgium",
+    "fr": "Belgique"
+   }
+  ],
+  [
+   "CH",
+   "🇨🇭",
+   "europa",
+   "^\\d{4}$",
+   "4 dígitos",
+   {
+    "es": "Suiza",
+    "en": "Switzerland",
+    "fr": "Suisse"
+   }
+  ],
+  [
+   "AT",
+   "🇦🇹",
+   "europa",
+   "^\\d{4}$",
+   "4 dígitos",
+   {
+    "es": "Austria",
+    "en": "Austria",
+    "fr": "Autriche"
+   }
+  ],
+  [
+   "IE",
+   "🇮🇪",
+   "europa",
+   "^[A-Z\\d ]{7,8}$",
+   "D02 X285",
+   {
+    "es": "Irlanda",
+    "en": "Ireland",
+    "fr": "Irlande"
+   }
+  ],
+  [
+   "AR",
+   "🇦🇷",
+   "sudamerica",
+   "^([A-Z]\\d{4}[A-Z]{3}|\\d{4})$",
+   "4 dígitos",
+   {
+    "es": "Argentina",
+    "en": "Argentina",
+    "fr": "Argentine"
+   }
+  ],
+  [
+   "CL",
+   "🇨🇱",
+   "sudamerica",
+   "^\\d{7}$",
+   "7 dígitos",
+   {
+    "es": "Chile",
+    "en": "Chile",
+    "fr": "Chili"
+   }
+  ],
+  [
+   "CO",
+   "🇨🇴",
+   "sudamerica",
+   "^\\d{6}$",
+   "6 dígitos",
+   {
+    "es": "Colombia",
+    "en": "Colombia",
+    "fr": "Colombie"
+   }
+  ],
+  [
+   "BR",
+   "🇧🇷",
+   "sudamerica",
+   "^\\d{5}-?\\d{3}$",
+   "8 dígitos",
+   {
+    "es": "Brasil",
+    "en": "Brazil",
+    "fr": "Brésil"
+   }
+  ],
+  [
+   "PE",
+   "🇵🇪",
+   "sudamerica",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "Perú",
+    "en": "Peru",
+    "fr": "Pérou"
+   }
+  ],
+  [
+   "UY",
+   "🇺🇾",
+   "sudamerica",
+   "^\\d{5}$",
+   "5 dígitos",
+   {
+    "es": "Uruguay",
+    "en": "Uruguay",
+    "fr": "Uruguay"
+   }
+  ],
+  [
+   "JP",
+   "🇯🇵",
+   "asia",
+   "^\\d{3}-?\\d{4}$",
+   "7 dígitos",
+   {
+    "es": "Japón",
+    "en": "Japan",
+    "fr": "Japon"
+   }
+  ],
+  [
+   "AU",
+   "🇦🇺",
+   "cotizar",
+   "^\\d{4}$",
+   "4 dígitos",
+   {
+    "es": "Australia",
+    "en": "Australia",
+    "fr": "Australie"
+   }
+  ],
+  [
+   "NZ",
+   "🇳🇿",
+   "cotizar",
+   "^\\d{4}$",
+   "4 dígitos",
+   {
+    "es": "Nueva Zelanda",
+    "en": "New Zealand",
+    "fr": "Nouvelle-Zélande"
+   }
+  ],
+  [
+   "XX",
+   "🌍",
+   "cotizar",
+   "^[A-Z\\d][A-Z\\d -]{1,10}$",
+   "",
+   {
+    "es": "Otro país",
+    "en": "Other country",
+    "fr": "Autre pays"
+   }
+  ]
+ ]
+}

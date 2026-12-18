@@ -1,0 +1,32 @@
+/* Tabulador de envíos en la canastita (local, sin publicar) */
+.envz{margin:8px 0 6px;padding:12px;border-radius:14px;background:rgba(255,247,232,.07);color:#fff7e8;font-size:13.5px;line-height:1.45}
+.envz-t{margin:0 0 8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}
+.envz-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.envz-f{display:flex;flex-direction:column;gap:4px;position:relative;min-width:0}
+.envz-l{font-size:12px;color:rgba(255,247,232,.75)}
+.envz-pais-btn,.envz .envz-cp,.envz .envz-buscar{width:100%;min-width:0;padding:9px 10px;border-radius:11px;border:1px solid rgba(255,247,232,.22);background:rgba(255,247,232,.06);color:#fff7e8;font:inherit;font-size:14px;text-align:left}
+.envz-pais-btn{display:flex;align-items:center;gap:7px;cursor:pointer}
+.envz-pn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.envz-flag{font-size:18px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.envz-lista{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;padding:8px;border-radius:12px;background:#0d222b;border:1px solid rgba(236,200,115,.45);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);min-width:210px}
+.envz-lista[hidden]{display:none}
+.envz-lista ul{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow:auto}
+.envz-lista li button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;color:#fff7e8;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.envz-lista li button:hover,.envz-lista li button[aria-selected="true"]{background:rgba(236,200,115,.16)}
+.envz-lista li button[hidden]{display:none}
+.envz-nada{margin:6px 2px 0;font-size:13px;color:rgba(255,247,232,.7)}
+.envz .envz-cp[aria-invalid="true"]{border-color:#ff9c86}
+.envz-servs{display:flex;gap:6px;margin-top:9px}
+.envz-serv{flex:1;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,247,232,.25);background:transparent;color:#fff7e8;font:inherit;font-size:13.5px;cursor:pointer}
+.envz-serv[aria-pressed="true"]{background:linear-gradient(180deg,#f1d27f,#d9ac3a);border-color:#e3bb52;color:#1a1608;font-weight:700}
+.envz-res{margin-top:9px}
+.envz-res p{margin:3px 0}
+.envz-precio{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.envz-precio b{font-size:16px;white-space:nowrap}
+.envz-dias,.envz-nota{font-size:12.5px;color:rgba(255,247,232,.78)}
+.envz-arancel{padding:6px 8px;border-left:2px solid #ecc873;background:rgba(236,200,115,.08)}
+.envz-mal{color:#ffb4a2}
+.envz-wa{color:#f1d27f;font-weight:700}
+.bk-desg{margin:6px 0 10px;font-size:13.5px;color:rgba(255,247,232,.85)}
+.bk-desg div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.bk-moneda{margin:4px 0 0;font-size:12px;color:rgba(255,247,232,.7)}
