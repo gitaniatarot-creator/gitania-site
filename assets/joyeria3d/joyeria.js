@@ -7,6 +7,8 @@ var L = function () { return (window.gitaniaLang && window.gitaniaLang()) || "es
 function t3(o) { if (!o) return ""; if (typeof o === "string") return o; var l = L(); return o[l] || o.es; }
 function tr(k) { return t3(S[k]) || k; }
 function money(n) { return "$" + Number(n).toLocaleString("es-MX") + " MXN"; }
+/* precios dentro de la canastita: en la moneda del país de envío elegido (o la del idioma si aún no se elige) */
+function moneyBk(n) { var M = window.GitaniaMoneda; return M && M.fmtCanasta ? M.fmtCanasta(n) : money(n); }
 function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function $(id) { return document.getElementById(id); }
 
@@ -513,14 +515,15 @@ function renderCart(bump) {
  var EV = envioCalc(), envioOk = EV && EV.estado === "ok", envioSuma = envioOk ? EV.precio : 0;
  if (window.GitaniaEnvios) window.GitaniaEnvios.setSubtotal(T.quote ? null : T.s);
  ["bkN", "bkN2"].forEach(function (id) { $(id).textContent = n; });
- var tt = T.quote ? (T.s ? money(T.s) + " + " + tr("quote").toLowerCase() : tr("quote")) : money(T.s);
- var tg = (!T.quote && envioOk) ? money(T.s + envioSuma) : tt;
+ var tt = T.quote ? (T.s ? moneyBk(T.s) + " + " + tr("quote").toLowerCase() : tr("quote")) : moneyBk(T.s);
+ var tg = (!T.quote && envioOk) ? moneyBk(T.s + envioSuma) : tt;
  $("bkTot").textContent = tg; $("bkTot2").textContent = n ? tg : "$0 MXN";
- $("bkShip").textContent = !n ? tr("ship.zero") : !EV || EV.estado === "cargando" || EV.estado === "pide_cp" || EV.estado === "cp_invalido" ? tr("ship.calc") : EV.cotizar ? tr("ship.wa") : tr("ship.line") + ": " + (EV.incluido ? tr("ship.incl") : money(EV.precio)) + (EV.zonaNombre ? " · " + EV.zonaNombre : "");
+ var bm = document.querySelector(".bk-moneda"); if (bm) bm.dataset.totalMxn = n && !T.quote ? String(envioOk ? T.s + envioSuma : T.s) : "";
+ $("bkShip").textContent = !n ? tr("ship.zero") : !EV || EV.estado === "cargando" || EV.estado === "pide_cp" || EV.estado === "cp_invalido" ? tr("ship.calc") : EV.cotizar ? tr("ship.wa") : tr("ship.line") + ": " + (EV.incluido ? tr("ship.incl") : moneyBk(EV.precio)) + (EV.zonaNombre ? " · " + EV.zonaNombre : "");
  var dz = $("bkDesg");
- if (dz) { dz.hidden = !(n && envioOk && !T.quote); if (!dz.hidden) dz.innerHTML = '<div><span>' + esc(tr("ship.pieces")) + '</span><span>' + money(T.s) + '</span></div><div><span>' + esc(tr("ship.line")) + '</span><span>' + (EV.incluido ? esc(tr("ship.incl")) : money(EV.precio)) + '</span></div>'; }
+ if (dz) { dz.hidden = !(n && envioOk && !T.quote); if (!dz.hidden) dz.innerHTML = '<div><span>' + esc(tr("ship.pieces")) + '</span><span>' + moneyBk(T.s) + '</span></div><div><span>' + esc(tr("ship.line")) + '</span><span>' + (EV.incluido ? esc(tr("ship.incl")) : moneyBk(EV.precio)) + '</span></div>'; }
  var ez = $("envZona"); if (ez) ez.hidden = !n;
- $("bkList").innerHTML = n ? cart.map(function (p) { var v = priceOf(p); return '<li>' + (p.img ? '<img src="' + esc(p.img) + '" alt="" width="52" height="52">' : miniSvg(p)) + '<div class="nm">' + esc(pieceTitle(p)) + '<small>' + esc(itemDesc(p)) + '</small></div><div class="rt">' + (v == null ? esc(tr("quote")) : money(v)) + '<button type="button" class="rm" data-rm="' + p.uid + '">' + esc(tr("bk.rm")) + '</button></div></li>'; }).join("") : '<li class="empty">' + esc(tr("bk.empty")) + '</li>';
+ $("bkList").innerHTML = n ? cart.map(function (p) { var v = priceOf(p); return '<li>' + (p.img ? '<img src="' + esc(p.img) + '" alt="" width="52" height="52">' : miniSvg(p)) + '<div class="nm">' + esc(pieceTitle(p)) + '<small>' + esc(itemDesc(p)) + '</small></div><div class="rt">' + (v == null ? esc(tr("quote")) : moneyBk(v)) + '<button type="button" class="rm" data-rm="' + p.uid + '">' + esc(tr("bk.rm")) + '</button></div></li>'; }).join("") : '<li class="empty">' + esc(tr("bk.empty")) + '</li>';
  $("bkPay").disabled = !n; $("bkPay").textContent = T.quote ? tr("bk.quote") : tr("bk.pay");
  $("envGo").textContent = T.quote || (EV && EV.cotizar) ? tr("env.goq") : tr("env.go");
  $("envFine").textContent = T.quote ? tr("gold.note") : tr("env.fine");
@@ -538,6 +541,7 @@ function orderText(d) {
 function waUrl(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
 function bindCart() {
  if (window.GitaniaEnvios) window.GitaniaEnvios.onChange(function () { renderCart(false); });
+ document.addEventListener("gitania:moneda", function () { renderCart(false); });
  $("bkList").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (!b) return; cart = cart.filter(function (p) { return p.uid !== b.dataset.rm; }); save(); renderCart(true); renderGrid(); });
  $("bkPay").addEventListener("click", function () { if (!cart.length) return; var f = $("envio"); f.hidden = false; var first = f.querySelector("input:not([value])"); setTimeout(function () { (f.elements.nombre.value ? f.elements.telefono : f.elements.nombre).focus({ preventScroll: false }); }, 60); });
  $("bkBar").addEventListener("click", function () { $("basket").classList.add("open"); $("bkBar").setAttribute("aria-expanded", "true"); });

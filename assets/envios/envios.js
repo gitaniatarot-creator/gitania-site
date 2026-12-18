@@ -7,8 +7,8 @@
   var URL_TABLA = "/assets/envios/tabulador.json";
   var KEY = "gitania_envio_zona_v1";
   var T = null, listo = null;
-  var st = { pais: "MX", cp: "", servicio: "estandar" };
-  try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && typeof sv === "object") { st.pais = sv.pais || "MX"; st.cp = sv.cp || ""; st.servicio = sv.servicio === "expres" ? "expres" : "estandar"; } } catch (e) {}
+  var st = { pais: "MX", cp: "", servicio: "estandar", elegido: false };
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && typeof sv === "object") { st.pais = sv.pais || "MX"; st.cp = sv.cp || ""; st.servicio = sv.servicio === "expres" ? "expres" : "estandar"; st.elegido = sv.elegido === true; } } catch (e) {}
   var oyentes = [];
   var L = function () { return (window.gitaniaLang && window.gitaniaLang()) || "es"; };
   var S = {
@@ -35,7 +35,7 @@
   function tr(k) { var o = S[k]; return (o && (o[L()] || o.es)) || k; }
   function t3(o) { return o ? (o[L()] || o.es || "") : ""; }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function money(n) { return window.GitaniaMoneda ? window.GitaniaMoneda.fmt(n) : "$" + Number(n).toLocaleString("es-MX") + " MXN"; }
+  function money(n) { var M = window.GitaniaMoneda; return M ? (M.fmtCanasta ? M.fmtCanasta(n) : M.fmt(n)) : "$" + Number(n).toLocaleString("es-MX") + " MXN"; }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function pais(c) { if (!T) return null; for (var i = 0; i < T.paises.length; i++) if (T.paises[i][0] === c) return T.paises[i]; return null; }
   function cpNorm(v) { return String(v || "").toUpperCase().replace(/\s+/g, " ").trim(); }
@@ -77,7 +77,7 @@ function diasTxt(d) { if (!d) return ""; return d[0] === d[1] ? tr("dias1").repl
     ship.parentNode.insertBefore(root, ship.nextSibling);
     root.addEventListener("click", function (e) {
       var b = e.target.closest("[data-pais]");
-      if (b) { st.pais = b.dataset.pais; st.cp = ""; guardar(); render(); syncForm(); avisar(); var cp = root.querySelector(".envz-cp"); if (cp) cp.focus(); return; }
+      if (b) { st.pais = b.dataset.pais; st.elegido = true; try { document.dispatchEvent(new CustomEvent("gitania:destino")); } catch (x) {} st.cp = ""; guardar(); render(); syncForm(); avisar(); var cp = root.querySelector(".envz-cp"); if (cp) cp.focus(); return; }
       var s = e.target.closest("[data-serv]");
       if (s) { st.servicio = s.dataset.serv; guardar(); render(); avisar(); return; }
       if (e.target.closest(".envz-pais-btn")) { abrir(!root.querySelector(".envz-lista").hidden ? false : true); }
@@ -144,7 +144,7 @@ function diasTxt(d) { if (!d) return ""; return d[0] === d[1] ? tr("dias1").repl
     else if (r.estado === "cp_invalido") h = '<p class="envz-mal">' + esc(tr("cpMal").replace("{f}", fmtCp(r.formato))) + '</p>';
     else if (r.estado === "cotizar") h = '<p>' + esc(tr("cotizar")) + ' <a class="envz-wa" href="' + esc(waUrl(waTexto())) + '" target="_blank" rel="noopener">' + esc(tr("wa")) + '</a></p>';
     else if (r.estado === "ok") {
-      h = '<p class="envz-precio"><span>' + esc(t3(T.servicios[st.servicio])) + ' · ' + esc(r.bandera + " " + r.paisNombre) + '</span><b>' + (r.incluido ? esc(tr("incluido")) : esc(money(r.precio))) + '</b></p><p class="envz-dias">' + esc(diasTxt(r.dias)) + '</p>';
+      h = '<p class="envz-precio"><span>' + esc(t3(T.servicios[st.servicio])) + ' · ' + esc(r.paisNombre) + '</span><b>' + (r.incluido ? esc(tr("incluido")) : esc(money(r.precio))) + '</b></p><p class="envz-dias">' + esc(diasTxt(r.dias)) + '</p>';
     }
     var inc = T.envioIncluido || {};
     if (inc.activo && st.pais === "MX" && subtotalActual != null && !(r.estado === "ok" && r.incluido)) h += '<p class="envz-nota">' + esc(subtotalActual > 0 && subtotalActual < inc.desde ? tr("falta").replace("{x}", money(inc.desde - subtotalActual)) : tr("gratis").replace("{x}", money(inc.desde))) + '</p>';
@@ -159,7 +159,7 @@ function diasTxt(d) { if (!d) return ""; return d[0] === d[1] ? tr("dias1").repl
   }
   window.GitaniaEnvios = {
     calcular: calcular,
-    estado: function () { return { pais: st.pais, cp: cpNorm(st.cp), servicio: st.servicio }; },
+    estado: function () { return { pais: st.pais, cp: cpNorm(st.cp), servicio: st.servicio, elegido: st.elegido === true }; },
     pais: function () { var p = pais(st.pais); return p ? { codigo: p[0], bandera: p[1], nombre: p[5], zona: p[2] } : null; },
     cpOk: function () { return cpValido(pais(st.pais), st.cp); },
     tabla: function () { return T; },

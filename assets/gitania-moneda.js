@@ -12,8 +12,9 @@
     en: "Approximate prices in {m}. Payment is charged in Mexican pesos (MXN) through Mercado Pago.",
     fr: "Prix approximatifs en {m}. Le paiement est débité en pesos mexicains (MXN) via Mercado Pago."
   };
-  var KEY = "gitania_fx_v1", TTL = 6 * 60 * 60 * 1000;
-  var fx = null; /* { MXN: 1, USD: usd por mxn, EUR: eur por mxn } */
+  var KEY = "gitania_fx_v2", TTL = 6 * 60 * 60 * 1000;
+  var fx = null; /* unidades de cada moneda por 1 MXN: { MXN: 1, USD: ..., EUR: ..., CAD: ... } */
+  var rates = null; /* unidades de cada moneda por 1 USD, tal como vienen de la fuente */
   var lang = function () { var l = (window.gitaniaLang && window.gitaniaLang()) || document.documentElement.lang || "es"; return MONEDA[l] ? l : "es"; };
   function cod() { return fx ? MONEDA[lang()].cod : "MXN"; }
 
@@ -22,34 +23,77 @@
     return Math.round(v);
   }
   function num(v, dec, loc) { return v.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  var SIN_DECIMALES = { JPY: 1, CLP: 1, COP: 1, KRW: 1, IDR: 1, HUF: 1, ISK: 1 };
+  function niceMoneda(v, c) {
+    if (SIN_DECIMALES[c]) { if (v < 1000) return Math.round(v / 10) * 10; if (v < 10000) return Math.round(v / 50) * 50; if (v < 100000) return Math.round(v / 100) * 100; return Math.round(v / 1000) * 1000; }
+    if (v >= 10000) return Math.round(v / 100) * 100;
+    if (v >= 1000) return Math.round(v / 10) * 10;
+    return nice(v);
+  }
+  var SIMBOLO = { USD: "US$", CAD: "CA$", AUD: "A$", NZD: "NZ$", EUR: "€", GBP: "£", JPY: "¥", CHF: "CHF\u00a0", BRL: "R$", PEN: "S/\u00a0", UYU: "$U\u00a0", ARS: "AR$", CLP: "CLP\u00a0", COP: "COP\u00a0" };
   function fmtCod(mxn, c, l) {
     mxn = Number(mxn);
     if (c === "MXN" || !fx) return "$" + mxn.toLocaleString("es-MX") + " MXN";
-    var v = nice(mxn * fx[c]), dec = v % 1 ? 1 : 0;
-    if (c === "USD") return "US$" + num(v, dec, "en-US");
-    return num(v, dec, "fr-FR") + "\u00a0€";
+    if (!(fx[c] > 0)) c = fx.USD > 0 ? "USD" : "MXN";
+    if (c === "MXN") return "$" + mxn.toLocaleString("es-MX") + " MXN";
+    var v = niceMoneda(mxn * fx[c], c), dec = v % 1 ? 1 : 0;
+    var loc = c === "EUR" ? "fr-FR" : "en-US", sim = SIMBOLO[c] || c + "\u00a0";
+    if (c === "EUR") return num(v, dec, loc) + "\u00a0€";
+    return sim + num(v, dec, loc) + (c === "USD" || sim.indexOf(c) > -1 ? "" : "\u00a0" + c);
   }
   function fmt(mxn) { return fmtCod(mxn, cod(), lang()); }
-  window.GitaniaMoneda = { fmt: fmt, codigo: cod, tasa: function () { return fx; }, activo: function () { return cod() !== "MXN"; } };
+  /* Canastita: la moneda sigue al país de envío elegido (Tania, 18 dic 2026, 5:20 PM).
+     Antes de elegir país, la moneda del idioma, como hasta ahora. */
+  var PAIS_MONEDA = { MX: "MXN", US: "USD", CA: "CAD", GB: "GBP", JP: "JPY", AR: "ARS", CL: "CLP", CO: "COP", BR: "BRL", PE: "PEN", UY: "UYU", CH: "CHF", AU: "AUD", NZ: "NZD",
+    ES: "EUR", FR: "EUR", DE: "EUR", IT: "EUR", PT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR" };
+  function destino() {
+    var E = window.GitaniaEnvios; if (!E || !E.estado) return null;
+    var st = E.estado(); if (!st.elegido) return null;
+    var p = E.pais ? E.pais() : null;
+    return { pais: st.pais, bandera: p ? p.bandera : "", moneda: PAIS_MONEDA[st.pais] || "USD" };
+  }
+  function codCanasta() {
+    if (!fx) return "MXN";
+    var d = destino();
+    if (!d) return cod();
+    return fx[d.moneda] > 0 ? d.moneda : (fx.USD > 0 ? "USD" : "MXN");
+  }
+  function banderaCanasta() {
+    var d = destino();
+    if (d && fx) return d.bandera;
+    return fx && cod() !== "MXN" || cod() === "MXN" ? MONEDA[lang()].flag : "";
+  }
+  function fmtCanasta(mxn) {
+    var c = codCanasta(), t = fmtCod(mxn, c, lang());
+    var b = banderaCanasta();
+    return (b ? b + "\u00a0" : "") + t;
+  }
+  window.GitaniaMoneda = { fmt: fmt, codigo: cod, tasa: function () { return fx; }, activo: function () { return cod() !== "MXN"; },
+    fmtCanasta: fmtCanasta, codigoCanasta: codCanasta, destino: destino };
 
   /* ---------- tipos de cambio ---------- */
   function trae(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); }); }
-  function leerCache() { try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && c.t && Date.now() - c.t < TTL && c.usd > 0 && c.eur > 0) return c; } catch (e) {} return null; }
+  function leerCache() { try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && c.t && Date.now() - c.t < TTL && c.rates && c.rates.MXN > 0 && c.rates.EUR > 0) return c; } catch (e) {} return null; }
   function guardar(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
+  function fijar(r) {
+    rates = r; fx = { MXN: 1 };
+    Object.keys(r).forEach(function (k) { var v = Number(r[k]); if (v > 0) fx[k] = v / Number(r.MXN); });
+    fx.MXN = 1;
+  }
   function cargar() {
     var c = leerCache();
-    if (c) { fx = { MXN: 1, USD: 1 / c.usd, EUR: c.eur / c.usd }; return Promise.resolve(); }
-    return trae("https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN,EUR").then(function (d) {
-      var usd = Number(d && d.rates && d.rates.MXN), eur = Number(d && d.rates && d.rates.EUR);
-      if (!(usd > 0 && eur > 0)) throw new Error("fx");
-      return { usd: usd, eur: eur, src: "frankfurter.dev" };
-    }).catch(function () {
-      return trae("https://open.er-api.com/v6/latest/USD").then(function (d) {
-        var usd = Number(d && d.rates && d.rates.MXN), eur = Number(d && d.rates && d.rates.EUR);
-        if (!(usd > 0 && eur > 0)) throw new Error("fx");
-        return { usd: usd, eur: eur, src: "open.er-api.com" };
-      });
-    }).then(function (r) { r.t = Date.now(); guardar(r); fx = { MXN: 1, USD: 1 / r.usd, EUR: r.eur / r.usd }; }, function () { fx = null; });
+    if (c) { fijar(c.rates); return Promise.resolve(); }
+    /* frankfurter primero; si faltan monedas (p. ej. ARS, CLP, COP) o falla, se completa con open.er-api */
+    var fr = trae("https://api.frankfurter.dev/v1/latest?base=USD").then(function (d) {
+      var r = d && d.rates; if (!r || !(Number(r.MXN) > 0 && Number(r.EUR) > 0)) throw new Error("fx");
+      r = Object.assign({ USD: 1 }, r); return r;
+    }, function () { return null; });
+    var er = null;
+    function erApi() { if (!er) er = trae("https://open.er-api.com/v6/latest/USD").then(function (d) { var r = d && d.rates; if (!r || !(Number(r.MXN) > 0 && Number(r.EUR) > 0)) throw new Error("fx"); return Object.assign({ USD: 1 }, r); }); return er; }
+    return fr.then(function (r) {
+      if (r && r.ARS > 0 && r.CLP > 0 && r.COP > 0) return { rates: r, src: "frankfurter.dev" };
+      return erApi().then(function (e) { return { rates: r ? Object.assign({}, r, e) : e, src: r ? "frankfurter.dev + open.er-api.com" : "open.er-api.com" }; }, function () { if (r) return { rates: r, src: "frankfurter.dev" }; throw new Error("fx"); });
+    }).then(function (x) { x.t = Date.now(); guardar(x); fijar(x.rates); }, function () { fx = null; rates = null; });
   }
 
   /* ---------- precios en el texto ---------- */
@@ -67,7 +111,7 @@
     var p = n.parentNode;
     while (p && p.nodeType === 1) {
       var t = p.tagName;
-      if (t === "SCRIPT" || t === "STYLE" || t === "NOSCRIPT" || t === "TEXTAREA" || t === "TITLE" || p.id === "langbar" || p.hasAttribute("data-moneda-no")) return true;
+      if (t === "SCRIPT" || t === "STYLE" || t === "NOSCRIPT" || t === "TEXTAREA" || t === "TITLE" || p.id === "langbar" || p.id === "basket" || p.hasAttribute("data-moneda-no")) return true;
       p = p.parentNode;
     }
     return false;
@@ -129,9 +173,30 @@
   }
 
   /* ---------- nota de cobro en MXN ---------- */
+  var NOTA_BK = {
+    es: "{b} Precios aproximados en {m}. El cobro se hace en pesos mexicanos (MXN) con Mercado Pago{t}.",
+    en: "{b} Approximate prices in {m}. Payment is charged in Mexican pesos (MXN) through Mercado Pago{t}.",
+    fr: "{b} Prix approximatifs en {m}. Le paiement est débité en pesos mexicains (MXN) via Mercado Pago{t}."
+  };
+  var NOMBRE_M = { CAD: { es: "dólares canadienses", en: "Canadian dollars", fr: "dollars canadiens" }, GBP: { es: "libras esterlinas", en: "pounds sterling", fr: "livres sterling" },
+    JPY: { es: "yenes", en: "yen", fr: "yens" }, ARS: { es: "pesos argentinos", en: "Argentine pesos", fr: "pesos argentins" }, CLP: { es: "pesos chilenos", en: "Chilean pesos", fr: "pesos chiliens" },
+    COP: { es: "pesos colombianos", en: "Colombian pesos", fr: "pesos colombiens" }, BRL: { es: "reales", en: "reais", fr: "réals" }, PEN: { es: "soles", en: "soles", fr: "sols" },
+    UYU: { es: "pesos uruguayos", en: "Uruguayan pesos", fr: "pesos uruguayens" }, CHF: { es: "francos suizos", en: "Swiss francs", fr: "francs suisses" },
+    AUD: { es: "dólares australianos", en: "Australian dollars", fr: "dollars australiens" }, NZD: { es: "dólares neozelandeses", en: "New Zealand dollars", fr: "dollars néo-zélandais" } };
+  function nombreMoneda(c, l) { return (NOMBRE[l] && NOMBRE[l][c]) || (NOMBRE_M[c] && NOMBRE_M[c][l]) || c; }
+  function notaCanasta() {
+    var el = document.querySelector(".bk-moneda"); if (!el) return;
+    var c = codCanasta(), l = lang();
+    if (c === "MXN") { el.hidden = true; return; }
+    var totalMxn = Number(el.dataset.totalMxn || 0);
+    var t = totalMxn > 0 ? (l === "en" ? ": total " : l === "fr" ? " : total " : ": total ") + "$" + totalMxn.toLocaleString("es-MX") + " MXN" : "";
+    var txt = NOTA_BK[l].replace("{b}", banderaCanasta()).replace("{m}", nombreMoneda(c, l)).replace("{t}", t);
+    el.hidden = false; if (el.textContent !== txt) el.textContent = txt;
+  }
   function nota() {
     var c = cod(), l = lang();
-    document.querySelectorAll(".bk-moneda,.moneda-nota").forEach(function (el) {
+    notaCanasta();
+    document.querySelectorAll(".moneda-nota").forEach(function (el) {
       if (c === "MXN") { el.hidden = true; return; }
       el.hidden = false; var t = NOTA[l].replace("{m}", NOMBRE[l][c]); if (el.textContent !== t) el.textContent = t;
     });
@@ -175,7 +240,8 @@
     css(); ponerNotas(); banderas();
     var obs = new MutationObserver(function () { banderas(); programar(); });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    document.addEventListener("gitania:lang", function () { banderas(); programar(); try { document.dispatchEvent(new CustomEvent("gitania:moneda")); } catch (e) {} });
+    document.addEventListener("gitania:destino", function () { programar(); try { document.dispatchEvent(new CustomEvent("gitania:moneda")); } catch (e) {} });
+  document.addEventListener("gitania:lang", function () { banderas(); programar(); try { document.dispatchEvent(new CustomEvent("gitania:moneda")); } catch (e) {} });
     cargar().then(function () { recorrer(); try { document.dispatchEvent(new CustomEvent("gitania:moneda")); } catch (e) {} });
     setInterval(function () { cargar().then(recorrer); }, 30 * 60 * 1000);
   }

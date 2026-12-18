@@ -30,3 +30,6 @@
 .bk-desg{margin:6px 0 10px;font-size:13.5px;color:rgba(255,247,232,.85)}
 .bk-desg div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
 .bk-moneda{margin:4px 0 0;font-size:12px;color:rgba(255,247,232,.7)}
+
+/* moneda del país: la bandera junto al precio no parte el total */
+.bk-total b,.bk-bar-t b,.bk-list .rt{white-space:nowrap}
