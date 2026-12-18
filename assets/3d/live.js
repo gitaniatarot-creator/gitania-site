@@ -20,15 +20,15 @@ vec3 stars(vec2 uv,float sc,float seed){vec3 c=vec3(0);
 vec3 GOLD=vec3(.93,.78,.45);
 vec3 cosmos(vec2 q,float t){
  // misma paleta que el home: petroleo oscuro + brillos turquesa suaves + toques dorados
- vec3 col=mix(vec3(.039,.071,.125),vec3(.051,.106,.200),smoothstep(1.4,0.,length(q)));
+ vec3 col=mix(vec3(.027,.067,.137),vec3(.027,.102,.224),smoothstep(1.4,0.,length(q)));
  vec2 w=q*1.3+vec2(fbm(q*1.1+t*.3),fbm(q*1.1-3.1+t*.2))*1.6;
  float n1=fbm(w*1.2+2.),n2=fbm(w*1.8-5.),n3=fbm(w*2.6+9.);
- vec3 teal=vec3(.051,.212,.341),teal2=vec3(.051,.161,.322);
+ vec3 teal=vec3(.008,.216,.384),teal2=vec3(.012,.153,.361);
  col+=teal*smoothstep(.35,.85,n1)*.30;
  col+=teal2*pow(smoothstep(.42,.95,n2),1.5)*.26;
- col+=vec3(.051,.208,.361)*pow(smoothstep(.45,.95,n1*n3*1.7),1.3)*.28;
+ col+=vec3(.004,.208,.408)*pow(smoothstep(.45,.95,n1*n3*1.7),1.3)*.28;
  col+=GOLD*pow(smoothstep(.72,1.,n3),2.4)*.07;
- float rg=1.-abs(2.*fbm(w*2.4+7.)-1.); col+=vec3(.090,.267,.400)*.16*pow(rg,9.)*smoothstep(.25,.7,n1+n2*.5);
+ float rg=1.-abs(2.*fbm(w*2.4+7.)-1.); col+=vec3(.043,.275,.447)*.16*pow(rg,9.)*smoothstep(.25,.7,n1+n2*.5);
  col*=.9+.2*fbm(q*11.+t*.04);
  col+=stars(q,26.,3.)*1.6+stars(q,60.,9.)*1.0;
  return col;}
@@ -47,13 +47,13 @@ vec3 bubble(vec3 col,vec2 uv,vec4 A,vec4 B,float cosIn){
  float sp=pow(max(dot(reflect(vec3(0,0,-1),vec3(p,z)),L),0.),24.);
  float sp2=pow(max(dot(vec3(p,z),normalize(vec3(.5,-.55,.6))),0.),14.)*.25;
  float isS=step(1.5,B.z);
- vec3 inner=col*1.06+vec3(.051,.075,.141)*(.35+.65*z);
+ vec3 inner=col*1.06+vec3(.039,.071,.153)*(.35+.65*z);
  float ia=0.;
  if(isS>.5){
   vec2 iu=p*.497+.5; /* v5: la burbuja entera muestra la imagen circular completa, sin recorte rectangular */ vec2 cell=vec2(mod(B.w,4.),floor(B.w/4.));
   vec2 tuv=vec2((cell.x+iu.x)*.25, .5*(1.-cell.y)+iu.y*.5);
   vec4 ic=texture2D(uIcons,tuv); ia=ic.a*smoothstep(0.,.18,z)*.97;
-  vec3 icc=ic.rgb*(.92+.12*z)+vec3(.020,.027,.059);
+  vec3 icc=ic.rgb*(.92+.12*z)+vec3(.016,.024,.067);
   inner=mix(inner,icc,ia);}
  vec3 c=mix(inner,iri*1.1,clamp(fr*1.15,0.,1.))+vec3(1.)*sp*1.1+vec3(.6,.95,1.)*sp2;
  float a=clamp(ia+fr*.85+sp+sp2+.07,0.,1.)*al*edge;
@@ -77,11 +77,11 @@ void main(){
  float inside=(dP0<.06)?1.:smoothstep(rr,rr*.985,pd);
  // ---- cielo ----
  // ---- cielo: petroleo oscuro, estrellas con paralaje y brillos de nebulosa turquesa; se vuelve nebulosa al descender ----
- vec3 col=mix(vec3(.039,.071,.141),vec3(.051,.125,.251),smoothstep(-.5,.5,uv.y));
+ vec3 col=mix(vec3(.024,.067,.157),vec3(.020,.118,.282),smoothstep(-.5,.5,uv.y));
  vec2 gu=uv+vec2(0.,camZ*.006);
- col+=vec3(.051,.200,.380)*.16*smoothstep(.45,.9,fbm(gu*1.25+vec2(3.,1.)))+vec3(.039,.149,.341)*.10*smoothstep(.5,.92,fbm(gu*1.9+vec2(9.,5.)));
+ col+=vec3(.000,.196,.427)*.16*smoothstep(.45,.9,fbm(gu*1.25+vec2(3.,1.)))+vec3(.000,.137,.380)*.10*smoothstep(.5,.92,fbm(gu*1.9+vec2(9.,5.)));
  vec2 g1=gu-vec2(-.58,.10); vec2 g2=gu-vec2(.66,-.12); vec2 g3=gu-vec2(-.42,-.30); vec2 g4=gu-vec2(.40,.30); vec2 g5=gu-vec2(-.18,.36);
- col+=vec3(.051,.227,.420)*(.30*exp(-dot(g1,g1)*26.)+.24*exp(-dot(g2,g2)*20.)+.22*exp(-dot(g3,g3)*34.)+.2*exp(-dot(g4,g4)*30.)+.16*exp(-dot(g5,g5)*40.));
+ col+=vec3(.000,.224,.471)*(.30*exp(-dot(g1,g1)*26.)+.24*exp(-dot(g2,g2)*20.)+.22*exp(-dot(g3,g3)*34.)+.2*exp(-dot(g4,g4)*30.)+.16*exp(-dot(g5,g5)*40.));
  float nebW=smoothstep(.10,.60,q);
  if(nebW>.01){ vec3 neb=cosmos(uv*1.15+vec2(2.3,-1.1)+vec2(0.,camZ*.015), t*.5+4.); col=mix(col,neb,nebW); }
  float sq=q*.12;
@@ -182,12 +182,12 @@ void main(){
   float dl=fbm(w*.75+vec2(float(i)*11.3,t*.15)+vec2(-.05,-.07));
   float lit=clamp(.55+(dens-dl)*8.,0.,1.35);
   float rim=smoothstep(.10,.15,dd)*(1.-smoothstep(.15,.32,dd));
-  vec3 cc=mix(vec3(.220,.329,.659),vec3(.98,.995,1.),clamp(lit*1.15,0.,1.)*smoothstep(-.05,.35,dd));
+  vec3 cc=mix(vec3(.153,.294,.725),vec3(.98,.995,1.),clamp(lit*1.15,0.,1.)*smoothstep(-.05,.35,dd));
   cc+=vec3(.251,.655,.898)*.12*(1.-lit);
-  cc=mix(cc,vec3(.141,.275,.561),smoothstep(3.,9.,d)*.4);
+  cc=mix(cc,vec3(.078,.251,.624),smoothstep(3.,9.,d)*.4);
   cc+=vec3(1.,.93,.78)*.30*pow(clamp(lit-.55,0.,1.),2.);
   cc+=vec3(1.,.97,.9)*.28*rim*clamp(lit,.35,1.2);
-  cc=mix(vec3(.039,.110,.239),vec3(.200,.455,.678),clamp(lit,0.,1.)*smoothstep(-.05,.35,dd))+vec3(.45,.95,.95)*.20*rim;
+  cc=mix(vec3(.008,.102,.271),vec3(.129,.459,.749),clamp(lit,0.,1.)*smoothstep(-.05,.35,dd))+vec3(.45,.95,.95)*.20*rim;
   cc=mix(cc,cc*vec3(.42,.58,.78),.85*w1W*tband);
   col=mix(col,cc,al*.93);
  }
