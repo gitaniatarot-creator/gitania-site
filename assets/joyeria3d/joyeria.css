@@ -841,3 +841,26 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
   .libro-texto .libro-desc,.libro-desc,.libro-hoja.comp-3 .libro-desc,.libro-hoja.comp-1 .libro-desc,.libro-hoja.comp-2 .libro-desc{line-height:2.65;font-size:16.5px}
   .libro-texto h3,.libro-hoja.comp-2 .libro-texto h3{line-height:1.5}
 }
+/* ===== libro del catálogo (18 dic 2026): letra de máquina de escribir (Courier Prime) en el texto del libro;
+   la descripción siempre en una sola columna, también en las páginas de dos columnas ===== */
+.libro-texto,.libro-texto *,.libro-texto h3,.libro-hoja.comp-2 .libro-texto h3,.libro-lam{font-family:"Courier Prime","Courier New",Courier,monospace}
+.libro-texto .libro-desc,.libro-desc,
+.libro-hoja.comp-1 .libro-desc,.libro-hoja.comp-2 .libro-desc,.libro-hoja.comp-3 .libro-desc{
+  column-count:1;-webkit-column-count:1;
+  font-size:14.5px;font-weight:400;line-height:1.95;letter-spacing:0;
+  max-width:36em;hyphens:manual;text-align:left
+}
+.libro-hoja.comp-3 .libro-desc{max-width:34em}
+.libro-hoja.comp-2 .libro-desc{max-width:30em}
+.libro-texto h3,.libro-hoja.comp-2 .libro-texto h3{font-weight:400;letter-spacing:-.01em}
+.libro-texto .libro-pie,.libro-pie,.libro-hoja.comp-1 .libro-pie{font-size:15px}
+.libro-texto .libro-kicker,.libro-kicker{font-size:10.5px;letter-spacing:.22em}
+.libro-lam{font-size:11px}
+.libro-folio{font-size:13px}
+@media (max-width:760px){
+  .libro-texto .libro-desc,.libro-desc,
+  .libro-hoja.comp-1 .libro-desc,.libro-hoja.comp-2 .libro-desc,.libro-hoja.comp-3 .libro-desc{
+    column-count:1;-webkit-column-count:1;font-size:14px;line-height:1.9;max-width:34em
+  }
+  .libro-texto .libro-pie,.libro-pie,.libro-hoja.comp-1 .libro-pie{font-size:14.5px}
+}
