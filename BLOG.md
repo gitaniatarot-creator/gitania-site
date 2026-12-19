@@ -60,7 +60,7 @@ Agrega las tres claves (`post.<id>.meta`, `.title`, `.excerpt`) en los tres bloq
 - Marca: lectura simbólica para la reflexión, la introspección y el autoconocimiento / *symbolic reading for reflection, introspection and self-knowledge* / *lecture symbolique pour la réflexion, l’introspection et la connaissance de soi*. Nunca terapia, predicción, adivinación como servicio, ni promesas de sanar. Se dice “consultantes”.
 - El precio de la Lectura Express es siempre **$444 MXN** (EN “Get my Express Reading · $444 MXN”, FR “Demander ma Lecture Express · 444 MXN”).
 
-## Fuentes (regla de Tania, 10 dic 2026)
+## Fuentes (regla de Gitania, 10 dic 2026)
 
 - **Nunca usar Wikipedia como fuente.** Tampoco Wikimedia Commons, Wikisource ni Wikidata, ni en el texto, ni en la lista de fuentes, ni en el JSON-LD (`citation`), ni en los pies de figura o créditos de imagen. Hace que el trabajo parezca poco serio.
 - Se prefieren fuentes con prestigio y experiencia:
@@ -83,7 +83,7 @@ Agrega las tres claves (`post.<id>.meta`, `.title`, `.excerpt`) en los tres bloq
 - Se evitan títulos que desmienten o juzgan (por ejemplo «Por qué es un mito», «por qué no se sostiene»). Se prefieren formulaciones como «Lo que dicen los documentos».
 - Si se menciona el nombre Gitania o la figura de la gitana, se honra como tradición artística y cultural viva (una imagen poderosa en el arte, la literatura y el cine), no como un desmentido de la marca.
 
-## Estilo de las ilustraciones (aprobado por Tania, 9 dic 2026)
+## Estilo de las ilustraciones (aprobado por Gitania, 9 dic 2026)
 
 Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (formato de carta de tarot), en la figura `.post-figure`. Estilo: **collage retro**.
 
@@ -105,7 +105,7 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 **Referencias:**
 
 - Referencia principal: la escena aprobada para «Trece frases para todos» (corazón, árbol y llave en la carta): [`assets/cards/trece-frases-collage-gitania.webp`](assets/cards/trece-frases-collage-gitania.webp).
-- Piezas propias de Tania que son activos públicos del sitio: [`assets/sparks/la-estratega.webp`](assets/sparks/la-estratega.webp), [`assets/portals/blog.webp`](assets/portals/blog.webp) y [`assets/portals/vip.webp`](assets/portals/vip.webp).
+- Piezas propias de Gitania que son activos públicos del sitio: [`assets/sparks/la-estratega.webp`](assets/sparks/la-estratega.webp), [`assets/portals/blog.webp`](assets/portals/blog.webp) y [`assets/portals/vip.webp`](assets/portals/vip.webp).
 
 **Archivos:**
 
@@ -113,14 +113,14 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 - Imagen social: `assets/og/og-<slug>.jpg`, 1200×630, menos de 300 KB. El texto a la izquierda y la ilustración a la derecha. Actualiza también `og:image:alt`.
 - Si cambia la ilustración, se actualizan también el `alt` y el pie de figura en ES, EN y FR.
 
-## Pies de foto (regla de Tania, 11 dic 2026)
+## Pies de foto (regla de Gitania, 11 dic 2026)
 
-- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `— Tania · Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. — Tania · Gitania`.
+- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `— Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. — Gitania`.
 - Cada post lleva su propia frase, sin repetir frases de otros posts.
 - **Nunca** descripciones literales de la escena, notas aclaratorias ni disclaimers («Una evocación nuestra, no una reproducción...», «Ilustración original de Gitania, 2026.»).
-- Lo mismo en EN y FR, con la misma autoría: `— Tania · Gitania`.
-- **Imágenes históricas o de archivo** (cartas antiguas, grabados, piezas de museo): pie igual de breve y limpio, solo con su crédito real (obra, autor o mazo, institución, dominio público). Nunca se atribuyen a Tania.
-- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Tania para Gitania sobre [tema del post]: …» (EN: «Original illustration by Tania for Gitania on …»; FR : « Illustration originale de Tania pour Gitania sur … »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
+- Lo mismo en EN y FR, con la misma autoría: `— Gitania`.
+- **Imágenes históricas o de archivo** (cartas antiguas, grabados, piezas de museo): pie igual de breve y limpio, solo con su crédito real (obra, autor o mazo, institución, dominio público). Nunca se atribuyen a Gitania.
+- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Gitania sobre [tema del post]: …» (EN: «Original illustration by Gitania on …»; FR : « Illustration originale de Gitania sur … »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
 - Antes de subir, revisa que ningún `<figcaption>` sea largo, descriptivo o lleve un disclaimer.
 
 ## Lista de revisión antes de subir

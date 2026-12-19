@@ -42,7 +42,7 @@
     return sim + num(v, dec, loc) + (c === "USD" || sim.indexOf(c) > -1 ? "" : "\u00a0" + c);
   }
   function fmt(mxn) { return fmtCod(mxn, cod(), lang()); }
-  /* Canastita: la moneda sigue al país de envío elegido (Tania, 18 dic 2026, 5:20 PM).
+  /* Canastita: la moneda sigue al país de envío elegido (Gitania, 18 dic 2026, 5:20 PM).
      Antes de elegir país, la moneda del idioma, como hasta ahora. */
   var PAIS_MONEDA = { MX: "MXN", US: "USD", CA: "CAD", GB: "GBP", JP: "JPY", AR: "ARS", CL: "CLP", CO: "COP", BR: "BRL", PE: "PEN", UY: "UYU", CH: "CHF", AU: "AUD", NZ: "NZD",
     ES: "EUR", FR: "EUR", DE: "EUR", IT: "EUR", PT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR" };

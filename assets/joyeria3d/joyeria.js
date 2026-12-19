@@ -121,7 +121,7 @@ var PIEDRAS = [
  ["aguamarina",{es:"Cuarzo aguamarina",en:"Aquamarine quartz",fr:"Quartz aigue-marine"},"#c6eef3","#4fa7b8",{es:"la fluidez y el mar en calma",en:"flow and a calm sea",fr:"la fluidité et la mer calme"}]
 ];
 var PMAP = {}; PIEDRAS.forEach(function (p) { PMAP[p[0]] = p; });
-var INTENCIONES = [["proteccion",{es:"Protección",en:"Protection",fr:"Protection"}],["amor",{es:"Amor y vínculo",en:"Love and bond",fr:"Amour et lien"}],["claridad",{es:"Claridad",en:"Clarity",fr:"Clarté"}],["calma",{es:"Calma",en:"Calm",fr:"Calme"}],["abundancia",{es:"Abundancia",en:"Abundance",fr:"Abondance"}],["comienzo",{es:"Un comienzo",en:"A new beginning",fr:"Un commencement"}],["soltar",{es:"Soltar",en:"Letting go",fr:"Lâcher prise"}],["criterio",{es:"Que la elija Tania",en:"Let Tania choose",fr:"Que Tania choisisse"}]];
+var INTENCIONES = [["proteccion",{es:"Protección",en:"Protection",fr:"Protection"}],["amor",{es:"Amor y vínculo",en:"Love and bond",fr:"Amour et lien"}],["claridad",{es:"Claridad",en:"Clarity",fr:"Clarté"}],["calma",{es:"Calma",en:"Calm",fr:"Calme"}],["abundancia",{es:"Abundancia",en:"Abundance",fr:"Abondance"}],["comienzo",{es:"Un comienzo",en:"A new beginning",fr:"Un commencement"}],["soltar",{es:"Soltar",en:"Letting go",fr:"Lâcher prise"}],["criterio",{es:"Que la elija Gitania",en:"Let Gitania choose",fr:"Que Gitania choisisse"}]];
 var IMAP = {}; INTENCIONES.forEach(function (i) { IMAP[i[0]] = i[1]; });
 function metalById(id) { for (var i = 0; i < METALES.length; i++) if (METALES[i].id === id) return METALES[i]; return METALES[0]; }
 function tipoById(id) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].id === id) return TIPOS[i]; return TIPOS[0]; }
@@ -175,7 +175,7 @@ function drawPiece(p) {
 var LAMV = "17";
 /* garras del engaste: solo las uñas y el labio frontal se dibujan encima de la piedra */
 var LAMGARRAS = ""; /* ya no se dibujan garras encima de la piedra */
-/* medida de la persona (Tania, 15 dic 2026): receptáculo para escribirla mientras arma su joya */
+/* medida de la persona (Gitania, 15 dic 2026): receptáculo para escribirla mientras arma su joya */
 var MED = {
  k:{es:"Medida",en:"Size",fr:"Mesure"},
  falta:{es:"escríbela abajo ↓",en:"write it below ↓",fr:"écris-la plus bas ↓"},
@@ -285,7 +285,7 @@ function lamHTML(p, mini) {
  h += '<img class="lam-base" src="' + bsrc + '" alt="" draggable="false">';
  slots.forEach(function (s) { now[s.k] = 1; var isNew = !mini && !lamPrev[s.k];
   h += '<img class="lam-st' + (s.ring ? " ring" : "") + (isNew ? " drop" : "") + '" src="' + (s.ring ? lamRingStone(s.id) : lamStone(s.id)) + '" alt="" draggable="false" style="left:' + s.x.toFixed(2) + '%;top:' + s.y.toFixed(2) + '%;width:' + s.s.toFixed(2) + '%;transform:translate(-50%,-50%) rotate(' + s.r.toFixed(1) + 'deg) scaleY(' + s.sy + ')">';
-  /* anillo: las garras quedan abajo y la piedra encima, abarcando todo el asiento (Tania, 15 dic 2026) */
+  /* anillo: las garras quedan abajo y la piedra encima, abarcando todo el asiento (Gitania, 15 dic 2026) */
   if (isNew) h += '<span class="lam-spark" style="left:' + s.x.toFixed(2) + '%;top:' + (s.y - s.s * .25).toFixed(2) + '%"></span>'; });
  if (mini) return h;
  lamPrev = now;
@@ -532,7 +532,7 @@ function renderCart(bump) {
 }
 function orderText(d) {
  var T = total(), EV = envioCalc(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + " — " + itemDesc(p) + (p.nota ? " — Nota: " + p.nota : "") + " — " + (v == null ? "cotización" : money(v)); });
- var s = "Hola Tania, quiero esta joya de Gitania:\n" + lines.join("\n") + "\nTotal: " + (T.quote ? (T.s ? money(T.s) + " + oro por cotizar" : "oro por cotizar") : money(T.s));
+ var s = "Hola Gitania, quiero esta joya de Gitania:\n" + lines.join("\n") + "\nTotal: " + (T.quote ? (T.s ? money(T.s) + " + oro por cotizar" : "oro por cotizar") : money(T.s));
  if (EV && EV.estado === "ok") s += "\nEnvío (" + (EV.servicio === "expres" ? "exprés" : "estándar") + ", " + EV.paisNombre + "): " + (EV.incluido ? "incluido" : money(EV.precio)) + "\nTotal con envío: " + money(T.s + EV.precio);
  else if (EV && EV.cotizar) s += "\nEnvío a " + EV.paisNombre + (EV.cp ? ", CP " + EV.cp : "") + ": por cotizar";
  if (d) s += "\n\nDatos de envío:\n- Recibe: " + d.nombre + "\n- Teléfono: " + d.telefono + "\n- Dirección: " + d.calle + ", col. " + d.colonia + ", CP " + d.cp + ", " + d.ciudad + ", " + d.estado + (d.paisNombre ? ", " + d.paisNombre : "") + (d.referencias ? "\n- Referencias: " + d.referencias : "");

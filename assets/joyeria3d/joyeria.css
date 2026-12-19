@@ -218,7 +218,7 @@ main{position:relative;z-index:1}
 /* interfaz 3D unificada (dic 2026): el cielo compartido (assets/g3d) se ve detrás; encabezado de vidrio sin franja */
 html.g3d .top{background:linear-gradient(180deg,rgba(5,17,37,.80),rgba(5,17,37,.55));border-bottom:1px solid rgba(255,247,232,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
-/* v13 · hojas integradas al cielo (Tania, 15 dic 2026): sin beige. Paneles petróleo translúcidos, texto marfil,
+/* v13 · hojas integradas al cielo (Gitania, 15 dic 2026): sin beige. Paneles petróleo translúcidos, texto marfil,
    acento dorado. Solo la lámina de taller y las fotos del catálogo conservan su papel claro.
    Las variables se fijan dentro de las hojas porque g3d.css (cargada después) redefine --ink en :root. */
 .sheet,.bk-body{--ink:#fff7e8;--ink-m:rgba(255,247,232,.74);--line:rgba(255,247,232,.16);--gold-d:#ecc873}
@@ -284,7 +284,7 @@ html.g3d .sheet input::placeholder,html.g3d .bk-body input::placeholder{color:rg
 .sheet .chip{font-size:20px;line-height:1.05}
 .sheet .ea-t{font-size:18px;letter-spacing:.04em}
 
-/* catálogo sin recuadros que separen cada pieza; bordes luminosos, rojo iridiscente y destello casi blanco (Tania, 15 dic 2026) */
+/* catálogo sin recuadros que separen cada pieza; bordes luminosos, rojo iridiscente y destello casi blanco (Gitania, 15 dic 2026) */
 #catalogo .card{
   background:transparent;
   border:0;
@@ -592,7 +592,7 @@ html.g3d .sheet input::placeholder,html.g3d .bk-body input::placeholder{color:rg
 .libro-foto{background:#fff}
 .libro-foto img{mix-blend-mode:multiply;filter:brightness(1.045) contrast(1.02)}
 
-/* letra de plano de ingeniería en la lámina de taller y en los botones (Tania, 15 dic 2026): mayúsculas técnicas espaciadas, sin letra manuscrita */
+/* letra de plano de ingeniería en la lámina de taller y en los botones (Gitania, 15 dic 2026): mayúsculas técnicas espaciadas, sin letra manuscrita */
 @font-face{font-family:"Gitania Plano";src:url(/assets/fonts/barlow-condensed-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Gitania Plano";src:url(/assets/fonts/barlow-condensed-medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Gitania Plano";src:url(/assets/fonts/barlow-condensed-semibold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -618,7 +618,7 @@ html.g3d .sheet input::placeholder,html.g3d .bk-body input::placeholder{color:rg
 .sheet .stone{font-size:16px;letter-spacing:.03em;text-transform:none;line-height:1.08}
 
 
-/* ===== v20 (Tania, 15 dic 2026): letra de plano dibujada a mano (no ciencia ficción), cuadrícula tenue, botones de lámina ===== */
+/* ===== v20 (Gitania, 15 dic 2026): letra de plano dibujada a mano (no ciencia ficción), cuadrícula tenue, botones de lámina ===== */
 .stage.lam,.lam-ficha,.lam-head,.lf-t,.lf-k,.lf-v,.lf-sig,.lam-lab,.lam-dim,.lam-foot,
 .sheet .stone,.sheet .opt b,.sheet .opt small,.sheet .chip,.sheet .ea-t{
   font-family:"Architects Daughter","Gitania Plano","Segoe Print",cursive;
@@ -687,7 +687,7 @@ html body .bk-bar-go{padding:8px 16px;font-size:15px}
 .bk-bar .bk-n{background:#eef6ff;color:#003885}
 .bk-ship,.bk-status{background:rgba(0,78,171,.25);color:#eef6ff}
 
-/* catálogo: libro abierto de páginas blancas con sombras suaves, como libro de joyería fotografiado (Tania, 15 dic 2026). Solo referencia de lo que resulta. */
+/* catálogo: libro abierto de páginas blancas con sombras suaves, como libro de joyería fotografiado (Gitania, 15 dic 2026). Solo referencia de lo que resulta. */
 .libro-escena{perspective:2000px;padding:6px 4px 46px}
 .libro-hoja{
   background:#fbfaf7;border-radius:3px;padding:0;
@@ -725,7 +725,7 @@ html body .bk-bar-go{padding:8px 16px;font-size:15px}
 .lam-paper{box-shadow:0 24px 50px -26px rgba(0,0,0,.8),0 0 0 1px rgba(210,232,255,.35)}
 .lf-sig .sig-logo{width:34px;height:34px}
 
-/* botones azul sobre azul, nocturno, azul de Prusia, sin cuadrícula (Tania, 15 dic 2026) */
+/* botones azul sobre azul, nocturno, azul de Prusia, sin cuadrícula (Gitania, 15 dic 2026) */
 html body .btn.gold,html body .btn.line,html body .btn.ink,
 html body .sheet .btn.ink,html body .bk-body .btn.ink,html body .bk-bar-go{
   background:linear-gradient(180deg,#001a60 0%,#001853 55%,#001243 100%);
@@ -795,7 +795,7 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
 .medida-box input:focus{border-bottom:1px solid #eef6ff}
 .medida-hint{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:rgba(226,240,255,.72)}
 .lam-ficha .lf-v em{font-style:normal;opacity:.75}
-/* catálogo: más aire entre bloques de texto (Tania, 15 dic 2026) */
+/* catálogo: más aire entre bloques de texto (Gitania, 15 dic 2026) */
 .libro-texto .libro-kicker{margin:0 0 26px}
 .libro-texto h3{margin:0 0 22px;line-height:1.08}
 .libro-texto .libro-pie{margin:0 0 30px}
@@ -815,7 +815,7 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
   .libro-texto .libro-desc{margin-bottom:26px}
 }
 
-/* catálogo: interlineado más abierto dentro de títulos, materiales y párrafos (Tania, 15 dic 2026, t451u) */
+/* catálogo: interlineado más abierto dentro de títulos, materiales y párrafos (Gitania, 15 dic 2026, t451u) */
 .libro-texto h3{line-height:1.42}
 .libro-hoja.comp-2 .libro-texto h3{line-height:1.36}
 .libro-texto .libro-pie,.libro-pie{line-height:1.75}
@@ -829,7 +829,7 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
   .libro-texto .libro-pie,.libro-pie{line-height:1.7}
 }
 
-/* catálogo: descripción, título y textos de arriba con interlineado claramente abierto; letra de libro (Cormorant Garamond) en todo el texto del libro (Tania, 15 dic 2026, t456u y t459u) */
+/* catálogo: descripción, título y textos de arriba con interlineado claramente abierto; letra de libro (Cormorant Garamond) en todo el texto del libro (Gitania, 15 dic 2026, t456u y t459u) */
 .libro-texto,.libro-texto *,.libro-lam{font-family:"Cormorant Garamond",Georgia,serif}
 .libro-texto .libro-desc,.libro-desc,.libro-hoja.comp-3 .libro-desc,.libro-hoja.comp-1 .libro-desc,.libro-hoja.comp-2 .libro-desc{line-height:2.7;font-size:17px;font-weight:500}
 .libro-texto h3,.libro-hoja.comp-2 .libro-texto h3{line-height:1.55}
