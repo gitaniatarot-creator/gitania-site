@@ -115,12 +115,20 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 
 ## Pies de foto (regla de Gitania, 11 dic 2026)
 
-- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `— Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. — Gitania`.
+- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `— Tania Alemán · Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. — Tania Alemán · Gitania`.
 - Cada post lleva su propia frase, sin repetir frases de otros posts.
 - **Nunca** descripciones literales de la escena, notas aclaratorias ni disclaimers («Una evocación nuestra, no una reproducción...», «Ilustración original de Gitania, 2026.»).
-- Lo mismo en EN y FR, con la misma autoría: `— Gitania`.
-- **Imágenes históricas o de archivo** (cartas antiguas, grabados, piezas de museo): pie igual de breve y limpio, solo con su crédito real (obra, autor o mazo, institución, dominio público). Nunca se atribuyen a Gitania.
-- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Gitania sobre [tema del post]: …» (EN: «Original illustration by Gitania on …»; FR : « Illustration originale de Gitania sur … »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
+- Lo mismo en EN y FR, con la misma autoría: `— Tania Alemán · Gitania`.
+- **Imágenes históricas o de archivo** (cartas antiguas, grabados, piezas de museo): pie igual de breve y limpio, solo con su crédito real (obra, autor o mazo, institución, dominio público). Nunca se atribuyen a Tania Alemán ni a Gitania.
+- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Tania Alemán para Gitania sobre [tema del post]: …» (EN: «Original illustration by Tania Alemán for Gitania on …»; FR : « Illustration originale de Tania Alemán pour Gitania sur … »). Lo mismo en la línea de imagen de las fuentes: «Imagen: ilustración original de Tania Alemán para Gitania, 2026.» (EN: «Image: original illustration by Tania Alemán for Gitania, 2026.»; FR : « Image : illustration originale de Tania Alemán pour Gitania, 2026. »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
+## Autoría del blog (regla aprobada por Tania, 19 dic 2026)
+
+- **Autoría personal del blog:** los posts, las ilustraciones originales y los datos de autor para Google llevan el nombre **Tania Alemán**. La marca sigue siendo **Gitania**.
+- **Tienda, configurador de joyería, botones, WhatsApp, encuestas, lecturas y marca comercial:** siguen 100 % como **Gitania**, sin nombre personal.
+- **JSON-LD (BlogPosting)** de cada post: el autor es una persona, con nombre «Tania Alemán», tipo Person y url https://gitania.gold/; el editor sigue siendo la marca Gitania (Organization).
+- Pies de ilustraciones originales: «— Tania Alemán · Gitania» (ES/EN/FR). Textos alt, og:image:alt y línea de imagen en fuentes: «Ilustración original de Tania Alemán para Gitania» / «Original illustration by Tania Alemán for Gitania» / «Illustration originale de Tania Alemán pour Gitania».
+- Imágenes históricas o de archivo: conservan solo su crédito real.
+
 - Antes de subir, revisa que ningún `<figcaption>` sea largo, descriptivo o lleve un disclaimer.
 
 ## Lista de revisión antes de subir
