@@ -1,0 +1,35 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chair-t" preserveAspectRatio="xMidYMid slice">
+<title id="chair-t">Una silla vacía de madera, centrada bajo un halo dorado, con un vaso de agua y una hoja doblada sobre el asiento; a los lados, dos sillas iguales en sombra, como reflejos.</title>
+<defs>
+  <radialGradient id="chair-spot" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#13305f"/><stop offset="0.45" stop-color="#081830"/><stop offset="1" stop-color="#01030a"/></radialGradient>
+  <radialGradient id="chair-halo" cx="50%" cy="50%" r="50%"><stop offset="0.78" stop-color="#ecc873" stop-opacity="0"/><stop offset="0.9" stop-color="#f6dfa0" stop-opacity="0.95"/><stop offset="1" stop-color="#d4a017" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chair-floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ecc873" stop-opacity="0.28"/><stop offset="1" stop-color="#ecc873" stop-opacity="0"/></radialGradient>
+  <linearGradient id="chair-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e8" stop-opacity="0.16"/><stop offset="1" stop-color="#fff7e8" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="#01030a"/>
+<rect width="800" height="600" fill="url(#chair-spot)"/>
+<polygon points="330,0 470,0 600,520 200,520" fill="url(#chair-beam)"/>
+<circle cx="400" cy="270" r="190" fill="url(#chair-halo)"/>
+<circle cx="400" cy="270" r="168" fill="none" stroke="#ecc873" stroke-opacity="0.55" stroke-width="1.2"/>
+<ellipse cx="400" cy="500" rx="230" ry="26" fill="url(#chair-floor)"/>
+<line x1="120" y1="500" x2="680" y2="500" stroke="#fff7e8" stroke-opacity="0.10"/>
+
+<g fill="#05070d" stroke="#1b2a48" stroke-width="1.5" opacity="0.85">
+  <g transform="translate(205 0) scale(0.82) translate(-88 -60)"><path d="M330 150 h140 v150 h-140 z M345 165 h110 v120 h-110 z" fill-rule="evenodd"/><rect x="322" y="296" width="156" height="16" rx="3"/><rect x="330" y="312" width="10" height="130"/><rect x="460" y="312" width="10" height="130"/><rect x="336" y="150" width="10" height="150"/><rect x="454" y="150" width="10" height="150"/></g>
+  <g transform="translate(595 0) scale(0.82) translate(-712 -60)"><path d="M330 150 h140 v150 h-140 z M345 165 h110 v120 h-110 z" fill-rule="evenodd"/><rect x="322" y="296" width="156" height="16" rx="3"/><rect x="330" y="312" width="10" height="130"/><rect x="460" y="312" width="10" height="130"/><rect x="336" y="150" width="10" height="150"/><rect x="454" y="150" width="10" height="150"/></g>
+</g>
+<g>
+  <path d="M326 128 h148 v176 h-148 z M344 146 h112 v140 h-112 z" fill="#0a0c12" fill-rule="evenodd" stroke="#3a2a16" stroke-width="2"/>
+  <rect x="336" y="128" width="12" height="176" fill="#1a120a"/><rect x="452" y="128" width="12" height="176" fill="#120c07"/>
+  <rect x="336" y="128" width="3" height="176" fill="#c8923a" opacity="0.75"/>
+  <rect x="316" y="300" width="168" height="18" rx="3" fill="#140e08" stroke="#3a2a16" stroke-width="1.5"/>
+  <rect x="316" y="300" width="168" height="3" fill="#e0b25a" opacity="0.7"/>
+  <rect x="326" y="318" width="12" height="182" fill="#120c07"/><rect x="462" y="318" width="12" height="182" fill="#0c0805"/>
+  <rect x="326" y="318" width="3" height="182" fill="#c8923a" opacity="0.55"/>
+  <rect x="330" y="392" width="140" height="7" fill="#140e08"/>
+  <rect x="384" y="262" width="34" height="6" rx="1" fill="#f5efe2" transform="rotate(-4 400 265)"/>
+  <path d="M386 236 h30 l-3 26 h-24 z" fill="#dbe9ff" fill-opacity="0.22" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.4"/>
+  <path d="M388 246 h26 l-2 15 h-22 z" fill="#2f6fe0" fill-opacity="0.55"/>
+  <ellipse cx="401" cy="236" rx="15" ry="3" fill="#ffffff" fill-opacity="0.7"/>
+</g>
+</svg>

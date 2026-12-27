@@ -1,0 +1,25 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="taro-t" preserveAspectRatio="xMidYMid slice">
+<title id="taro-t">Tres cartas de tarot en abanico, centradas dentro de un halo dorado.</title>
+<defs>
+  <radialGradient id="taro-spot" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#13305f"/><stop offset="0.45" stop-color="#081830"/><stop offset="1" stop-color="#01030a"/></radialGradient>
+  <radialGradient id="taro-halo" cx="50%" cy="50%" r="50%"><stop offset="0.78" stop-color="#ecc873" stop-opacity="0"/><stop offset="0.9" stop-color="#f6dfa0" stop-opacity="0.95"/><stop offset="1" stop-color="#d4a017" stop-opacity="0"/></radialGradient>
+  <radialGradient id="taro-floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ecc873" stop-opacity="0.28"/><stop offset="1" stop-color="#ecc873" stop-opacity="0"/></radialGradient>
+  <linearGradient id="taro-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e8" stop-opacity="0.16"/><stop offset="1" stop-color="#fff7e8" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="#01030a"/>
+<rect width="800" height="600" fill="url(#taro-spot)"/>
+<polygon points="330,0 470,0 600,520 200,520" fill="url(#taro-beam)"/>
+<circle cx="400" cy="270" r="190" fill="url(#taro-halo)"/>
+<circle cx="400" cy="270" r="168" fill="none" stroke="#ecc873" stroke-opacity="0.55" stroke-width="1.2"/>
+<ellipse cx="400" cy="500" rx="230" ry="26" fill="url(#taro-floor)"/>
+<line x1="120" y1="500" x2="680" y2="500" stroke="#fff7e8" stroke-opacity="0.10"/>
+
+<g stroke="#ecc873" stroke-opacity="0.7" stroke-width="1.5">
+  <g transform="rotate(-16 400 300)"><rect x="338" y="196" width="124" height="208" rx="6" fill="#0b1a3a"/><rect x="348" y="206" width="104" height="188" rx="3" fill="none" stroke="#fff7e8" stroke-opacity="0.35"/></g>
+  <g transform="rotate(16 400 300)"><rect x="338" y="196" width="124" height="208" rx="6" fill="#0b1a3a"/><rect x="348" y="206" width="104" height="188" rx="3" fill="none" stroke="#fff7e8" stroke-opacity="0.35"/></g>
+  <rect x="338" y="186" width="124" height="208" rx="6" fill="#10234a"/>
+  <rect x="348" y="196" width="104" height="188" rx="3" fill="none" stroke="#fff7e8" stroke-opacity="0.5"/>
+  <circle cx="400" cy="290" r="34" fill="none" stroke="#c81e3f" stroke-width="3"/>
+  <circle cx="400" cy="290" r="6" fill="#ecc873"/>
+</g>
+</svg>

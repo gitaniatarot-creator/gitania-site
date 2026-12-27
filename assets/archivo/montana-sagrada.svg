@@ -1,0 +1,23 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mont-t" preserveAspectRatio="xMidYMid slice">
+<title id="mont-t">Una montaña simétrica bajo un círculo luminoso, con una escalinata central y pequeñas cartas a los lados.</title>
+<defs>
+  <radialGradient id="mont-spot" cx="50%" cy="42%" r="55%"><stop offset="0" stop-color="#13305f"/><stop offset="0.45" stop-color="#081830"/><stop offset="1" stop-color="#01030a"/></radialGradient>
+  <radialGradient id="mont-halo" cx="50%" cy="50%" r="50%"><stop offset="0.78" stop-color="#ecc873" stop-opacity="0"/><stop offset="0.9" stop-color="#f6dfa0" stop-opacity="0.95"/><stop offset="1" stop-color="#d4a017" stop-opacity="0"/></radialGradient>
+  <radialGradient id="mont-floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ecc873" stop-opacity="0.28"/><stop offset="1" stop-color="#ecc873" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mont-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e8" stop-opacity="0.16"/><stop offset="1" stop-color="#fff7e8" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="#01030a"/>
+<rect width="800" height="600" fill="url(#mont-spot)"/>
+<polygon points="330,0 470,0 600,520 200,520" fill="url(#mont-beam)"/>
+<circle cx="400" cy="270" r="190" fill="url(#mont-halo)"/>
+<circle cx="400" cy="270" r="168" fill="none" stroke="#ecc873" stroke-opacity="0.55" stroke-width="1.2"/>
+<ellipse cx="400" cy="500" rx="230" ry="26" fill="url(#mont-floor)"/>
+<line x1="120" y1="500" x2="680" y2="500" stroke="#fff7e8" stroke-opacity="0.10"/>
+
+<circle cx="400" cy="190" r="54" fill="#fff7e8" fill-opacity="0.92"/>
+<circle cx="400" cy="190" r="70" fill="none" stroke="#ecc873" stroke-opacity="0.6"/>
+<polygon points="400,170 560,470 240,470" fill="#06122a" stroke="#2f6fe0" stroke-opacity="0.8" stroke-width="1.5"/>
+<polygon points="400,170 470,300 330,300" fill="#fff7e8" fill-opacity="0.16"/>
+<g stroke="#ecc873" stroke-opacity="0.75" stroke-width="2"><line x1="372" y1="440" x2="428" y2="440"/><line x1="378" y1="410" x2="422" y2="410"/><line x1="383" y1="380" x2="417" y2="380"/><line x1="388" y1="350" x2="412" y2="350"/><line x1="392" y1="322" x2="408" y2="322"/></g>
+<g fill="#0b1a3a" stroke="#ecc873" stroke-opacity="0.6"><rect x="236" y="392" width="46" height="76" rx="3" transform="rotate(-8 259 430)"/><rect x="518" y="392" width="46" height="76" rx="3" transform="rotate(8 541 430)"/></g>
+</svg>
