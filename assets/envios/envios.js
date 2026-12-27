@@ -154,8 +154,19 @@ function diasTxt(d) { if (!d) return ""; return d[0] === d[1] ? tr("dias1").repl
   }
   function waTexto() { var p = pais(st.pais); return "Hola, quiero cotizar el envío de mi pedido a " + (p ? p[5].es : "") + (st.cp ? ", CP " + cpNorm(st.cp) : "") + "."; }
 
+  function aplicarPaisDetectado() {
+    if (st.elegido || !T) return;
+    var p = window.GitaniaPais && window.GitaniaPais.codigo ? window.GitaniaPais.codigo() : "";
+    if (p && p !== st.pais && pais(p)) {
+      st.pais = p;
+      st.cp = "";
+      render();
+      avisar();
+    }
+  }
+  document.addEventListener("gitania:pais", aplicarPaisDetectado);
   function cargar() {
-    return fetch(URL_TABLA, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); }).then(function (j) { T = j; listo = true; }, function () { listo = false; }).then(function () { render(); avisar(); });
+    return fetch(URL_TABLA, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); }).then(function (j) { T = j; listo = true; }, function () { listo = false; }).then(function () { aplicarPaisDetectado(); render(); avisar(); });
   }
   window.GitaniaEnvios = {
     calcular: calcular,
