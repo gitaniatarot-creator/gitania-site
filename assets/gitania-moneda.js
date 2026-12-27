@@ -7,6 +7,7 @@
    EE. UU. (en cualquier idioma, incluido ES): USD, linea 988 en espanol/ingles/frances y envio a EE. UU.
    Mexico: MXN, Linea de la Vida 800 911 2000 y configuracion mexicana actual.
    Otros paises: comportamiento actual segun idioma (ES MXN, EN USD, FR EUR).
+   Si el visitante pulsa una bandera de idioma, la moneda pasa a seguir a esa bandera durante la sesion.
    Banderas de idioma: se conservan las elegidas por Gitania (MX para ES, US para EN, UE para FR).
    Tipo de cambio en tiempo real desde MXN: api.frankfurter.dev y respaldo open.er-api.com (cache 6 h).
    El cobro en Mercado Pago se procesa en MXN (currency_id "MXN"). */
@@ -135,8 +136,26 @@
     var l = (window.gitaniaLang && window.gitaniaLang()) || document.documentElement.lang || "es";
     return MONEDA[l] ? l : "es";
   };
+  var MANUAL_KEY = "gitania_moneda_manual_v1";
+  var manual = (function () {
+    try {
+      if (new URLSearchParams(location.search).get("pais")) { sessionStorage.removeItem(MANUAL_KEY); return false; }
+      return sessionStorage.getItem(MANUAL_KEY) === "1";
+    } catch (e) { return false; }
+  })();
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("#langbar .langbtn, #langbarTop .langbtn") : null;
+    if (!b) return;
+    manual = true;
+    try { sessionStorage.setItem(MANUAL_KEY, "1"); } catch (e) {}
+    setTimeout(function () {
+      recorrer();
+      try { document.dispatchEvent(new CustomEvent("gitania:moneda")); } catch (e) {}
+    }, 0);
+  }, true);
   function cod() {
     if (!fx) return "MXN";
+    if (manual) return MONEDA[lang()].cod;
     if (pais === "US") return "USD";
     if (pais === "MX") return "MXN";
     return MONEDA[lang()].cod;
@@ -193,6 +212,7 @@
   function banderaCanasta() {
     var d = destino();
     if (d && fx) return d.bandera;
+    if (manual) return MONEDA[lang()].flag;
     if (pais === "US") return "\uD83C\uDDFA\uD83C\uDDF8";
     if (pais === "MX") return "\uD83C\uDDF2\uD83C\uDDFD";
     return fx && cod() !== "MXN" || cod() === "MXN" ? MONEDA[lang()].flag : "";
