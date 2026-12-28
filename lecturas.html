@@ -1,2026 +1,242 @@
 <!DOCTYPE html>
+
 <html lang="es" class="g3d">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#8f1028" />
-  <meta
-    name="description"
-    content="Lecturas Express de tarot: tres preguntas, un sí o un no y su porqué. Recibes la foto de tu tirada y la respuesta en audio. Pide tu Lectura Express por $444 MXN."
-  />
-  <title>Lecturas Express de tarot | Gitania</title>
-  <link rel="canonical" href="https://gitania.gold/lecturas.html" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Gitania" />
-  <meta property="og:locale" content="es_MX" />
-  <meta property="og:title" content="Lecturas Express de tarot | Gitania" />
-  <meta property="og:description" content="Lecturas Express de tarot: tres preguntas, un sí o un no y su porqué. Recibes la foto de tu tirada y la respuesta en audio. Pide tu Lectura Express por $444 MXN." />
-  <meta property="og:url" content="https://gitania.gold/lecturas.html" />
-  <meta property="og:image" content="https://gitania.gold/assets/og/og-gitania.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Logotipo de Gitania" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lecturas Express de tarot | Gitania" />
-  <meta name="twitter:description" content="Lecturas Express de tarot: tres preguntas, un sí o un no y su porqué. Recibes la foto de tu tirada y la respuesta en audio. Pide tu Lectura Express por $444 MXN." />
-  <meta name="twitter:image" content="https://gitania.gold/assets/og/og-gitania.jpg" />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&display=swap');
-
-    :root {
-      /* acentos saturados: para rellenos de botones y puntos sólidos */
-      --red: #c81e3f;
-      --red-deep: #8c1128;
-      --blue: #1846c4;
-      --blue-deep: #0c1f66;
-      --gold: #d4a017;
-      --gold-deep: #a87a0e;
-      --aqua: #2a9d8f;
-      --aqua-deep: #186b60;
-
-      /* mismos acentos, aclarados para texto sobre fondo negro */
-      --red-bright: #ff7a92;
-      --blue-bright: #8aa4ff;
-      --gold-bright: #ecc873;
-      --aqua-bright: #5fe0cd;
-
-      --void: #081830;
-      --void-soft: #0b214a;
-      --ink: #f5efe2;
-      --ink-muted: #a79d8c;
-      --hairline: rgba(245, 239, 226, 0.14);
-
-      /* solo para el hero, que sigue siendo una foto oscura */
-      --ivory: #fff7e8;
-      --ivory-muted: rgba(255, 247, 232, 0.82);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--void);
-    }
-
-    body {
-      margin: 0;
-      min-width: 320px;
-      color: var(--ink);
-      background: var(--void);
-      font-family: "Karla", -apple-system, "Segoe UI", sans-serif;
-      letter-spacing: 0;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-    }
-
-    /* ---------------- galaxia de fondo ---------------- */
-    .starfield {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(2.5px 2.5px at 54.2% 30.6%, #fff, transparent),
-        radial-gradient(2px 2px at 52.8% 66.5%, #fff, transparent),
-        radial-gradient(1px 1px at 30.3% 66.0%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 26.9% 88.2%, #fff, transparent),
-        radial-gradient(2px 2px at 55.2% 27.7%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 21.6% 34.6%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 63.2% 26.9%, #fff, transparent),
-        radial-gradient(1px 1px at 25.6% 90.0%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 10.0% 42.5%, #fff, transparent),
-        radial-gradient(1px 1px at 5.3% 33.7%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 63.4% 26.7%, #fff, transparent),
-        radial-gradient(2px 2px at 44.3% 70.2%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 1.9% 8.4%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 89.6% 54.5%, #fff, transparent),
-        radial-gradient(1px 1px at 58.1% 15.5%, #fff, transparent),
-        radial-gradient(1px 1px at 5.1% 36.7%, #fff, transparent),
-        radial-gradient(1px 1px at 89.1% 21.6%, #fff, transparent),
-        radial-gradient(2px 2px at 66.4% 35.7%, #fff, transparent),
-        radial-gradient(2px 2px at 87.6% 40.8%, #fff, transparent),
-        radial-gradient(1px 1px at 74.4% 91.7%, #fff, transparent),
-        radial-gradient(1px 1px at 85.7% 96.7%, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 87.4% 3.4%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 91.6% 77.7%, #fff, transparent),
-        radial-gradient(1px 1px at 79.6% 85.7%, #fff, transparent),
-        radial-gradient(1px 1px at 27.1% 78.2%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 38.5% 4.8%, #fff, transparent),
-        radial-gradient(98px 94px at 22% 82%, rgba(0,92,180,0.19), transparent 70%),
-        radial-gradient(91px 86px at 22% 66%, rgba(20,136,200,0.18), transparent 70%),
-        radial-gradient(122px 123px at 97% 28%, rgba(0,28,138,0.21), transparent 70%),
-        radial-gradient(73px 63px at 33% 3%, rgba(6,48,214,0.25), transparent 70%),
-        radial-gradient(84px 92px at 4% 60%, rgba(60,155,210,0.3), transparent 70%),
-        radial-gradient(89px 102px at 61% 51%, rgba(6,48,214,0.25), transparent 70%),
-        radial-gradient(106px 120px at 4% 44%, rgba(0,92,180,0.31), transparent 70%),
-        radial-gradient(125px 139px at 36% 7%, rgba(6,48,214,0.2), transparent 70%),
-        radial-gradient(78px 79px at 66% 12%, rgba(60,155,210,0.19), transparent 70%),
-        radial-gradient(110px 99px at 33% 70%, rgba(60,155,210,0.16), transparent 70%),
-        radial-gradient(1200px 1000px at 30% 20%, rgba(0,106,195,0.12), transparent 65%),
-        linear-gradient(180deg, #072a4d 0%, #0c1b52 30%, #0b1a38 60%, var(--void) 100%);
-      background-repeat: repeat-y;
-      background-size: 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 1400px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-      animation: nebula-drift 90s ease-in-out infinite alternate;
-    }
-
-    @keyframes nebula-drift {
-      0%   { background-position: 0 0; }
-      100% { background-position: 0 60px; }
-    }
-
-    /* ---------------- mosaico de cientos de estrellitas repetido por todo el fondo ---------------- */
-    .stars-dense {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 63.7% 3.5%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(3px 3px at 14.7% 11.0%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1.5px 1.5px at 42.3% 3.9%, rgba(255,255,255,0.49), transparent),
-        radial-gradient(3px 3px at 60.0% 56.0%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1px 1px at 45.0% 28.3%, rgba(255,255,255,0.81), transparent),
-        radial-gradient(1.5px 1.5px at 16.6% 42.4%, rgba(255,255,255,0.44), transparent),
-        radial-gradient(1px 1px at 94.8% 34.0%, rgba(255,255,255,0.58), transparent),
-        radial-gradient(1.5px 1.5px at 36.2% 34.7%, rgba(255,255,255,0.83), transparent),
-        radial-gradient(2px 2px at 72.5% 53.6%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(2px 2px at 29.7% 62.6%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1.5px 1.5px at 70.0% 5.5%, rgba(255,255,255,0.81), transparent),
-        radial-gradient(1px 1px at 97.6% 84.8%, rgba(255,255,255,0.58), transparent),
-        radial-gradient(1px 1px at 45.4% 82.7%, rgba(255,255,255,0.57), transparent),
-        radial-gradient(1px 1px at 21.5% 27.2%, rgba(255,255,255,0.72), transparent),
-        radial-gradient(1px 1px at 17.8% 72.5%, rgba(255,255,255,0.63), transparent),
-        radial-gradient(3px 3px at 27.5% 91.7%, rgba(255,255,255,0.48), transparent),
-        radial-gradient(1px 1px at 32.8% 76.3%, rgba(255,255,255,0.49), transparent),
-        radial-gradient(1.5px 1.5px at 4.1% 31.9%, rgba(255,255,255,0.39), transparent),
-        radial-gradient(2px 2px at 90.5% 56.6%, rgba(255,255,255,0.48), transparent),
-        radial-gradient(2.5px 2.5px at 49.9% 87.7%, rgba(255,255,255,0.44), transparent),
-        radial-gradient(3px 3px at 14.7% 74.0%, rgba(255,255,255,0.51), transparent),
-        radial-gradient(2px 2px at 58.3% 89.0%, rgba(255,255,255,0.57), transparent),
-        radial-gradient(2.5px 2.5px at 98.7% 14.6%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1px 1px at 5.6% 11.7%, rgba(255,255,255,0.83), transparent),
-        radial-gradient(2px 2px at 42.4% 7.2%, rgba(255,255,255,0.71), transparent),
-        radial-gradient(3px 3px at 46.9% 25.6%, rgba(255,255,255,0.87), transparent),
-        radial-gradient(3px 3px at 2.1% 71.6%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1.5px 1.5px at 76.3% 34.3%, rgba(255,255,255,0.61), transparent),
-        radial-gradient(1.5px 1.5px at 45.5% 94.5%, rgba(255,255,255,0.93), transparent),
-        radial-gradient(1px 1px at 75.7% 50.8%, rgba(255,255,255,0.87), transparent),
-        radial-gradient(1.5px 1.5px at 30.2% 63.6%, rgba(255,255,255,0.44), transparent),
-        radial-gradient(3px 3px at 75.7% 53.9%, rgba(255,255,255,0.9), transparent),
-        radial-gradient(1px 1px at 59.7% 48.9%, rgba(255,255,255,0.91), transparent),
-        radial-gradient(1.5px 1.5px at 87.1% 82.5%, rgba(255,255,255,0.49), transparent),
-        radial-gradient(1px 1px at 24.6% 56.6%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(3px 3px at 48.6% 7.8%, rgba(255,255,255,0.81), transparent),
-        radial-gradient(3px 3px at 13.6% 47.6%, rgba(255,255,255,0.45), transparent),
-        radial-gradient(1.5px 1.5px at 52.7% 60.4%, rgba(255,255,255,0.91), transparent),
-        radial-gradient(1.5px 1.5px at 75.0% 68.6%, rgba(255,255,255,0.59), transparent),
-        radial-gradient(3px 3px at 66.8% 37.6%, rgba(255,255,255,0.62), transparent),
-        radial-gradient(1px 1px at 25.3% 7.3%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1px 1px at 23.6% 22.6%, rgba(255,255,255,0.77), transparent),
-        radial-gradient(1px 1px at 6.8% 7.6%, rgba(255,255,255,0.87), transparent),
-        radial-gradient(2.5px 2.5px at 7.9% 24.3%, rgba(255,255,255,0.48), transparent),
-        radial-gradient(2.5px 2.5px at 14.0% 92.7%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1px 1px at 47.4% 40.9%, rgba(255,255,255,0.41), transparent),
-        radial-gradient(2.5px 2.5px at 43.2% 42.5%, rgba(255,255,255,0.87), transparent),
-        radial-gradient(1px 1px at 6.3% 65.0%, rgba(255,255,255,0.39), transparent),
-        radial-gradient(1px 1px at 72.4% 79.5%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(2px 2px at 19.6% 45.0%, rgba(255,255,255,0.46), transparent),
-        radial-gradient(1px 1px at 46.3% 86.7%, rgba(255,255,255,0.62), transparent),
-        radial-gradient(1px 1px at 85.4% 54.9%, rgba(255,255,255,0.74), transparent),
-        radial-gradient(1px 1px at 54.0% 2.4%, rgba(255,255,255,0.91), transparent),
-        radial-gradient(2.5px 2.5px at 84.2% 17.3%, rgba(255,255,255,0.64), transparent),
-        radial-gradient(1px 1px at 85.7% 89.4%, rgba(255,255,255,0.58), transparent),
-        radial-gradient(2.5px 2.5px at 97.6% 27.0%, rgba(255,255,255,0.52), transparent),
-        radial-gradient(3px 3px at 69.3% 72.6%, rgba(255,255,255,0.75), transparent),
-        radial-gradient(1.5px 1.5px at 48.7% 19.6%, rgba(255,255,255,0.93), transparent),
-        radial-gradient(2px 2px at 57.8% 54.1%, rgba(255,255,255,0.38), transparent),
-        radial-gradient(3px 3px at 58.2% 50.3%, rgba(255,255,255,0.44), transparent),
-        radial-gradient(1px 1px at 95.2% 8.9%, rgba(255,255,255,0.39), transparent),
-        radial-gradient(2px 2px at 7.7% 85.5%, rgba(255,255,255,0.42), transparent),
-        radial-gradient(1px 1px at 88.2% 25.1%, rgba(255,255,255,0.72), transparent),
-        radial-gradient(3px 3px at 42.1% 58.2%, rgba(255,255,255,0.54), transparent),
-        radial-gradient(2px 2px at 26.6% 66.6%, rgba(255,255,255,0.49), transparent),
-        radial-gradient(1.5px 1.5px at 39.8% 66.8%, rgba(255,255,255,0.62), transparent),
-        radial-gradient(1px 1px at 92.0% 92.7%, rgba(255,255,255,0.62), transparent),
-        radial-gradient(1px 1px at 98.8% 98.6%, rgba(255,255,255,0.67), transparent),
-        radial-gradient(2px 2px at 50.6% 14.0%, rgba(255,255,255,0.88), transparent),
-        radial-gradient(1px 1px at 87.2% 37.2%, rgba(255,255,255,0.61), transparent);
-      background-repeat: repeat;
-      background-size: 240px 240px;
-      opacity: 0.9;
-    }
-
-    /* ---------------- puntitos de estrella que destellan (sin líneas, sin desplazamiento) ---------------- */
-    .twinkle-dot {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow:
-        0 0 3px 1px rgba(255, 255, 255, 0.8),
-        0 0 6px 2px rgba(236, 200, 115, 0.4);
-      animation: twinkle-dot 3.2s ease-in-out infinite;
-    }
-
-    @keyframes twinkle-dot {
-      0%, 100% { opacity: 0.35; transform: scale(0.75); }
-      50%      { opacity: 0.85; transform: scale(1.05); }
-    }
-
-    /* tamaños variados: no todas las estrellas destellan igual de fuerte */
-    .twinkle-dot:nth-of-type(3n) {
-      width: 3.5px;
-      height: 3.5px;
-      box-shadow:
-        0 0 5px 1.5px rgba(255, 255, 255, 0.95),
-        0 0 11px 3px rgba(236, 200, 115, 0.55);
-    }
-
-    .twinkle-dot:nth-of-type(3n) {
-      animation-name: twinkle-dot-strong;
-    }
-
-    @keyframes twinkle-dot-strong {
-      0%, 100% { opacity: 0.2; transform: scale(0.6); }
-      50%      { opacity: 1;   transform: scale(1.3); }
-    }
-
-    .twinkle-dot:nth-of-type(4n+1) {
-      width: 1.5px;
-      height: 1.5px;
-      box-shadow: 0 0 2px 0.5px rgba(255, 255, 255, 0.6);
-      animation-name: twinkle-dot-soft;
-    }
-
-    @keyframes twinkle-dot-soft {
-      0%, 100% { opacity: 0.45; transform: scale(0.9); }
-      50%      { opacity: 0.65; transform: scale(1); }
-    }
-
-    .twinkle-dot.d1  { top: 6%;  left: 15%; animation-duration: 2.8s; animation-delay: 0s;    }
-    .twinkle-dot.d2  { top: 14%; left: 82%; animation-duration: 3.6s; animation-delay: 0.6s;  }
-    .twinkle-dot.d3  { top: 26%; left: 40%; animation-duration: 3s;   animation-delay: 1.2s;  }
-    .twinkle-dot.d4  { top: 38%; left: 8%;  animation-duration: 4s;   animation-delay: 0.3s;  }
-    .twinkle-dot.d5  { top: 47%; left: 92%; animation-duration: 3.3s; animation-delay: 1.8s;  }
-    .twinkle-dot.d6  { top: 58%; left: 25%; animation-duration: 2.6s; animation-delay: 0.9s;  }
-    .twinkle-dot.d7  { top: 65%; left: 70%; animation-duration: 3.8s; animation-delay: 2.2s;  }
-    .twinkle-dot.d8  { top: 74%; left: 12%; animation-duration: 3.1s; animation-delay: 1.5s;  }
-    .twinkle-dot.d9  { top: 83%; left: 55%; animation-duration: 3.5s; animation-delay: 0.4s;  }
-    .twinkle-dot.d10 { top: 90%; left: 88%; animation-duration: 2.9s; animation-delay: 2.6s;  }
-    .twinkle-dot.d11 { top: 20%; left: 60%; animation-duration: 3.4s; animation-delay: 1s;    }
-    .twinkle-dot.d12 { top: 95%; left: 30%; animation-duration: 3.7s; animation-delay: 1.9s;  }
-    .twinkle-dot.d13 { top: 3%;  left: 48%; animation-duration: 3.2s; animation-delay: 0.7s;  }
-    .twinkle-dot.d14 { top: 11%; left: 65%; animation-duration: 2.7s; animation-delay: 1.4s;  }
-    .twinkle-dot.d15 { top: 18%; left: 5%;  animation-duration: 3.9s; animation-delay: 0.2s;  }
-    .twinkle-dot.d16 { top: 24%; left: 92%; animation-duration: 3.1s; animation-delay: 2s;    }
-    .twinkle-dot.d17 { top: 32%; left: 50%; animation-duration: 2.9s; animation-delay: 1.1s;  }
-    .twinkle-dot.d18 { top: 41%; left: 33%; animation-duration: 3.5s; animation-delay: 0.5s;  }
-    .twinkle-dot.d19 { top: 44%; left: 78%; animation-duration: 3s;   animation-delay: 1.7s;  }
-    .twinkle-dot.d20 { top: 52%; left: 3%;  animation-duration: 3.8s; animation-delay: 0.9s;  }
-    .twinkle-dot.d21 { top: 55%; left: 60%; animation-duration: 2.6s; animation-delay: 2.3s;  }
-    .twinkle-dot.d22 { top: 62%; left: 95%; animation-duration: 3.3s; animation-delay: 0.1s;  }
-    .twinkle-dot.d23 { top: 68%; left: 42%; animation-duration: 2.8s; animation-delay: 1.6s;  }
-    .twinkle-dot.d24 { top: 71%; left: 18%; animation-duration: 3.6s; animation-delay: 0.8s;  }
-    .twinkle-dot.d25 { top: 78%; left: 62%; animation-duration: 3.1s; animation-delay: 2.1s;  }
-    .twinkle-dot.d26 { top: 86%; left: 8%;  animation-duration: 2.9s; animation-delay: 1.3s;  }
-    .twinkle-dot.d27 { top: 88%; left: 48%; animation-duration: 3.4s; animation-delay: 0.6s;  }
-    .twinkle-dot.d28 { top: 92%; left: 78%; animation-duration: 2.7s; animation-delay: 1.8s;  }
-    .twinkle-dot.d29 { top: 98%; left: 15%; animation-duration: 3.6s; animation-delay: 0.4s;  }
-    .twinkle-dot.d30 { top: 8%;  left: 95%; animation-duration: 3s;   animation-delay: 2.4s;  }
-
-    main, footer, .side-nav, .site-header {
-      position: relative;
-      z-index: 1;
-    }
-
-    h1, h2, .song {
-      font-family: "Karla", -apple-system, "Segoe UI", sans-serif;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .site-header {
-      position: absolute;
-      z-index: 5;
-      top: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(18px + env(safe-area-inset-top)) clamp(20px, 4vw, 56px) 18px;
-      color: var(--ivory);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: inherit;
-      font-size: 13px;
-      letter-spacing: 0.34em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 50%;
-      filter: drop-shadow(0 0 10px rgba(245, 239, 226, 0.25));
-      color: transparent;
-    }
-
-    .contact-link {
-      color: var(--ivory-muted);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 180ms ease;
-    }
-
-    .contact-link:hover,
-    .contact-link:focus-visible {
-      color: var(--ivory);
-    }
-
-    /* ---------------- lang switcher ---------------- */
-    .langbar {
-      display: flex;
-      gap: 6px;
-    }
-
-    .langbtn {
-      font-family: "Karla", -apple-system, "Segoe UI", sans-serif;
-      font-weight: 700;
-      font-size: 0.68rem;
-      letter-spacing: 0.04em;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 247, 232, 0.35);
-      background: rgba(255, 247, 232, 0.08);
-      color: var(--ivory-muted);
-      cursor: pointer;
-    }
-
-    .langbtn.active {
-      background: var(--ivory);
-      border-color: var(--ivory);
-      color: #1a1410;
-    }
-
-    /* ---------------- menús laterales ---------------- */
-    .side-nav {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .side-nav--left {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 320ms ease;
-    }
-
-    .side-nav--left.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .side-nav--left {
-      left: clamp(14px, 2.6vw, 40px);
-    }
-
-    .side-nav--right {
-      right: clamp(14px, 2.6vw, 40px);
-    }
-
-    .side-nav--left a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-      font-size: 11.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: color 180ms ease;
-    }
-
-    .side-nav--left a .rail-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--hairline);
-      transition: background 180ms ease, transform 180ms ease;
-      flex: none;
-    }
-
-    .side-nav--left a:hover,
-    .side-nav--left a:focus-visible,
-    .side-nav--left a.is-active {
-      color: var(--ink);
-    }
-
-    .side-nav--left a.is-active .rail-dot {
-      background: var(--red-bright);
-      transform: scale(1.5);
-    }
-
-    .whatsapp-rail {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: none;
-      box-shadow: 0 10px 26px rgba(200, 30, 63, 0.35);
-      transition: transform 180ms ease;
-    }
-
-    .whatsapp-rail:hover,
-    .whatsapp-rail:focus-visible {
-      transform: translateY(-2px) scale(1.04);
-    }
-
-    .whatsapp-rail img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-
-    @media (max-width: 1180px) {
-      .side-nav--left {
-        gap: 14px;
-      }
-
-      .side-nav--left a span:not(.rail-dot) {
-        display: none;
-      }
-    }
-
-    /* ---------------- secciones genéricas ---------------- */
-    .page-section {
-      padding: 150px clamp(70px, 9vw, 120px);
-      background: transparent;
-    }
-
-    .page-section--soft {
-      background: transparent;
-    }
-
-    .section-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    /* ---------------- círculo-ventana / botón con la ilustración de cada sección ---------------- */
-    .portal-button {
-      position: relative;
-      display: block;
-      width: 220px;
-      height: 220px;
-      margin: 40px auto 64px;
-      border-radius: 50%;
-      cursor: pointer;
-      background: none;
-      padding: 0;
-      border: none;
-      appearance: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 260ms ease;
-      perspective: 800px;
-    }
-
-    .portal-button .portal-ring {
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .portal-button:hover,
-    .portal-button:focus-visible {
-      transform: translateY(-4px) scale(1.03);
-    }
-
-    .portal-button::before {
-      content: "";
-      position: absolute;
-      inset: -22px;
-      border-radius: 50%;
-      border: 1px solid rgba(236, 200, 115, 0.28);
-      background: radial-gradient(circle, rgba(212, 160, 23, 0.12) 0%, transparent 72%);
-    }
-
-    .portal-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      overflow: hidden;
-      box-shadow:
-        0 0 0 1px rgba(236, 200, 115, 0.55),
-        0 0 24px 4px rgba(212, 160, 23, 0.35),
-        0 0 46px 10px rgba(255, 122, 146, 0.18),
-        inset 0 0 20px rgba(0, 0, 0, 0.35);
-      background: var(--void-soft);
-      animation: portal-pulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes portal-pulse {
-      0%, 100% {
-        box-shadow:
-          0 0 0 1px rgba(236, 200, 115, 0.55),
-          0 0 24px 4px rgba(212, 160, 23, 0.35),
-          0 0 46px 10px rgba(255, 122, 146, 0.18),
-          inset 0 0 20px rgba(0, 0, 0, 0.35);
-      }
-      50% {
-        box-shadow:
-          0 0 0 1.5px rgba(236, 200, 115, 0.9),
-          0 0 36px 9px rgba(212, 160, 23, 0.6),
-          0 0 70px 20px rgba(255, 122, 146, 0.32),
-          inset 0 0 20px rgba(0, 0, 0, 0.35);
-      }
-    }
-
-    .portal-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .portal-button:hover .portal-ring,
-    .portal-button:focus-visible .portal-ring {
-      box-shadow:
-        0 0 0 1.5px rgba(236, 200, 115, 0.85),
-        0 0 30px 6px rgba(212, 160, 23, 0.5),
-        0 0 60px 14px rgba(255, 122, 146, 0.28),
-        inset 0 0 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .portal-label {
-      position: absolute;
-      bottom: -30px;
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      opacity: 0;
-      transition: opacity 220ms ease;
-    }
-
-    .portal-button:hover .portal-label,
-    .portal-button:focus-visible .portal-label {
-      opacity: 1;
-    }
-
-    .section-eyebrow {
-      margin: 0 0 16px;
-      color: var(--red-bright);
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      margin: 0 0 22px;
-      color: var(--ink);
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 500;
-      line-height: 1.2;
-    }
-
-    .section-copy {
-      margin: 0 auto;
-      max-width: 52ch;
-      color: var(--ink-muted);
-      font-size: 15.5px;
-      line-height: 1.8;
-    }
-
-    .ghost-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 52px;
-    }
-
-    .ghost-card {
-      aspect-ratio: 4 / 5;
-      background: transparent;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .whatsapp-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 30px;
-      background: #25d366;
-      border-color: #25d366;
-      color: #fff;
-      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.24);
-    }
-
-    .whatsapp-button:hover,
-    .whatsapp-button:focus-visible {
-      background: #1fbd5a;
-    }
-
-    .booking-placeholder {
-      margin-top: 40px;
-      padding: 40px 20px;
-      background: transparent;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      color: var(--ink-muted);
-      font-size: 13px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .vip-login {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-width: 340px;
-      margin: 44px auto 0;
-      text-align: left;
-    }
-
-    .vip-login-input {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--hairline);
-      color: var(--ink);
-      font-family: "Karla", -apple-system, "Segoe UI", sans-serif;
-      font-size: 18px;
-      padding: 8px 2px;
-    }
-
-    .vip-login-input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .vip-login-input:focus {
-      outline: none;
-      border-bottom-color: var(--gold);
-    }
-
-    .vip-access-button {
-      background: var(--red);
-      border: none;
-      border-radius: 999px;
-      padding: 14px 22px;
-      margin-top: 6px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      cursor: pointer;
-      font-family: "Karla", -apple-system, "Segoe UI", sans-serif;
-      transition: background 180ms ease;
-    }
-
-    .vip-access-button:hover {
-      background: var(--red-deep);
-    }
-
-    .vip-login-error {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--red-bright);
-    }
-
-    .vip-login-help {
-      margin: 18px 0 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .vip-login-help a {
-      color: var(--gold-bright);
-    }
-
-    @media (max-width: 700px) {
-      .page-section {
-        padding: 88px 26px;
-      }
-
-      .ghost-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .hero {
-      position: relative;
-      min-height: min(860px, 92svh);
-      display: flex;
-      align-items: center;
-      isolation: isolate;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    .hero-content {
-      width: min(100%, 1180px);
-      margin: 0 auto;
-      padding: 150px clamp(22px, 6vw, 80px) clamp(58px, 8vh, 88px);
-      text-align: center;
-    }
-
-    .hero-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(10px, 2vw, 22px);
-    }
-
-    .gitania-portrait {
-      position: relative;
-      width: clamp(56px, 7vw, 92px);
-      height: clamp(56px, 7vw, 92px);
-      flex: none;
-    }
-
-    .gitania-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 50%;
-      border-radius: 50%;
-      display: block;
-      filter: drop-shadow(0 0 18px rgba(236, 200, 115, 0.35));
-    }
-
-    /* la luna se funde con el cielo: máscara radial suave, sin borde de caja (también en iOS) */
-    .gitania-portrait {
-      -webkit-mask-image: radial-gradient(closest-side ellipse at 50% 50%, #000 64%, rgba(0,0,0,.55) 82%, transparent 100%);
-      mask-image: radial-gradient(closest-side ellipse at 50% 50%, #000 64%, rgba(0,0,0,.55) 82%, transparent 100%);
-      transform: translateZ(0);
-    }
-    .gitania-portrait img { will-change: opacity; }
-
-
-    .eyebrow {
-      margin: 0 0 18px;
-      color: var(--gold-light);
-      font-size: 12px;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--ivory);
-      font-size: clamp(58px, 11vw, 128px);
-      font-weight: 400;
-      line-height: 0.88;
-      text-shadow: 0 4px 28px rgba(73, 4, 20, 0.38);
-    }
-
-    .hero-copy {
-      max-width: 620px;
-      margin: 24px auto 0;
-      color: var(--ivory);
-      font-size: clamp(20px, 3vw, 32px);
-      line-height: 1.25;
-    }
-
-    .hero-note {
-      max-width: 480px;
-      margin: 14px auto 30px;
-      color: var(--ivory-muted);
-      font-size: 15px;
-      line-height: 1.55;
-    }
-
-    .primary-button,
-    .secondary-button {
-      min-height: 52px;
-      padding: 14px 26px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition:
-        transform 180ms ease,
-        background-color 180ms ease,
-        box-shadow 180ms ease;
-    }
-
-    .primary-button {
-      border: 1px solid var(--gold);
-      color: #17110a;
-      background: var(--gold);
-      box-shadow: 0 12px 32px rgba(180, 130, 10, 0.24);
-    }
-
-    .primary-button:hover,
-    .primary-button:focus-visible {
-      transform: translateY(-2px);
-      background: #c99416;
-      box-shadow: 0 16px 38px rgba(180, 130, 10, 0.32);
-    }
-
-    .oracle .primary-button,
-    .result-band .primary-button {
-      border-color: var(--red);
-      color: #fff;
-      background: var(--red);
-      box-shadow: 0 12px 32px rgba(200, 30, 63, 0.3);
-    }
-
-    .oracle .primary-button:hover,
-    .oracle .primary-button:focus-visible,
-    .result-band .primary-button:hover,
-    .result-band .primary-button:focus-visible {
-      background: var(--red-deep);
-      box-shadow: 0 16px 38px rgba(168, 20, 49, 0.3);
-    }
-
-    .primary-button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* ---------------- oracle ---------------- */
-    .oracle {
-      position: relative;
-      min-height: 560px;
-      display: grid;
-      place-items: center;
-      padding: 130px 22px 140px;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    .oracle-inner {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 720px);
-      text-align: center;
-    }
-
-    .oracle-title {
-      margin: 0;
-      color: var(--red-bright);
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-    }
-
-    .oracle-prompt {
-      margin: 18px auto 0;
-      color: var(--ink);
-      font-size: clamp(28px, 5vw, 48px);
-      font-weight: 400;
-      line-height: 1.14;
-    }
-
-    .oracle-instruction {
-      margin: 16px auto 30px;
-      color: var(--ink-muted);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .listening {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      color: var(--ink);
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    .listening::after {
-      content: "";
-      width: 42px;
-      height: 1px;
-      margin-left: 16px;
-      background: var(--gold);
-      animation: listen 900ms ease-in-out infinite alternate;
-      transform-origin: left center;
-    }
-
-    .oracle.is-listening .primary-button {
-      display: none;
-    }
-
-    .oracle.is-listening .listening {
-      display: flex;
-    }
-
-    .oracle-question {
-      display: block;
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto 26px;
-      padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(42, 157, 143, 0.35);
-      border-radius: 14px;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 15px;
-      line-height: 1.5;
-      resize: none;
-      text-align: center;
-    }
-
-    .oracle-question::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .oracle-question:focus-visible {
-      outline: 1px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    /* ---------------- result / player ---------------- */
-    .result-band {
-      background: rgba(245, 239, 226, 0.025);
-      border-top: 1px solid rgba(212, 160, 23, 0.4);
-      border-bottom: 1px solid rgba(212, 160, 23, 0.4);
-    }
-
-    .result {
-      display: none;
-      width: min(100%, 480px);
-      margin: 0 auto;
-      padding: 110px 28px 140px;
-      text-align: center;
-    }
-
-    .result.show {
-      display: block;
-      animation: reveal 720ms ease both;
-    }
-
-    .result-label {
-      color: var(--red-bright);
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-    }
-
-    .cover-wrap {
-      position: relative;
-      width: min(72vw, 300px);
-      aspect-ratio: 1 / 1;
-      margin: 48px auto 0;
-      padding: 14px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--void-soft);
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(212, 160, 23, 0.5);
-    }
-
-    .cover-wrap img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      color: transparent; /* oculta el texto alternativo si la imagen no carga */
-    }
-
-    .arcano-tag {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      padding: 8px 12px 7px;
-      border-radius: 999px;
-      background: rgba(33, 26, 18, 0.72);
-      color: #f4dfa0;
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .song {
-      margin: 40px 0 10px;
-      color: var(--ink);
-      font-size: clamp(30px, 6vw, 42px);
-      font-weight: 400;
-      line-height: 1.1;
-    }
-
-    .meta {
-      color: var(--aqua-bright);
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .player {
-      margin: 50px auto 0;
-      max-width: 380px;
-    }
-
-    .progress-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .time {
-      min-width: 34px;
-      color: var(--ink-muted);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      position: relative;
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--hairline);
-      cursor: pointer;
-    }
-
-    .progress-fill {
-      position: absolute;
-      inset: 0;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--red);
-    }
-
-    .progress-thumb {
-      position: absolute;
-      top: 50%;
-      left: 0%;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 2px 6px rgba(33, 26, 18, 0.3);
-      transform: translate(-50%, -50%);
-      transition: left 60ms linear;
-    }
-
-    .progress-fill {
-      transition: width 60ms linear;
-    }
-
-    .transport {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 26px;
-      margin-top: 20px;
-    }
-
-    .transport-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: none;
-      color: var(--blue-bright);
-      cursor: pointer;
-      padding: 6px;
-      transition: transform 150ms ease, opacity 150ms ease;
-    }
-
-    .transport-btn:hover:not(:disabled),
-    .transport-btn:focus-visible:not(:disabled) {
-      transform: translateY(-1px);
-    }
-
-    .transport-btn:disabled {
-      opacity: 0.32;
-      cursor: not-allowed;
-    }
-
-    .transport-btn svg {
-      display: block;
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    .play-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: #17110a;
-    }
-
-    .play-btn svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .play-btn:hover:not(:disabled),
-    .play-btn:focus-visible:not(:disabled) {
-      background: #c99416;
-    }
-
-    .arcano-read {
-      max-width: 460px;
-      margin: 48px auto 0;
-      padding: 30px 4px;
-      color: var(--ink);
-      border-top: 1px solid rgba(212, 160, 23, 0.5);
-      border-bottom: 1px solid rgba(212, 160, 23, 0.5);
-      font-family: "Karla", -apple-system, "Segoe UI", sans-serif;
-      font-size: clamp(18px, 3vw, 22px);
-      font-style: italic;
-      font-weight: 400;
-      line-height: 1.65;
-    }
-
-    .bridge {
-      max-width: 420px;
-      margin: 30px auto 0;
-      color: var(--ink-muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 34px;
-    }
-
-    .secondary-button {
-      border: 1px solid var(--blue-bright);
-      color: var(--blue-bright);
-      background: transparent;
-    }
-
-    .secondary-button:hover,
-    .secondary-button:focus-visible {
-      transform: translateY(-2px);
-      border-color: #fff;
-      background: rgba(138, 164, 255, 0.1);
-    }
-
-    .contact-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-
-    footer {
-      padding: 40px 22px calc(40px + env(safe-area-inset-bottom));
-      color: var(--ink-muted);
-      background: transparent;
-      border-top: 1px solid var(--hairline);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    footer a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: color 180ms ease, border-color 180ms ease;
-    }
-
-    footer a:hover {
-      color: var(--gold-bright);
-      border-bottom-color: var(--gold-bright);
-    }
-
-    .footer-address {
-      display: block;
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      opacity: 0.7;
-      margin-bottom: 10px;
-    }
-
-    @keyframes listen {
-      from {
-        opacity: 0.36;
-        transform: scaleX(0.35);
-      }
-      to {
-        opacity: 1;
-        transform: scaleX(1);
-      }
-    }
-
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 700px) {
-      .site-header {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-
-      .hero {
-        min-height: 88svh;
-      }
-
-      .hero-content {
-        padding-left: 20px;
-        padding-right: 20px;
-        padding-bottom: 48px;
-      }
-
-      .hero-note {
-        max-width: 330px;
-      }
-
-      .oracle {
-        min-height: 520px;
-        padding-top: 72px;
-        padding-bottom: 76px;
-      }
-
-      .actions {
-        display: grid;
-      }
-
-      .actions > * {
-        width: 100%;
-      }
-    }
-
-    /* ---------------- scroll reveal ---------------- */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(46px);
-      transition: opacity 900ms cubic-bezier(.16,.8,.24,1), transform 900ms cubic-bezier(.16,.8,.24,1);
-      will-change: opacity, transform;
-    }
-
-    [data-reveal="left"] { transform: translateY(30px) translateX(-36px); }
-    [data-reveal="right"] { transform: translateY(30px) translateX(36px); }
-    [data-reveal="scale"] { transform: translateY(20px) scale(0.92); }
-
-    [data-reveal].is-visible {
-      opacity: 1;
-      transform: translateY(0) translateX(0) scale(1);
-    }
-
-    [data-reveal-child] {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 800ms cubic-bezier(.16,.8,.24,1), transform 800ms cubic-bezier(.16,.8,.24,1);
-    }
-
-    [data-reveal].is-visible [data-reveal-child] {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    [data-reveal].is-visible [data-reveal-child]:nth-child(1) { transition-delay: 60ms; }
-    [data-reveal].is-visible [data-reveal-child]:nth-child(2) { transition-delay: 160ms; }
-    [data-reveal].is-visible [data-reveal-child]:nth-child(3) { transition-delay: 260ms; }
-    [data-reveal].is-visible [data-reveal-child]:nth-child(4) { transition-delay: 360ms; }
-
-    /* ---------------- chispas cósmicas flotantes ---------------- */
-    .spark {
-      position: absolute;
-      z-index: 2;
-      pointer-events: none;
-      border-radius: 50%;
-      object-fit: cover;
-      opacity: 0;
-      filter: drop-shadow(0 0 26px rgba(212, 160, 23, 0.35));
-      transform: translateY(40px) rotate(-8deg) scale(0.85);
-      transition: opacity 1100ms ease, transform 1100ms cubic-bezier(.16,.8,.24,1);
-    }
-
-    .spark.is-visible {
-      opacity: 0.92;
-      transform: translateY(0) rotate(0deg) scale(1);
-    }
-
-    .spark--a { width: clamp(64px, 9vw, 128px); height: clamp(64px, 9vw, 128px); top: -30px; right: clamp(6%, 8vw, 14%); }
-    .spark--b { width: clamp(56px, 7vw, 104px); height: clamp(56px, 7vw, 104px); bottom: -24px; left: clamp(4%, 6vw, 10%); transition-delay: 140ms; }
-    .spark--c { width: clamp(60px, 8vw, 116px); height: clamp(60px, 8vw, 116px); top: 8%; left: clamp(4%, 5vw, 8%); transition-delay: 80ms; }
-
-    /* ---------------- chispitas mágicas al hacer scroll ---------------- */
-    .magic-spark {
-      position: fixed;
-      z-index: 6;
-      pointer-events: none;
-      top: 0;
-      left: 0;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 10px 2px rgba(236, 200, 115, 0.85);
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: magic-pop 950ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
-    }
-
-    .magic-spark.is-red {
-      background: var(--red-bright);
-      box-shadow: 0 0 10px 2px rgba(255, 122, 146, 0.8);
-    }
-
-    @keyframes magic-pop {
-      0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
-      14% { opacity: 1; }
-      100% {
-        opacity: 0;
-        transform: translate(var(--mx), var(--my)) scale(var(--ms, 1));
-      }
-    }
-
-    /* ---------------- shadow-pop (animista.net) al llegar a cada servicio ---------------- */
-    .portal-button.do-pop .portal-ring {
-      animation: shadow-pop-tr 0.4s cubic-bezier(0.46, 0.03, 0.52, 0.96) both,
-                 portal-pulse 2.6s ease-in-out 0.4s infinite;
-    }
-
-    @keyframes shadow-pop-tr {
-      0% {
-        box-shadow: 0 0 var(--gold-bright);
-        transform: translateX(0) translateY(0);
-      }
-      100% {
-        box-shadow:
-          8px -8px var(--gold-bright),
-          0 0 0 1px rgba(236, 200, 115, 0.55),
-          0 0 24px 4px rgba(212, 160, 23, 0.35),
-          0 0 46px 10px rgba(255, 122, 146, 0.18),
-          inset 0 0 20px rgba(0, 0, 0, 0.35);
-        transform: translateX(-8px) translateY(8px);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .spark { display: none; }
-      .magic-spark { display: none !important; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      [data-reveal],
-      [data-reveal-child] {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
-  
-
-    /* ---------------- Cursor: esfera blanca chispeante con estela ---------------- */
-    .cursor-orb {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 32%, #ffffff 0%, #fdf6e3 38%, rgba(255, 255, 255, 0.55) 68%, rgba(255, 255, 255, 0) 100%);
-      box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.85), 0 0 22px 6px rgba(236, 200, 115, 0.35);
-      pointer-events: none;
-      z-index: 10000;
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: cursor-orb-twinkle 1.6s ease-in-out infinite;
-    }
-
-    @keyframes cursor-orb-twinkle {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.35); }
-    }
-
-    body.cursor-ready,
-    body.cursor-ready a,
-    body.cursor-ready button,
-    body.cursor-ready .portal-button,
-    body.cursor-ready .whatsapp-rail,
-    body.cursor-ready [role="button"] {
-      cursor: none;
-    }
-
-    @media (hover: none) {
-      .cursor-orb { display: none; }
-    }
-
-    /* ---------------- Cursor stardust ---------------- */
-    .stardust-sparkle {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9), 0 0 12px 2px rgba(255, 255, 255, 0.4);
-      pointer-events: none;
-      z-index: 9999;
-      will-change: transform, opacity;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    @media (hover: none) {
-      .stardust-sparkle { display: none; }
-    }
-
-  
-    .portal-glyph {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 54px;
-      color: var(--gold-bright);
-      text-shadow: 0 0 18px rgba(236, 200, 115, 0.6);
-    }
-
-    .footer-disclaimer { display: block; margin: 12px auto 0; max-width: 620px; text-transform: none; letter-spacing: 0.02em; line-height: 1.5; opacity: 0.85; }
-    .service-note { font-size: 13px; opacity: 0.85; max-width: 560px; margin-left: auto; margin-right: auto; }
-    h1.section-eyebrow { font-weight: 400; line-height: normal; text-shadow: none; }
-  
-    /* móvil: el botón de WhatsApp baja a la esquina y no tapa textos */
-    @media (max-width: 760px) {
-      .side-nav--right { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: 14px; transform: none; }
-      .whatsapp-rail { width: 46px; height: 46px; }
-    }
-</style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <link rel="stylesheet" href="assets/gt-buy.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081830">
+<title>Lecturas | Gitania · Lectura Express, lectura personal y Membresía VIP</title>
+<meta name="description" content="Lecturas simbólicas de Gitania: Lectura Express, lectura personal virtual y Membresía VIP. Elige tu lectura y pídela aquí mismo.">
+<link rel="canonical" href="https://gitania.gold/lecturas.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gitania">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Lecturas | Gitania">
+<meta property="og:description" content="Lecturas simbólicas de Gitania: Lectura Express, lectura personal virtual y Membresía VIP. Elige tu lectura y pídela aquí mismo.">
+<meta property="og:url" content="https://gitania.gold/lecturas.html">
+<meta property="og:image" content="https://gitania.gold/assets/og/og-gitania.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/gitania-site.css?v=2">
+<link rel="stylesheet" href="/assets/tienda.css?v=5">
+<link rel="stylesheet" href="/assets/gt-buy.css?v=3">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer=""></script>
   <link rel="stylesheet" href="/assets/g3d/g3d.css?v=1">
   <script src="/assets/g3d/g3d.js?v=1" defer></script>
 </head>
 <body>
-  <div class="starfield" aria-hidden="true">
-  <div class="starfield" aria-hidden="true">
-    <div class="stars-dense"></div>
-    <span class="twinkle-dot d1"></span>
-    <span class="twinkle-dot d2"></span>
-    <span class="twinkle-dot d3"></span>
-    <span class="twinkle-dot d4"></span>
-    <span class="twinkle-dot d5"></span>
-    <span class="twinkle-dot d6"></span>
-    <span class="twinkle-dot d7"></span>
-    <span class="twinkle-dot d8"></span>
-    <span class="twinkle-dot d9"></span>
-    <span class="twinkle-dot d10"></span>
-    <span class="twinkle-dot d11"></span>
-    <span class="twinkle-dot d12"></span>
-    <span class="twinkle-dot d13"></span>
-    <span class="twinkle-dot d14"></span>
-    <span class="twinkle-dot d15"></span>
-    <span class="twinkle-dot d16"></span>
-    <span class="twinkle-dot d17"></span>
-    <span class="twinkle-dot d18"></span>
-    <span class="twinkle-dot d19"></span>
-    <span class="twinkle-dot d20"></span>
-    <span class="twinkle-dot d21"></span>
-    <span class="twinkle-dot d22"></span>
-    <span class="twinkle-dot d23"></span>
-    <span class="twinkle-dot d24"></span>
-    <span class="twinkle-dot d25"></span>
-    <span class="twinkle-dot d26"></span>
-    <span class="twinkle-dot d27"></span>
-    <span class="twinkle-dot d28"></span>
-    <span class="twinkle-dot d29"></span>
-    <span class="twinkle-dot d30"></span>
-
-  </div>
-  </div>
-
-  <header class="site-header">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="assets/logo.webp" alt="" onerror="this.style.display='none'">
+<div class="starfield" aria-hidden="true">
+<div class="stars-dense"></div>
+<span class="twinkle-dot d1"></span>
+<span class="twinkle-dot d2"></span>
+<span class="twinkle-dot d3"></span>
+<span class="twinkle-dot d4"></span>
+<span class="twinkle-dot d5"></span>
+<span class="twinkle-dot d6"></span>
+<span class="twinkle-dot d7"></span>
+<span class="twinkle-dot d8"></span>
+<span class="twinkle-dot d9"></span>
+<span class="twinkle-dot d10"></span>
+<span class="twinkle-dot d11"></span>
+<span class="twinkle-dot d12"></span>
+<span class="twinkle-dot d13"></span>
+<span class="twinkle-dot d14"></span>
+<span class="twinkle-dot d15"></span>
+<span class="twinkle-dot d16"></span>
+<span class="twinkle-dot d17"></span>
+<span class="twinkle-dot d18"></span>
+<span class="twinkle-dot d19"></span>
+<span class="twinkle-dot d20"></span>
+<span class="twinkle-dot d21"></span>
+<span class="twinkle-dot d22"></span>
+<span class="twinkle-dot d23"></span>
+<span class="twinkle-dot d24"></span>
+<span class="twinkle-dot d25"></span>
+<span class="twinkle-dot d26"></span>
+<span class="twinkle-dot d27"></span>
+<span class="twinkle-dot d28"></span>
+<span class="twinkle-dot d29"></span>
+<span class="twinkle-dot d30"></span>
+</div>
+<header class="site-header">
+<a class="brand" href="/">
+<img class="brand-mark" src="/assets/logo.webp" alt="" onerror="this.style.display='none'">
       Gitania
     </a>
-    <div class="langbar" id="langbar" aria-label="Idioma"></div>
-  </header>
+<div class="langbar" id="langbar" aria-label="Idioma / Language / Langue"></div>
+</header>
+<nav class="side-nav side-nav--left" aria-label="Secciones" data-t-aria="t75">
+<a href="/lecturas.html" data-section="lecturas" class="is-active"><span class="rail-dot"></span><span data-t="nv0">Lecturas</span></a>
+<a href="/joyeria.html" data-section="joyeria"><span class="rail-dot"></span><span data-t="nv1">Joyería</span></a>
+<a href="/melomancia.html" data-section="melomancia"><span class="rail-dot"></span><span data-t="nv2">Melomancia</span></a>
+<a href="/ofrendas.html" data-section="ofrendas"><span class="rail-dot"></span><span data-t="nv3">Ofrendas</span></a>
+<a href="/blog.html" data-section="blog"><span class="rail-dot"></span><span data-t="nv4">Blog</span></a>
+</nav>
+<nav class="side-nav side-nav--right" aria-label="Contacto" data-t-aria="t76">
+<a class="whatsapp-rail" href="https://wa.me/5215515245147" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-t-aria="t77">
+<img src="/assets/whatsapp-gitania.png" alt="" loading="lazy">
+</a>
+</nav>
+<main>
+<section class="page-section first compact hero-tienda" id="inicio">
+<div class="section-inner" data-reveal="">
+<p class="section-eyebrow" data-reveal-child="" data-t="t5">Lecturas</p>
+<h1 class="section-title" data-reveal-child="" data-t="t6">Lecturas simbólicas</h1>
+<p class="section-copy" data-reveal-child="" data-t="t7">Elige tu lectura y pídela aquí mismo.</p>
+<div class="aviso" id="bOk" hidden="" style="margin-top:34px">
+<h2 class="section-title" data-t="t14">Gracias, tu pago quedó registrado</h2>
+<p data-t="t15">Escríbeme por WhatsApp para agendar tu lectura personal virtual.</p>
+<div class="acciones"><a class="btn-wa" href="https://wa.me/5215515245147?text=Hola%20Gitania%2C%20ya%20pagu%C3%A9%20mi%20lectura%20personal%20virtual.%20Quiero%20agendar." target="_blank" rel="noopener" data-t="t16">Agendar por WhatsApp</a></div>
+</div>
+<div class="aviso" id="bProceso" hidden="" style="margin-top:34px"><p data-t="t17">Tu pago está en proceso (por ejemplo, si elegiste pago en efectivo). En cuanto se confirme, escríbeme por <a href="https://wa.me/5215515245147" target="_blank" rel="noopener">WhatsApp</a> para agendar.</p></div>
+<div class="aviso" id="bError" hidden="" style="margin-top:34px"><p data-t="t18">El pago no se completó. Puedes intentarlo de nuevo o escribirme por <a href="https://wa.me/5215515245147" target="_blank" rel="noopener">WhatsApp</a>.</p></div>
+</div>
+</section>
+<section class="page-section compact" id="lectura-express">
+<div class="section-inner" data-reveal="scale">
+<a class="portal-button" data-reveal-child="" href="/lectura-express.html" aria-label="Lectura Express" data-t-aria="t79">
+<span class="portal-ring"><img src="/assets/portals/lecturas.webp" alt="" loading="lazy"></span>
+</a>
+<p class="section-eyebrow" data-reveal-child="" data-t="t19">Lectura Express ✨</p>
+<h2 class="section-title" data-reveal-child="" data-t="t20">¿Necesitas claridad ya?</h2>
+<p class="section-copy" data-reveal-child="" data-t="t21">Hazme tres preguntas y a cada una te respondo con un sí o un no, y te explico el porqué. Es una lectura interpretativa para resolver lo que te preocupa y avanzar hacia tu mejor escenario. Busco fuera de lo común, con metáforas y creatividad, y te explico qué emociones, patrones y deseos inconscientes hay detrás de tu situación. Cuando entiendes por qué pasa, puedes concentrarte en resolverlo. Recibes la foto de tu tirada y la respuesta en audio.</p>
+<div data-reveal-child="">
+<p class="precio"><b>$444</b><small>MXN</small></p>
+<div class="acciones"><a class="gt-buy block" href="/lectura-express.html" data-t="t22">Pedir mi Lectura Express</a></div>
+</div>
+</div>
+</section>
+<section class="page-section compact" id="lectura-personal">
+<div class="section-inner" data-reveal="">
+<a class="portal-button" data-reveal-child="" href="#lectura-personal" aria-label="Lectura personal virtual" data-t-aria="t80">
+<span class="portal-ring"><img src="/assets/tienda/circulo-enamorados.webp" alt="" loading="lazy"></span>
+</a>
+<p class="section-eyebrow" data-reveal-child="" data-t="t23">Lectura personal virtual · 1 hora</p>
+<h2 class="section-title" data-reveal-child="" data-t="t24">Una hora para mirar tu momento</h2>
+<p class="section-copy" data-reveal-child="" data-t="t25">Las cartas me ayudan a interpretar tu estado actual y a abrir espacio a tus preguntas sobre el amor, la salud, el dinero o lo que hoy te inquiete. No se trata de predecir el futuro, sino de entender el presente y elegir con más conciencia tus siguientes pasos.</p>
+<div data-reveal-child="">
+<p class="precio"><b>$2,520</b><small>MXN</small></p>
+<div class="acciones">
+<button class="gt-buy block" type="button" data-abrir="fPersonal" data-t="t26">Pagar mi lectura personal</button>
+<form hidden="" class="form-pago vip-login" id="fPersonal" data-tipo="lectura-personal" novalidate="">
+<input class="vip-login-input" name="nombre" autocomplete="name" maxlength="80" placeholder="Tu nombre" aria-label="Tu nombre" required="" data-t-ph="t72" data-t-aria="t81">
+<input class="vip-login-input" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="WhatsApp o teléfono (10 dígitos)" aria-label="WhatsApp o teléfono" required="" data-t-ph="t73" data-t-aria="t82">
+<input class="vip-login-input" name="correo" type="email" autocomplete="email" maxlength="120" placeholder="Correo (opcional)" aria-label="Correo (opcional)" data-t-ph="t74" data-t-aria="t83">
+<p class="vip-login-error" role="alert" hidden=""></p>
+<button class="gt-buy block" type="submit" data-t="t27">Continuar a Mercado Pago · $2,520</button>
+<p class="seg" data-t="t28">Pago seguro con Mercado Pago. Después agendamos por WhatsApp.</p>
+</form>
+<a class="btn-sec" href="https://wa.me/5215515245147?text=Hola%20Gitania%2C%20quiero%20informaci%C3%B3n%20de%20la%20lectura%20personal%20virtual." target="_blank" rel="noopener" data-t="t29">Preguntar por WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page-section compact" id="membresia">
+<div class="section-inner" data-reveal="scale">
+<a class="portal-button" data-reveal-child="" href="https://mpago.la/1PN6ecm" target="_blank" rel="noopener" aria-label="Membresía VIP anual" data-t-aria="t84">
+<span class="portal-ring"><img src="/assets/portals/vip.webp" alt="" loading="lazy"></span>
+</a>
+<p class="section-eyebrow" data-reveal-child="" data-t="t30">Membresía VIP anual</p>
+<h2 class="section-title" data-reveal-child="" data-t="t31">Una lectura al mes, todo un año</h2>
+<p class="section-copy" data-reveal-child="" data-t="t32">Por menos de lo que cuestan 4 lecturas, tienes una lectura al mes durante todo un año. ¡Puedes adelantar lecturas! Además, tienes acceso a los recursos exclusivos de tu cuenta VIP en gitania.gold.</p>
+<div data-reveal-child="">
+<p class="precio"><b>$9,999</b><small>MXN</small><s>$30,240</s><span class="off">−67%</span></p>
+<div class="acciones">
+<a class="gt-buy block" href="https://mpago.la/1PN6ecm" target="_blank" rel="noopener" data-t="t33">Pagar membresía anual</a>
+<a class="gt-buy block" href="https://mpago.la/1wTLpqT" target="_blank" rel="noopener" data-t="t34">O mensual: $1,260 MXN al mes</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page-section compact" id="curso">
+<div class="section-inner" data-reveal="">
+<a class="portal-button" data-reveal-child="" href="https://www.udemy.com/course/draft/4301689/?couponCode=EXPRESS" target="_blank" rel="noopener" aria-label="Curso rápido de tarot en Udemy" data-t-aria="t88">
+<span class="portal-ring"><img src="/assets/tienda/circulo-loco.webp" alt="" loading="lazy"></span>
+</a>
+<p class="section-eyebrow" data-reveal-child="" data-t="t46">Curso rápido de tarot · Udemy</p>
+<h2 class="section-title" data-reveal-child="">Learning how to interpret Tarot – With your own voice</h2>
+<p class="section-copy" data-reveal-child="" data-t="t47">Un curso breve, en inglés, para acercarte a las cartas desde tu intuición y tu manera de mirar: aprendes a leer los símbolos y a encontrar tus propias palabras para interpretarlos.</p>
+<div class="acciones" data-reveal-child=""><a class="gt-buy block" href="https://www.udemy.com/course/draft/4301689/?couponCode=EXPRESS" target="_blank" rel="noopener" data-t="t48">Ver el curso en Udemy</a></div>
+</div>
+</section>
+<section class="page-section compact" id="contacto">
+<div class="section-inner" data-reveal="">
+<p class="section-eyebrow" data-reveal-child="" data-t="t58">Contacto</p>
+<h2 class="section-title" data-reveal-child="" data-t="t59">¿Dudas o algo a tu medida?</h2>
+<p class="section-copy" data-reveal-child="" data-t="t60">Escríbeme por WhatsApp Business: <a class="tel-legible" href="tel:+525515245147">55 1524 5147</a>.</p>
+<div class="acciones" data-reveal-child=""><a class="btn-wa" href="https://wa.me/5215515245147" target="_blank" rel="noopener" data-t="t61">Escribir por WhatsApp</a></div>
+</div>
+</section>
+</main>
+<footer>
+<span class="footer-address">Priv. Alejandrina 9, Hacienda Grande, Tequisquiapan, Qro., CP 76799, México © 2026</span>
+    Gitania® · <a href="/lecturas.html">Tarot</a>, <a href="/melomancia.html" data-t="t62">Melomancia</a>, <a href="/hipnosis.html" data-t="t63">Hipnosis</a>, <a href="/joyeria.html" data-t="t64">Joyería</a>, <a href="/ofrendas.html" data-t="t65">Ofrendas</a> <span data-t="t66">y</span> <a href="/simbolos-vivos.html" data-t="t67">Símbolos vivos</a><br>
+<a href="https://wa.me/5215515245147" target="_blank" rel="noopener">WhatsApp 55 1524 5147</a> · <a href="/privacidad.html" data-t="t68">Aviso de privacidad</a><br>
+<span data-t="t69">Hecho con ❤ e intuición</span>
+<span class="footer-disclaimer" data-t="t70">Gitania ofrece lecturas simbólicas de las cartas para la reflexión, la introspección y el autoconocimiento. No sustituye la atención psicológica, médica ni legal.</span>
+<span class="care" data-t="t71">Si necesitas apoyo profesional, en México puedes llamar gratis a la Línea de la Vida: 800 911 2000, las 24 horas.</span>
 
-  <nav class="side-nav side-nav--left" aria-label="Secciones">
-    <a href="blog.html" data-section="blog"><span class="rail-dot"></span><span data-i18n="nav.blog">Blog</span></a>
-    <a href="lecturas.html" data-section="lecturas" class="is-active"><span class="rail-dot"></span><span data-i18n="nav.lecturas">Lecturas Express</span></a>
-    <a href="melomancia.html" data-section="melomancia"><span class="rail-dot"></span><span data-i18n="nav.melomancia">Melomancia</span></a>
-    <a href="vip.html" data-section="vip"><span class="rail-dot"></span><span data-i18n="nav.vip">Sesiones VIP</span></a>
-    <a href="tienda.html" data-section="tienda"><span class="rail-dot"></span><span data-i18n="nav.tienda">Tienda</span></a>
-  </nav>
+    <br><span class="footer-social">Instagram: <a href="https://www.instagram.com/igitania/" target="_blank" rel="noopener me">@igitania</a> · Facebook: <a href="https://www.facebook.com/tarot.gitania.2025/" target="_blank" rel="noopener me">Tarot Gitania</a> · YouTube: <a href="https://www.youtube.com/@TarotGitania" target="_blank" rel="noopener me">Tarot Gitania</a></span>
+</footer>
+<script>window.GITANIA_I18N={"k": {"t1": {"en": "Express Readings", "fr": "Lectures Express"}, "t2": {"en": "Melomancy", "fr": "Mélomancie"}, "t3": {"en": "VIP Sessions", "fr": "Séances VIP"}, "t4": {"en": "Store", "fr": "Boutique"}, "t5": {"en": "Readings", "fr": "Lectures"}, "t6": {"en": "Symbolic readings", "fr": "Lectures symboliques"}, "t7": {"en": "Choose your reading and request it right here.", "fr": "Choisis ta lecture et demande-la ici même."}, "t8": {"en": "Express Reading", "fr": "Lecture Express"}, "t9": {"en": "Personal Reading", "fr": "Lecture personnelle"}, "t10": {"en": "VIP Membership", "fr": "Abonnement VIP"}, "t11": {"en": "Jewelry", "fr": "Bijoux"}, "t12": {"en": "Course", "fr": "Cours"}, "t13": {"en": "Free", "fr": "Gratuit"}, "t14": {"en": "Thank you, your payment has been recorded", "fr": "Merci, ton paiement est bien enregistré"}, "t15": {"en": "Message me on WhatsApp to schedule your virtual personal reading.", "fr": "Écris-moi sur WhatsApp pour planifier ta lecture personnelle en ligne."}, "t16": {"en": "Schedule on WhatsApp", "fr": "Planifier sur WhatsApp"}, "t17": {"en": "Your payment is being processed (for example, if you chose to pay in cash). As soon as it is confirmed, message me on <a href=\"https://wa.me/5215515245147\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> to schedule.", "fr": "Ton paiement est en cours de traitement (par exemple, si tu as choisi de payer en espèces). Dès qu'il est confirmé, écris-moi sur <a href=\"https://wa.me/5215515245147\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> pour planifier."}, "t18": {"en": "The payment was not completed. You can try again or message me on <a href=\"https://wa.me/5215515245147\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>.", "fr": "Le paiement n'a pas abouti. Tu peux réessayer ou m'écrire sur <a href=\"https://wa.me/5215515245147\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>."}, "t19": {"en": "Express Reading ✨", "fr": "Lecture Express ✨"}, "t20": {"en": "Need clarity right now?", "fr": "Besoin de clarté maintenant ?"}, "t21": {"en": "Ask me three questions and I'll answer each with a yes or a no, and explain why. It's an interpretive reading to solve what's troubling you and move toward your best-case scenario. I look beyond the obvious, using metaphors and creativity, and explain which emotions, patterns and unconscious desires lie behind your situation. Once you understand why it's happening, you can focus on solving it. You receive a photo of your spread and the answer as an audio message.", "fr": "Pose-moi trois questions et je réponds à chacune par un oui ou un non, en t'expliquant pourquoi. C'est une lecture interprétative pour résoudre ce qui te préoccupe et avancer vers ton meilleur scénario. Je cherche au-delà de l'évident, avec des métaphores et de la créativité, et je t'explique quelles émotions, quels schémas et quels désirs inconscients se cachent derrière ta situation. Quand tu comprends pourquoi cela arrive, tu peux te concentrer sur la solution. Tu reçois la photo de ton tirage et la réponse en audio."}, "t22": {"en": "Get my Express Reading", "fr": "Demander ma Lecture Express"}, "t23": {"en": "Personal Reading (virtual) · 1 hour", "fr": "Lecture personnelle (en ligne) · 1 heure"}, "t24": {"en": "One hour to look at where you are", "fr": "Une heure pour regarder ton moment présent"}, "t25": {"en": "The cards help me interpret where you are right now and make room for your questions about love, health, money or whatever is on your mind today. It's not about predicting the future, but about understanding the present and choosing your next steps more consciously.", "fr": "Les cartes m'aident à interpréter ton état actuel et à ouvrir un espace à tes questions sur l'amour, la santé, l'argent ou ce qui t'inquiète aujourd'hui. Il ne s'agit pas de prédire l'avenir, mais de comprendre le présent et de choisir tes prochains pas avec plus de conscience."}, "t26": {"en": "Pay for my personal reading", "fr": "Payer ma lecture personnelle"}, "t27": {"en": "Continue to Mercado Pago · $2,520 MXN", "fr": "Continuer vers Mercado Pago · 2 520 MXN"}, "t28": {"en": "Secure payment with Mercado Pago. Then we schedule on WhatsApp.", "fr": "Paiement sécurisé avec Mercado Pago. Ensuite, on planifie sur WhatsApp."}, "t29": {"en": "Ask on WhatsApp", "fr": "Demander sur WhatsApp"}, "t30": {"en": "Annual VIP Membership", "fr": "Abonnement VIP annuel"}, "t31": {"en": "One reading a month, for a whole year", "fr": "Une lecture par mois, pendant toute une année"}, "t32": {"en": "For less than the cost of 4 readings, you get one reading a month for a whole year. You can take readings ahead of time! You also get access to the exclusive resources in your VIP account on gitania.gold.", "fr": "Pour moins que le prix de 4 lectures, tu as une lecture par mois pendant toute une année. Tu peux avancer tes lectures ! Tu as aussi accès aux ressources exclusives de ton compte VIP sur gitania.gold."}, "t33": {"en": "Pay Annual Membership", "fr": "Payer l'abonnement annuel"}, "t34": {"en": "Or Monthly Membership: $1,260 MXN a month", "fr": "Ou abonnement mensuel : 1 260 MXN par mois"}, "t39": {"en": "Designer Jewelry", "fr": "Bijoux de créateur"}, "t40": {"en": "Handmade necklaces, bracelets and rings", "fr": "Colliers, bracelets et bagues faits main"}, "t41": {"en": "I design and weave each piece by hand with semi-precious stones and metals worked into fine patterns. Each jewel is born with an intention and a symbol. Design yours: choose the piece, the metal and the stones, add it to your basket and pay right there.", "fr": "Je dessine et je tisse chaque pièce à la main avec des pierres semi-précieuses et des métaux travaillés en trames fines. Chaque bijou naît avec une intention et un symbole. Compose le tien : tu choisis la pièce, le métal et les pierres, tu l'ajoutes à ton panier et tu paies directement là."}, "t42": {"en": "Semi-precious stones: quartz, kyanite, coral, turquoise, onyx and more.", "fr": "Pierres semi-précieuses : quartz, cyanite, corail, turquoise, onyx et plus encore."}, "t43": {"en": "Unique hand-woven designs.", "fr": "Créations tissées à la main, uniques."}, "t44": {"en": "You choose the piece, metal and stones, and order it from your basket.", "fr": "Tu choisis la pièce, le métal et les pierres, et tu la commandes depuis ton panier."}, "t45": {"en": "Design your piece", "fr": "Compose ton bijou"}, "t46": {"en": "Quick Tarot Course · Udemy", "fr": "Cours express de tarot · Udemy"}, "t47": {"en": "A short course, in English, to approach the cards through your intuition and your own way of seeing: you learn to read the symbols and find your own words to interpret them.", "fr": "Un cours bref, en anglais, pour aborder les cartes depuis ton intuition et ta façon de regarder : tu apprends à lire les symboles et à trouver tes propres mots pour les interpréter."}, "t48": {"en": "See the course on Udemy", "fr": "Voir le cours sur Udemy"}, "t49": {"en": "Free for you", "fr": "Gratuit pour toi"}, "t50": {"en": "To listen, breathe and read", "fr": "Pour écouter, respirer et lire"}, "t51": {"en": "Love Meditation", "fr": "Méditation de l'amour"}, "t52": {"en": "A guided pause to return to your heart and look at love with tenderness.", "fr": "Une pause guidée pour revenir à ton cœur et regarder l'amour avec tendresse."}, "t53": {"en": "Following the Sun", "fr": "En suivant le Soleil"}, "t54": {"en": "A meditation to follow the light and take a pause.", "fr": "Une méditation pour suivre la lumière et faire une pause."}, "t55": {"en": "The Dream-Killer", "fr": "Le Tueur de rêves"}, "t56": {"en": "A poetry-fiction tale about faces, identities and dreams. Listen to it and read it in English, Spanish or French.", "fr": "Un conte de poésie-fiction sur les visages, les identités et les rêves. Écoute-le et lis-le en français, en espagnol ou en anglais."}, "t57": {"en": "Listen to and read the story", "fr": "Écouter et lire le conte"}, "t58": {"en": "Contact", "fr": "Contact"}, "t59": {"en": "Questions, or something made for you?", "fr": "Des questions ou quelque chose sur mesure ?"}, "t60": {"en": "Message me on WhatsApp Business: <a class=\"tel-legible\" href=\"tel:+525515245147\">+52 55 1524 5147</a>.", "fr": "Écris-moi sur WhatsApp Business : <a class=\"tel-legible\" href=\"tel:+525515245147\">+52 55 1524 5147</a>."}, "t61": {"en": "Message on WhatsApp", "fr": "Écrire sur WhatsApp"}, "t62": {"en": "Melomancy", "fr": "Mélomancie"}, "t63": {"en": "Hypnosis", "fr": "Hypnose"}, "t64": {"en": "Jewelry", "fr": "Bijoux"}, "t65": {"en": "Offerings", "fr": "Offrandes"}, "t66": {"en": "and", "fr": "et"}, "t67": {"en": "Living Symbols", "fr": "Symboles vivants"}, "t68": {"en": "Privacy notice", "fr": "Avis de confidentialité"}, "t69": {"en": "Made with ❤ and intuition", "fr": "Fait avec ❤ et intuition"}, "t70": {"en": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological, medical or legal care.", "fr": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique, médical ou juridique."}, "t71": {"en": "If you need professional support, in Mexico you can call the Línea de la Vida for free: 800 911 2000, 24 hours a day.", "fr": "Si tu as besoin d'un soutien professionnel, au Mexique tu peux appeler gratuitement la Línea de la Vida : 800 911 2000, 24 h/24."}, "t72": {"en": "Your name", "fr": "Ton prénom"}, "t73": {"en": "WhatsApp or phone (with country code)", "fr": "WhatsApp ou téléphone (avec indicatif)"}, "t74": {"en": "Email (optional)", "fr": "E-mail (facultatif)"}, "t75": {"en": "Sections", "fr": "Sections"}, "t76": {"en": "Contact", "fr": "Contact"}, "t77": {"en": "Message me on WhatsApp", "fr": "Écris-moi sur WhatsApp"}, "t78": {"en": "Store sections", "fr": "Sections de la boutique"}, "t79": {"en": "Express Reading", "fr": "Lecture Express"}, "t80": {"en": "Personal Reading (virtual)", "fr": "Lecture personnelle (en ligne)"}, "t81": {"en": "Your name", "fr": "Ton prénom"}, "t82": {"en": "WhatsApp or phone", "fr": "WhatsApp ou téléphone"}, "t83": {"en": "Email (optional)", "fr": "E-mail (facultatif)"}, "t84": {"en": "Annual VIP Membership", "fr": "Abonnement VIP annuel"}, "t87": {"en": "Designer Jewelry", "fr": "Bijoux de créateur"}, "t88": {"en": "Quick tarot course on Udemy", "fr": "Cours express de tarot sur Udemy"}, "t89": {"en": "Free resources", "fr": "Ressources gratuites"}, "t90": {"en": "Play Love Meditation", "fr": "Lire Méditation de l'amour"}, "t91": {"en": "Play Following the Sun meditation", "fr": "Lire la méditation En suivant le Soleil"}, "t92": {"en": "Listen to and read The Dream-Killer", "fr": "Écouter et lire Le Tueur de rêves"}, "t93": {"en": "Lava stone necklace with blue kyanite", "fr": "Collier en pierres volcaniques avec cyanite bleue"}, "t94": {"en": "Petrol-blue woven bracelet with red coral", "fr": "Bracelet tissé bleu pétrole avec corail rouge"}, "t95": {"en": "Red woven bracelet with kyanite", "fr": "Bracelet tissé rouge avec cyanite"}, "t96": {"en": "Black necklace with turquoise", "fr": "Collier noir avec turquoises"}, "t97": {"en": "Cover of The Dream-Killer: a faceless crowd and a golden thread", "fr": "Couverture du Tueur de rêves : une foule sans visage et un fil doré"}, "t98": {"en": "See Gitania's jewelry", "fr": "Voir les bijoux Gitania"}, "nv0": {"en": "Readings", "fr": "Lectures"}, "nv1": {"en": "Jewelry", "fr": "Bijoux"}, "nv2": {"en": "Melomancy", "fr": "Mélomancie"}, "nv3": {"en": "Offerings", "fr": "Offrandes"}, "nv4": {"en": "Blog", "fr": "Blog"}}, "js": {"tu nombre": {"en": "your name", "fr": "ton prénom"}, "WhatsApp o teléfono (10 dígitos)": {"en": "WhatsApp or phone (with country code)", "fr": "WhatsApp ou téléphone (avec indicatif)"}, "el correo": {"en": "the email", "fr": "l'e-mail"}, "Revisa:": {"en": "Please check:", "fr": "Vérifie :"}, "Abriendo Mercado Pago…": {"en": "Opening Mercado Pago…", "fr": "Ouverture de Mercado Pago…"}, "No se pudo abrir el pago. Intenta de nuevo o escríbeme por WhatsApp.": {"en": "The payment could not be opened. Try again or message me on WhatsApp.", "fr": "Impossible d'ouvrir le paiement. Réessaie ou écris-moi sur WhatsApp."}, "Contraseña incorrecta.": {"en": "Incorrect password.", "fr": "Mot de passe incorrect."}, "Datos inválidos.": {"en": "Invalid details.", "fr": "Données invalides."}, "Demasiados intentos desde tu conexión. Intenta más tarde o escríbeme por WhatsApp.": {"en": "Too many attempts from your connection. Try again later or message me on WhatsApp.", "fr": "Trop de tentatives depuis ta connexion. Réessaie plus tard ou écris-moi sur WhatsApp."}, "Demasiados intentos. Espera unos minutos.": {"en": "Too many attempts. Wait a few minutes.", "fr": "Trop de tentatives. Attends quelques minutes."}, "Ese WhatsApp no corresponde a esta lectura. Usa el número con el que hablas con Gitania.": {"en": "That WhatsApp number doesn't match this reading. Use the number you use to talk to Gitania.", "fr": "Ce WhatsApp ne correspond pas à cette lecture. Utilise le numéro avec lequel tu parles à Gitania."}, "Esta lectura ya tiene cuenta. Entra con tu WhatsApp o correo y tu contraseña.": {"en": "This reading already has an account. Log in with your WhatsApp or email and your password.", "fr": "Cette lecture a déjà un compte. Connecte-toi avec ton WhatsApp ou ton e-mail et ton mot de passe."}, "Lectura no encontrada.": {"en": "Reading not found.", "fr": "Lecture introuvable."}, "No se pudo crear el pago.": {"en": "The payment could not be created.", "fr": "Impossible de créer le paiement."}, "Recibimos varias respuestas desde tu conexión. Intenta más tarde.": {"en": "We received several answers from your connection. Try again later.", "fr": "Nous avons reçu plusieurs réponses depuis ta connexion. Réessaie plus tard."}, "WhatsApp/correo o contraseña incorrectos.": {"en": "Incorrect WhatsApp/email or password.", "fr": "WhatsApp/e-mail ou mot de passe incorrect."}}, "title": {"en": "Readings | Gitania · Express Reading, personal reading and VIP Membership", "fr": "Lectures | Gitania · Lecture Express, lecture personnelle et abonnement VIP"}, "desc": {"en": "Gitania's symbolic readings: Express Reading, virtual personal reading and VIP Membership. Choose your reading and request it right here.", "fr": "Les lectures symboliques de Gitania : Lecture Express, lecture personnelle en ligne et abonnement VIP. Choisis ta lecture et demande-la ici même."}};</script>
+  <script src="/assets/gitania-i18n.js?v=2"></script>
+<script>
+(function () {
+  var C = { es: "/assets/tienda/matasuenos-portada-fecha", en: "/assets/tienda/matasuenos-portada-fecha-en", fr: "/assets/tienda/matasuenos-portada-fecha-fr" };
+  function apply(l) {
+    var c = C[l] || C.es;
+    var w = document.getElementById("ms-tienda-webp"), i = document.getElementById("ms-tienda-img");
+    if (w) w.srcset = c + ".webp";
+    if (i) i.src = c + ".jpg";
+  }
+  document.addEventListener("gitania:lang", function (e) { apply(e.detail && e.detail.lang); });
+  apply((window.gitaniaLang && window.gitaniaLang()) || document.documentElement.lang);
+})();
+</script>
+  <script src="/assets/gitania-site.js?v=2" defer=""></script>
+<script>
 
-  <nav class="side-nav side-nav--right" aria-label="Contacto">
-    <a class="whatsapp-rail" href="https://wa.me/5215515245147" target="_blank" rel="noopener" data-i18n-aria-label="aria.whatsapp" aria-label="Escríbeme por WhatsApp">
-      <img src="assets/whatsapp-gitania.png" alt="" loading="lazy">
-    </a>
-  </nav>
-
-  <main>
-    <!-- ---------------- Lecturas Express ---------------- -->
-    <section class="page-section" id="lecturas" style="position: relative;">
-      <div class="section-inner" data-reveal>
-        <a class="portal-button" data-reveal-child href="lectura-express.html" aria-label="Lectura Express">
-          <span class="portal-ring"><img src="assets/portals/lecturas.webp" alt="" loading="lazy"></span>
-        </a>
-        <h1 class="section-eyebrow" data-reveal-child data-i18n="lecturas.eyebrow">Lecturas Express</h1>
-        <h2 class="section-title" data-reveal-child data-i18n="lecturas.title">Tres preguntas: un sí o un no, y su porqué</h2>
-        <p class="section-copy" data-reveal-child data-i18n="lecturas.copy">Una sola opción: tres preguntas por $444 MXN. A cada una te respondo con un sí o un no, y te explico el porqué. Es una lectura simbólica, breve y al momento: recibes la foto de tu tirada y la respuesta en audio.</p>
-        <p data-reveal-child style="margin:30px 0 0"><a class="gt-buy" href="lectura-express.html" data-i18n="lecturas.pay">Pedir mi Lectura Express · $444</a></p>
-        <p class="vip-login-help">
-          <a href="https://wa.me/5215515245147" target="_blank" rel="noopener" data-i18n="lecturas.cta">Escríbeme por WhatsApp</a>
-        </p>
-        <p class="vip-login-help service-note" data-i18n="lecturas.note">Es un espacio de acompañamiento y reflexión; no sustituye la atención psicológica ni médica.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span class="footer-address">Priv. Alejandrina 9, Hacienda Grande, Tequisquiapan, Qro., CP 76799, México © 2026</span>
-    Gitania® · <a href="lecturas.html" data-i18n="footer.tarot">Tarot</a>, <a href="melomancia.html" data-i18n="footer.melomancia">Melomancia</a>, <a href="hipnosis.html" data-i18n="footer.hipnosis">Hipnosis</a>, <a href="joyeria.html" data-i18n="footer.joyeria">Joyería</a> <span data-i18n="footer.and">y</span> <a href="simbolos-vivos.html" data-i18n="footer.simbolos">Símbolos vivos</a><br>
-    <span data-i18n="footer.made">Hecho con ❤ e intuición</span>
-    <span class="footer-disclaimer" data-i18n="footer.disclaimer">Gitania ofrece lecturas simbólicas de las cartas para la reflexión, la introspección y el autoconocimiento. No sustituye la atención psicológica ni médica.</span>
-      <br><span class="footer-social">Instagram: <a href="https://www.instagram.com/igitania/" target="_blank" rel="noopener me">@igitania</a> · Facebook: <a href="https://www.facebook.com/tarot.gitania.2025/" target="_blank" rel="noopener me">Tarot Gitania</a> · YouTube: <a href="https://www.youtube.com/@TarotGitania" target="_blank" rel="noopener me">Tarot Gitania</a></span>
-  </footer>
-
-  <script>
-    (function () {
-      "use strict";
-
-      var STRINGS = {
-        es: {
-          "nav.tienda": "Tienda",
-          "nav.blog": "Blog",
-          "nav.lecturas": "Lecturas Express",
-          "nav.melomancia": "Melomancia",
-          "nav.vip": "Sesiones VIP",
-          "aria.whatsapp": "Escríbeme por WhatsApp",
-          "lecturas.eyebrow": "Lecturas Express",
-          "lecturas.title": "Tres preguntas: un sí o un no, y su porqué",
-          "lecturas.copy": "Una sola opción: tres preguntas por $444 MXN. A cada una te respondo con un sí o un no, y te explico el porqué. Es una lectura simbólica, breve y al momento: recibes la foto de tu tirada y la respuesta en audio.",
-          "lecturas.cta": "Escríbeme por WhatsApp",
-          "lecturas.pay": "Pedir mi Lectura Express · $444",
-          "lecturas.note": "Es un espacio de acompañamiento y reflexión; no sustituye la atención psicológica ni médica.",
-          "footer.tarot": "Tarot",
-          "footer.melomancia": "Melomancia",
-          "footer.hipnosis": "Hipnosis",
-          "footer.joyeria": "Joyería",
-          "footer.and": "y",
-          "footer.simbolos": "Símbolos vivos",
-          "footer.made": "Hecho con ❤ e intuición",
-          "footer.disclaimer": "Gitania ofrece lecturas simbólicas de las cartas para la reflexión, la introspección y el autoconocimiento. No sustituye la atención psicológica ni médica."
-        },
-        en: {
-          "nav.tienda": "Store",
-          "nav.blog": "Blog",
-          "nav.lecturas": "Quick Readings",
-          "nav.melomancia": "Melomancy",
-          "nav.vip": "VIP Sessions",
-          "aria.whatsapp": "Message me on WhatsApp",
-          "lecturas.eyebrow": "Quick Readings",
-          "lecturas.title": "Three questions: a yes or a no, and why",
-          "lecturas.copy": "One option: three questions for $444 MXN. To each one I'll answer with a yes or a no, and explain why. A brief, symbolic reading on the spot: you receive a photo of your spread and the answer as an audio message.",
-          "lecturas.cta": "Message me on WhatsApp",
-          "lecturas.pay": "Get my Express Reading · $444 MXN",
-          "lecturas.note": "This is a space for accompaniment and reflection; it does not replace psychological or medical care.",
-          "footer.tarot": "Tarot",
-          "footer.melomancia": "Melomancy",
-          "footer.hipnosis": "Hypnosis",
-          "footer.joyeria": "Jewelry",
-          "footer.and": "and",
-          "footer.simbolos": "Living Symbols",
-          "footer.made": "Made with ❤ and intuition",
-          "footer.disclaimer": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological or medical care."
-        },
-        fr: {
-          "nav.tienda": "Boutique",
-          "nav.blog": "Blog",
-          "nav.lecturas": "Lectures Express",
-          "nav.melomancia": "Mélomancie",
-          "nav.vip": "Séances VIP",
-          "aria.whatsapp": "Écris-moi sur WhatsApp",
-          "lecturas.eyebrow": "Lectures Express",
-          "lecturas.title": "Trois questions : un oui ou un non, et pourquoi",
-          "lecturas.copy": "Une seule option : trois questions pour 444 MXN. À chacune, je te réponds par un oui ou un non, en t'expliquant pourquoi. Une lecture symbolique, brève et immédiate : tu reçois la photo de ton tirage et la réponse en audio.",
-          "lecturas.cta": "Écris-moi sur WhatsApp",
-          "lecturas.pay": "Demander ma Lecture Express · 444 MXN",
-          "lecturas.note": "C'est un espace d'accompagnement et de réflexion ; il ne remplace pas un suivi psychologique ou médical.",
-          "footer.tarot": "Tarot",
-          "footer.melomancia": "Mélomancie",
-          "footer.hipnosis": "Hypnose",
-          "footer.joyeria": "Bijouterie",
-          "footer.and": "et",
-          "footer.simbolos": "Symboles vivants",
-          "footer.made": "Fait avec ❤ et intuition",
-          "footer.disclaimer": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique ou médical."
-        }
-      };
-
-      var LANGS = ["es", "en", "fr"];
-      var LANG_LABEL = { es: "ES", en: "EN", fr: "FR" };
-
-      var lang = (function () {
-        try {
-          var saved = localStorage.getItem("gitania_lang");
-          if (LANGS.indexOf(saved) > -1) return saved;
-        } catch (e) {}
-        var nav = (navigator.language || "es").slice(0, 2);
-        return LANGS.indexOf(nav) > -1 ? nav : "es";
-      })();
-
-      function t(key) {
-        return (STRINGS[lang] && STRINGS[lang][key]) || (STRINGS.es[key]) || key;
-      }
-    // Títulos, aria-label y alt sin clave propia: se traducen por su texto en español.
-    var GT_X = {"en": {"Gitania | Tarot simbólico, Melomancia y blog del tarot": "Gitania | Symbolic tarot, Melomancy and tarot blog", "Lecturas Express | Gitania": "Express Readings | Gitania", "Lecturas Express de tarot | Gitania": "Tarot Express Readings | Gitania", "Melomancia | Gitania": "Melomancy | Gitania", "Hipnosis | Gitania": "Hypnosis | Gitania", "Joyería | Gitania": "Jewelry | Gitania", "Símbolos vivos | Gitania": "Living Symbols | Gitania", "Sesiones VIP | Gitania": "VIP Sessions | Gitania", "Blog de tarot: historia, símbolos y mitos | Gitania": "Tarot blog: history, symbols and myths | Gitania", "Escríbeme por WhatsApp": "Message me on WhatsApp", "Mientras tanto, escríbeme por WhatsApp": "In the meantime, message me on WhatsApp", "Sesiones VIP": "VIP Sessions", "Joyería": "Jewelry", "Lectura Express": "Express Reading", "Lecturas Express": "Express Readings", "Hipnosis": "Hypnosis", "Símbolos vivos": "Living symbols", "Melomancia": "Melomancy", "Tienda": "Store", "Entradas del blog": "Blog posts", "Secciones": "Sections", "Idioma": "Language", "Inicio": "Home", "Carta ilustrada El Mago": "Illustrated card: The Magician", "Carta ilustrada La Estratega": "Illustrated card: The Strategist", "Carta ilustrada El Inicio": "Illustrated card: The Beginning"}, "fr": {"Gitania | Tarot simbólico, Melomancia y blog del tarot": "Gitania | Tarot symbolique, Mélomancie et blog du tarot", "Lecturas Express | Gitania": "Lectures Express | Gitania", "Lecturas Express de tarot | Gitania": "Lectures Express de tarot | Gitania", "Melomancia | Gitania": "Mélomancie | Gitania", "Hipnosis | Gitania": "Hypnose | Gitania", "Joyería | Gitania": "Bijoux | Gitania", "Símbolos vivos | Gitania": "Symboles vivants | Gitania", "Sesiones VIP | Gitania": "Séances VIP | Gitania", "Blog de tarot: historia, símbolos y mitos | Gitania": "Blog du tarot : histoire, symboles et mythes | Gitania", "Escríbeme por WhatsApp": "Écris-moi sur WhatsApp", "Mientras tanto, escríbeme por WhatsApp": "En attendant, écris-moi sur WhatsApp", "Sesiones VIP": "Séances VIP", "Joyería": "Bijoux", "Lectura Express": "Lecture Express", "Lecturas Express": "Lectures Express", "Hipnosis": "Hypnose", "Símbolos vivos": "Symboles vivants", "Melomancia": "Mélomancie", "Tienda": "Boutique", "Entradas del blog": "Articles du blog", "Secciones": "Sections", "Idioma": "Langue", "Inicio": "Accueil", "Carta ilustrada El Mago": "Carte illustrée : Le Magicien", "Carta ilustrada La Estratega": "Carte illustrée : La Stratège", "Carta ilustrada El Inicio": "Carte illustrée : Le Commencement"}};
-    function gtExtra() {
-      var d = GT_X[lang] || {};
-      if (document._esTitle === undefined) document._esTitle = document.title;
-      document.title = (lang !== "es" && d[document._esTitle]) || document._esTitle;
-      ["aria-label", "alt"].forEach(function (a) {
-        document.querySelectorAll("[" + a + "]").forEach(function (el) {
-          if (el.hasAttribute("data-i18n-aria-label") || el.hasAttribute("data-i18n-aria") || el.hasAttribute("data-i18n-alt")) return;
-          var k = "_es_" + a; if (el[k] === undefined) el[k] = el.getAttribute(a);
-          el.setAttribute(a, (lang !== "es" && d[el[k]]) || el[k]);
-        });
-      });
-    }
-
-
-      function applyI18n() {
-        document.documentElement.lang = lang; gtExtra();
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          el.innerHTML = t(el.getAttribute("data-i18n"));
-        });
-        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
-          el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
-        });
-        document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
-          el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria-label")));
-        });
-        buildLangbar();
-      }
-
-      function buildLangbar() {
-        var container = document.getElementById("langbar");
-        if (!container) return;
-        container.innerHTML = "";
-        LANGS.forEach(function (l) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "langbtn" + (l === lang ? " active" : "");
-          b.textContent = LANG_LABEL[l];
-          b.addEventListener("click", function () {
-            lang = l;
-            try {
-              localStorage.setItem("gitania_lang", l);
-            } catch (e) {}
-            applyI18n();
-          });
-          container.appendChild(b);
-        });
-      }
-
-      applyI18n();
-    })();
-
-    // ---- scroll-spy del menú lateral ----
-    const railLinks = Array.from(document.querySelectorAll(".side-nav--left a"));
-    const spySections = ["blog", "lecturas", "melomancia", "vip"]
-      .map(function (id) { return document.getElementById(id); })
-      .filter(Boolean);
-
-    if ("IntersectionObserver" in window && spySections.length) {
-      const spy = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            railLinks.forEach(function (link) {
-              link.classList.toggle("is-active", link.dataset.section === entry.target.id);
-            });
-          });
-        },
-        { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
-      );
-      spySections.forEach(function (section) { spy.observe(section); });
-    }
-
-
-    // ---- oculta el rail lateral mientras el hero está a la vista ----
-    const leftRail = document.querySelector(".side-nav--left");
-    const heroSection = document.getElementById("inicio");
-    if (leftRail && heroSection) {
-      if ("IntersectionObserver" in window) {
-        const heroObserver = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              leftRail.classList.toggle("is-visible", !entry.isIntersecting);
-            });
-          },
-          { threshold: 0, rootMargin: "-40% 0px -40% 0px" }
-        );
-        heroObserver.observe(heroSection);
-      } else {
-        leftRail.classList.add("is-visible");
-      }
-    }
-
-    // ---- chispitas mágicas: un pequeño estallido de luz cada vez que ----
-    // ---- una sección aparece al hacer scroll.                       ----
-    function spawnMagicBurst(x, y) {
-      const count = 8;
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement("span");
-        spark.className = "magic-spark" + (Math.random() < 0.35 ? " is-red" : "");
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.6 - 0.3);
-        const distance = 34 + Math.random() * 46;
-        const mx = Math.cos(angle) * distance;
-        const my = Math.sin(angle) * distance;
-
-        spark.style.left = x + "px";
-        spark.style.top = y + "px";
-        spark.style.setProperty("--mx", mx.toFixed(1) + "px");
-        spark.style.setProperty("--my", my.toFixed(1) + "px");
-        spark.style.setProperty("--ms", (0.6 + Math.random() * 0.8).toFixed(2));
-        spark.style.animationDelay = (Math.random() * 120).toFixed(0) + "ms";
-
-        document.body.appendChild(spark);
-        spark.addEventListener("animationend", function () {
-          spark.remove();
-        });
-        // Respaldo por si el navegador no dispara animationend (pestaña en segundo plano, etc.)
-        window.setTimeout(function () {
-          if (spark.isConnected) spark.remove();
-        }, 1600);
-      }
-    }
-
-    // ---- supernova: estallido grande cuando el círculo de un servicio aparece ----
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // ---- shadow-pop (animista.net) cuando el círculo de un servicio aparece ----
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      const popEls = Array.from(document.querySelectorAll(".portal-button"));
-      const popObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              popObserver.unobserve(entry.target);
-              entry.target.classList.add("do-pop");
-            }
-          });
-        },
-        { threshold: 0.5 }
-      );
-      popEls.forEach(function (el) { popObserver.observe(el); });
-    } else {
-      document.querySelectorAll(".portal-button").forEach(function (el) { el.classList.add("do-pop"); });
-    }
-
-    // ---- scroll reveal de cada sección ----
-    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-    const magicBurstSelector = ".section-inner, .oracle-inner";
-
-    if (reduceMotion) {
-      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-    } else if ("IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-
-              if (entry.target.matches(magicBurstSelector)) {
-                const rect = entry.target.getBoundingClientRect();
-                spawnMagicBurst(rect.left + rect.width / 2, rect.top + 24);
-              }
-            }
-          });
-        },
-        { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
-      );
-      revealEls.forEach(function (el) { revealObserver.observe(el); });
-    } else {
-      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-    }
-
-    // ---- el parpadeo de Gitania avanza con el scroll, no solo. ----
-    (function () {
-      const blinkImg = document.getElementById("gitaniaBlinkImg");
-      if (!blinkImg) return;
-      // Capas apiladas: el cuadro 0 nunca cambia de src (en iOS, el rebote del scroll arriba daba
-      // scrollY negativo -> cuadro -1 -> src "undefined" -> imagen rota). Ahora solo se cambia la opacidad.
-      const FRAME_COUNT = 8;
-      const CYCLE_PX = 500; // cuántos px de scroll = un parpadeo completo
-      const holder = blinkImg.parentNode;
-      const cs = window.getComputedStyle(blinkImg);
-      if (window.getComputedStyle(holder).position === "static") holder.style.position = "relative";
-      if (cs.filter && cs.filter !== "none") { holder.style.filter = cs.filter; blinkImg.style.filter = "none"; }
-      const base = blinkImg.getAttribute("src").replace(/frame-\d+\.webp.*$/, "");
-      const layers = [blinkImg];
-      for (let i = 1; i < FRAME_COUNT; i++) {
-        const im = new Image();
-        im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
-        im.className = blinkImg.className;
-        im.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;filter:none;opacity:0;pointer-events:none;";
-        im.onerror = function () { im.remove(); layers[i] = null; };
-        im.src = base + "frame-" + i + ".webp";
-        holder.appendChild(im);
-        layers.push(im);
-      }
-      let current = 0;
-      let ticking = false;
-      function updateBlinkFrame() {
-        ticking = false;
-        const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
-        let f = Math.floor(((y % CYCLE_PX) / CYCLE_PX) * FRAME_COUNT) % FRAME_COUNT;
-        if (!(f > 0 && layers[f] && layers[f].complete && layers[f].naturalWidth)) f = 0;
-        if (f === current) return;
-        if (current > 0 && layers[current]) layers[current].style.opacity = "0";
-        if (f > 0) layers[f].style.opacity = "1";
-        current = f;
-      }
-      window.addEventListener(
-        "scroll",
-        function () {
-          if (ticking) return;
-          ticking = true;
-          window.requestAnimationFrame(updateBlinkFrame);
-        },
-        { passive: true }
-      );
-      updateBlinkFrame();
-    })();
-
-
-    // ---- GSAP: los círculos reaccionan al cursor (tilt 3D) y giran con el scroll ----
-    if (window.gsap && !reduceMotion) {
-      if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-
-      document.querySelectorAll(".portal-button").forEach(function (btn) {
-        const ring = btn.querySelector(".portal-ring");
-        if (!ring) return;
-
-        // tilt 3D siguiendo el cursor, como una tarjeta flotante
-        btn.addEventListener("mousemove", function (e) {
-          const rect = btn.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          gsap.to(ring, {
-            rotateY: px * 22,
-            rotateX: py * -22,
-            duration: 0.4,
-            ease: "power2.out",
-          });
-        });
-
-        btn.addEventListener("mouseleave", function () {
-          gsap.to(ring, { rotateY: 0, rotateX: 0, duration: 0.6, ease: "power3.out" });
-        });
-
-        // giro sutil ligado al scroll: entra girado, se endereza al centrar la sección
-        if (window.ScrollTrigger) {
-          gsap.fromTo(
-            ring,
-            { rotateZ: -14 },
-            {
-              rotateZ: 14,
-              ease: "none",
-              scrollTrigger: {
-                trigger: btn,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.6,
-              },
-            }
-          );
-        }
-      });
-    }
-  
-    /* ---------------- Cursor: esfera blanca chispeante con estela ---------------- */
-    (function () {
-      if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
-
-      const orb = document.createElement("div");
-      orb.className = "cursor-orb";
-      document.body.appendChild(orb);
-
-      let targetX = window.innerWidth / 2;
-      let targetY = window.innerHeight / 2;
-      let orbX = targetX;
-      let orbY = targetY;
-      let started = false;
-      let lastTrail = 0;
-      const TRAIL_INTERVAL = 22;
-
-      function spawnTrailDot(x, y) {
-        const el = document.createElement("span");
-        el.className = "stardust-sparkle";
-        const size = 3 + Math.random() * 3;
-        el.style.width = size + "px";
-        el.style.height = size + "px";
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        document.body.appendChild(el);
-
-        el.animate(
-          [
-            { transform: "translate(-50%, -50%) scale(1)", opacity: 0.9 },
-            { transform: "translate(-50%, -50%) scale(0.2)", opacity: 0 },
-          ],
-          { duration: 420, easing: "ease-out" }
-        ).onfinish = () => el.remove();
-      }
-
-      function tick() {
-        orbX += (targetX - orbX) * 0.22;
-        orbY += (targetY - orbY) * 0.22;
-        orb.style.transform = "translate(" + orbX + "px, " + orbY + "px) translate(-50%, -50%)";
-        if (started) orb.style.opacity = "1";
-
-        const now = performance.now();
-        if (started && now - lastTrail > TRAIL_INTERVAL) {
-          lastTrail = now;
-          spawnTrailDot(orbX, orbY);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          targetX = e.clientX;
-          targetY = e.clientY;
-          if (!started) {
-            started = true;
-            orbX = targetX;
-            orbY = targetY;
-            document.body.classList.add("cursor-ready");
-          }
-        },
-        { passive: true }
-      );
-
-      requestAnimationFrame(tick);
-    })();
-
+(function(){
+  "use strict";
+  var API = "https://gitania-pagos.netlify.app/api/crear-pago";
+  document.querySelectorAll(".yt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label") || "Video";
+      b.innerHTML = ""; b.appendChild(f); b.style.cursor = "default";
+    }, { once: true });
+  });
+  document.querySelectorAll("[data-abrir]").forEach(function(b){
+    b.addEventListener("click", function(){ var f = document.getElementById(b.getAttribute("data-abrir")); f.hidden = false; b.hidden = true; f.elements.nombre.focus(); });
+  });
+  document.querySelectorAll("form.form-pago").forEach(function(f){
+    var err = f.querySelector(".vip-login-error"), btn = f.querySelector("button[type=submit]"), label = "";
+    f.addEventListener("input", function(e){ if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid"); err.textContent = ""; err.hidden = true; });
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var d = { tipo: f.getAttribute("data-tipo"), nombre: f.elements.nombre.value.trim(), telefono: f.elements.telefono.value.trim(), correo: f.elements.correo.value.trim() };
+      var bad = [];
+      if (d.nombre.length < 2){ bad.push(T("tu nombre")); f.elements.nombre.setAttribute("aria-invalid", "true"); }
+      if (d.telefono.replace(/\D/g, "").length < 10){ bad.push(T("WhatsApp o teléfono (10 dígitos)")); f.elements.telefono.setAttribute("aria-invalid", "true"); }
+      if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)){ bad.push(T("el correo")); f.elements.correo.setAttribute("aria-invalid", "true"); }
+      if (bad.length){ err.textContent = T("Revisa:") + " " + bad.join(", ") + "."; err.hidden = false; return; }
+      label = btn.innerHTML; btn.disabled = true; btn.textContent = T("Abriendo Mercado Pago…");
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+        .then(function(r){ return r.json().then(function(x){ if (!r.ok || !x.init_point) throw new Error(T(x.error || "No se pudo abrir el pago.")); return x; }); })
+        .then(function(x){ window.location.href = x.init_point; })
+        .catch(function(x){ btn.disabled = false; btn.innerHTML = label; err.hidden = false; err.textContent = (x && x.message && x.message !== "Failed to fetch") ? x.message : T("No se pudo abrir el pago. Intenta de nuevo o escríbeme por WhatsApp."); });
+    });
+  });
+  var q = new URLSearchParams(location.search);
+  if (q.get("producto") === "lectura-personal"){
+    var st = q.get("pago"), id = st === "ok" ? "bOk" : st === "proceso" ? "bProceso" : st === "error" ? "bError" : "";
+    if (id) document.getElementById(id).hidden = false;
+  }
+})();
   </script>
 <script src="/assets/gitania-moneda.js?v=4" defer></script>
 </body>
