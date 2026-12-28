@@ -936,3 +936,43 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
  #configura .cfg-preview > .fine{order:7}
  #configura .step{margin-top:4px}
 }
+
+/* ================= 27 dic 2026 (noche): joyería en celular, canastita opaca, botones dorados y vista previa compacta ================= */
+.lam-stick{display:contents}
+@media (max-width:1100px){
+ /* 1. la hoja de la canastita es azul marino opaco: no se transparenta la página */
+ .basket.open .bk-body,.basket.open{background:#001a45;background-image:none}
+ /* 2. botones dorados con la letra limpia del botón Estándar */
+ html body .basket.open .bk-foot .btn,
+ html body .basket .bk-bar-go{
+  background:linear-gradient(180deg,#f1d27f,#d9ac3a);color:#1a1608;
+  border:1px solid #e3bb52;border-radius:999px;outline:0;
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.7);
+  font-family:"Karla",-apple-system,"Segoe UI",sans-serif;font-weight:700;letter-spacing:.01em}
+ html body .basket.open .bk-foot .btn{font-size:16px}
+ html body .basket.open .bk-foot .btn:hover,html body .basket.open .bk-foot .btn:active,
+ html body .basket .bk-bar-go:hover{background:linear-gradient(180deg,#f6dc95,#e1b648);border-color:#e3bb52}
+ html body .basket.open .bk-foot .btn:focus-visible,html body .basket .bk-bar-go:focus-visible{outline:2px solid #fff7e8;outline-offset:3px}
+ html body .basket .bk-bar-go{padding:10px 20px;font-size:15px}
+ /* 3. el total solo aparece una vez, en el pie */
+ .basket.open .bk-head .bk-total{display:none}
+ .basket.open .bk-head{align-items:center}
+ .basket.open .bk-head .bk-close{align-self:center}
+ /* 5. WhatsApp por encima de la barra de la canastita */
+ .wa-float{bottom:calc(78px + env(safe-area-inset-bottom));right:16px}
+}
+@media (max-width:860px){
+ /* encabezado opaco: las opciones ya no se ven pasar por detrás de GITANIA y las banderas */
+ html.g3d .top,html .top{background:#051125;background-image:none}
+ /* 4. vista previa compacta, cerca de un cuarto de la pantalla; fondo opaco detrás */
+ #configura .lam-stick{order:0;display:block;position:sticky;top:calc(63px + env(safe-area-inset-top));z-index:6;align-self:stretch;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  padding:8px calc(50vw - 50%) 10px;
+  background:transparent}
+ #configura .lam-stick.is-stuck{background:#022254}
+ #configura .lam-paper{position:relative;top:auto;padding:6px 6px 6px 20px}
+ #configura .lam-ficha{padding:4px 6px 4px 10px}
+ #configura .lam-ficha .lf-t{margin:0 0 2px}
+ #configura .lam-ficha .lf-row{padding:1px 0}
+ #configura .lam-ficha .lf-v{font-size:14.5px}
+}

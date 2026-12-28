@@ -563,7 +563,7 @@ function bindCart() {
  if (window.GitaniaEnvios) window.GitaniaEnvios.onChange(function () { renderCart(false); });
  document.addEventListener("gitania:moneda", function () { renderCart(false); });
  $("bkList").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (!b) return; cart = cart.filter(function (p) { return p.uid !== b.dataset.rm; }); save(); renderCart(true); renderGrid(); });
- $("bkPay").addEventListener("click", function () { if (!cart.length) return; var f = $("envio"); f.hidden = false; var first = f.querySelector("input:not([value])"); setTimeout(function () { (f.elements.nombre.value ? f.elements.telefono : f.elements.nombre).focus({ preventScroll: false }); }, 60); });
+ $("bkPay").addEventListener("click", function () { if (!cart.length) return; var f = $("envio"); f.hidden = false; var fo = document.querySelector(".bk-foot"); if (fo) fo.classList.add("form-abierto"); var first = f.querySelector("input:not([value])"); setTimeout(function () { (f.elements.nombre.value ? f.elements.telefono : f.elements.nombre).focus({ preventScroll: false }); }, 60); });
  $("bkBar").addEventListener("click", function () { $("basket").classList.add("open"); $("bkBar").setAttribute("aria-expanded", "true"); });
  $("bkClose").addEventListener("click", function () { $("basket").classList.remove("open"); $("bkBar").setAttribute("aria-expanded", "false"); });
  var f = $("envio"), err = $("envErr"), busy = false;
@@ -609,4 +609,15 @@ function sky() {
 function renderAll() { renderStatic(); document.querySelector('[data-s="hero.cta2"]').textContent = tr('hero.cta2') + ' · ' + J.length; renderCfg(); renderFilters(); renderGrid(); renderCart(false); }
 document.addEventListener("gitania:lang", function () { renderAll(); });
 sky(); bindCfg(); bindCat(); bindCart(); renderAll(); setTimeout(lamPreload, 1200);
+})();
+
+/* celular: el fondo opaco detrás de la vista previa solo aparece cuando queda fija bajo el encabezado */
+(function () {
+ var st = document.querySelector("#configura .lam-stick"); if (!st) return;
+ var tick = false;
+ function upd() { tick = false; if (getComputedStyle(st).display === "contents") { st.classList.remove("is-stuck"); return; }
+  var top = parseFloat(getComputedStyle(st).top) || 0;
+  st.classList.toggle("is-stuck", st.getBoundingClientRect().top <= top + 0.5); }
+ function pedir() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
+ addEventListener("scroll", pedir, { passive: true }); addEventListener("resize", pedir); upd();
 })();
