@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081830">
 <title>El Matasueños | Cuento de Tania Alemán Esquivel para Gitania</title>
-<meta name="description" content="El Matasueños, cuento de poesía-ficción de Tania Alemán Esquivel para Gitania. Escúchalo narrado en español y léelo en español o en inglés.">
+<meta name="description" content="El Matasueños, cuento de poesía-ficción de Tania Alemán Esquivel para Gitania. Escúchalo narrado y léelo en español, inglés o francés.">
 <link rel="canonical" href="https://gitania.gold/el-matasuenos.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -30,20 +30,62 @@
 .ms-cover { display: block; width: min(72%, 300px); margin: 36px auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(236, 200, 115, 0.45), 0 24px 60px rgba(0, 0, 0, 0.45); }
 .ms-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .ms-author { margin: 30px auto 0; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); }
-.ms-audio { max-width: 520px; margin: 44px auto 0; padding: 30px 26px 28px; border: 1px solid rgba(236, 200, 115, 0.35); border-radius: 22px; background: rgba(8, 24, 48, 0.55); }
-.ms-audio h2 { margin: 0 0 8px; font-size: 20px; font-weight: 500; color: var(--ink); }
-.ms-audio p { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
-.ms-audio audio { display: block; width: 100%; }
-.ms-audio .ms-dl { display: inline-block; margin-top: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bright); text-decoration: none; border-bottom: 1px solid rgba(236, 200, 115, 0.5); padding-bottom: 2px; }
+.ms-audio { max-width: 560px; margin: 52px auto 0; padding: 38px 30px 34px; border: 1px solid rgba(236, 200, 115, 0.35); border-radius: 26px; background: rgba(8, 24, 48, 0.55); }
+.ms-audio h2 { margin: 0 0 10px; font-size: 20px; font-weight: 500; color: var(--ink); }
+.ms-audio > p { margin: 0 0 30px; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+.ms-audio .ms-dl { display: inline-block; margin-top: 30px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bright); text-decoration: none; border-bottom: 1px solid rgba(236, 200, 115, 0.5); padding-bottom: 2px; }
+/* Reproductor de audiolibro */
+.gp { padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(160deg, #0b214a 0%, #081830 70%); border: 1px solid rgba(236, 200, 115, 0.28); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); color: #f5efe2; }
+.gp audio { display: none; }
+.gp-head { display: flex; align-items: center; gap: 18px; text-align: left; }
+.gp-thumb { flex: 0 0 auto; width: 64px; height: 85px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(236, 200, 115, 0.45); }
+.gp-meta { min-width: 0; }
+.gp-kicker { margin: 0 0 6px; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #ecc873; }
+.gp-title { margin: 0 0 6px; font-size: 20px; line-height: 1.25; font-weight: 500; color: #f5efe2; }
+.gp-by { margin: 0; font-size: 13px; line-height: 1.5; color: #a79d8c; }
+.gp-bar { display: flex; align-items: center; gap: 12px; margin: 28px 0 0; }
+.gp-time { flex: 0 0 auto; min-width: 44px; font-size: 12.5px; font-variant-numeric: tabular-nums; color: #f5efe2; opacity: 0.85; }
+.gp-time.gp-rem { text-align: right; }
+.gp-seek { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 28px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+.gp-seek::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: linear-gradient(to right, #ecc873 0 var(--p), rgba(245, 239, 226, 0.18) var(--p) 100%); }
+.gp-seek::-moz-range-track { height: 5px; border-radius: 999px; background: rgba(245, 239, 226, 0.18); }
+.gp-seek::-moz-range-progress { height: 5px; border-radius: 999px; background: #ecc873; }
+.gp-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -6.5px; border-radius: 50%; background: #f5efe2; border: 2px solid #d4a017; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+.gp-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #f5efe2; border: 2px solid #d4a017; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+.gp-seek:focus-visible { outline: 2px solid #ecc873; outline-offset: 4px; border-radius: 999px; }
+.gp-controls { display: flex; align-items: center; justify-content: center; gap: 26px; margin: 24px 0 0; }
+.gp-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: #ecc873; cursor: pointer; border-radius: 50%; transition: transform 160ms ease, color 160ms ease; }
+.gp-btn:hover { color: #f5efe2; }
+.gp-btn:active { transform: scale(0.94); }
+.gp-btn:focus-visible, .gp-speed:focus-visible { outline: 2px solid #ecc873; outline-offset: 3px; }
+.gp-skip { position: relative; width: 52px; height: 52px; }
+.gp-skip svg { width: 40px; height: 40px; }
+.gp-skip span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0; color: inherit; pointer-events: none; }
+.gp-play { width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d68c 0%, #d4a017 60%, #a87a0e 100%); color: #081830; box-shadow: 0 10px 28px rgba(212, 160, 23, 0.35), inset 0 0 0 1px rgba(255, 247, 232, 0.35); }
+.gp-play:hover { color: #081830; transform: scale(1.03); }
+.gp-play svg { width: 34px; height: 34px; fill: currentColor; }
+.gp-play .gp-ico-pause, .gp-play.is-playing .gp-ico-play { display: none; }
+.gp-play.is-playing .gp-ico-pause { display: block; }
+.gp-foot { display: flex; justify-content: center; margin: 22px 0 0; }
+.gp-speed { min-width: 64px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(236, 200, 115, 0.5); background: transparent; color: #ecc873; font: inherit; font-size: 13px; letter-spacing: 0.06em; cursor: pointer; }
+.gp-speed:hover { background: rgba(236, 200, 115, 0.1); }
+@media (max-width: 480px) {
+  .ms-audio { padding: 30px 16px 28px; margin-top: 44px; }
+  .gp { padding: 22px 16px 20px; }
+  .gp-controls { gap: 20px; }
+  .gp-bar { gap: 8px; }
+  .gp-thumb { width: 56px; height: 75px; }
+  .gp-title { font-size: 18px; }
+}
 .ms-story { max-width: 62ch; margin: 72px auto 0; text-align: left; }
 .ms-story h2 { margin: 0 0 36px; text-align: center; font-size: clamp(24px, 4vw, 32px); font-weight: 500; color: var(--ink); }
 .ms-story p { margin: 0 0 1.7em; font-size: 17px; line-height: 1.95; color: var(--ink); }
-.ms-lang-es p, .ms-lang-en p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
-.ms-note { max-width: 52ch; margin: 0 auto 40px; text-align: center; font-size: 14.5px; line-height: 1.8; color: var(--gold-bright); }
+.ms-lang-es p, .ms-lang-en p, .ms-lang-fr p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 .ms-back { margin: 64px auto 10px; text-align: center; }
-html[lang="en"] .ms-lang-es, html[lang="fr"] .ms-lang-en, html:not([lang="en"]) .ms-lang-en { display: none; }
+.ms-lang-en, .ms-lang-fr { display: none; }
+html[lang="en"] .ms-lang-es, html[lang="fr"] .ms-lang-es { display: none; }
 html[lang="en"] .ms-lang-en { display: block; }
-html:not([lang="fr"]) .ms-fr-note { display: none; }
+html[lang="fr"] .ms-lang-fr { display: block; }
 </style>
 </head>
 <body>
@@ -105,15 +147,34 @@ html:not([lang="fr"]) .ms-fr-note { display: none; }
 <p class="section-eyebrow" data-reveal-child="" data-t="m1">Cuento de poesía-ficción</p>
 <h1 class="section-title" data-reveal-child="" data-t="m2">El Matasueños</h1>
 <p class="ms-author" data-reveal-child="" data-t="m3">Tania Alemán Esquivel para Gitania</p>
-<div class="ms-cover" data-reveal-child=""><picture><source srcset="/assets/tienda/matasuenos-portada.webp" type="image/webp"><img src="/assets/tienda/matasuenos-portada.jpg" alt="Portada de El Matasueños: una multitud sin rostro y un hilo dorado" width="864" height="1152" data-t-alt="m4"></picture></div>
+<div class="ms-cover" data-reveal-child=""><picture><source id="ms-cover-webp" srcset="/assets/tienda/matasuenos-portada.webp" type="image/webp"><img id="ms-cover-img" src="/assets/tienda/matasuenos-portada.jpg" alt="Portada de El Matasueños: una multitud sin rostro y un hilo dorado" width="864" height="1152" data-t-alt="m4"></picture></div>
 <div class="ms-audio" data-reveal-child="">
 <h2 data-t="m5">Escucha el cuento</h2>
-<p data-t="m6">Narrado en español por su autora. Duración: 6 minutos 55 segundos.</p>
-<audio controls preload="metadata" playsinline src="/assets/tienda/el-matasuenos.m4a">
-<source src="/assets/tienda/el-matasuenos.m4a" type="audio/mp4">
-<a href="/assets/tienda/el-matasuenos.m4a" data-t="m7">Descargar el audio</a>
-</audio>
-<a class="ms-dl" href="/assets/tienda/el-matasuenos.m4a" download="El-Matasuenos.m4a" data-t="m7">Descargar el audio</a>
+<p data-t="m6">Narrado en español por su autora. Duración: 6 minutos 34 segundos.</p>
+<div class="gp" id="gp">
+<audio id="gp-audio" preload="metadata" playsinline src="/assets/tienda/el-matasuenos-narrado-es.m4a"></audio>
+<div class="gp-head">
+<img class="gp-thumb" id="gp-thumb" src="/assets/tienda/matasuenos-portada.webp" alt="" width="64" height="85">
+<div class="gp-meta">
+<p class="gp-kicker" id="gp-kicker">Audiolibro</p>
+<p class="gp-title" id="gp-title">El Matasueños</p>
+<p class="gp-by" id="gp-by">Tania Alemán Esquivel para Gitania</p>
+</div>
+</div>
+<div class="gp-bar">
+<span class="gp-time" id="gp-elapsed" aria-hidden="true">0:00</span>
+<input class="gp-seek" id="gp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Progreso del audio">
+<span class="gp-time gp-rem" id="gp-remain" aria-hidden="true">-6:34</span>
+</div>
+<div class="gp-controls">
+<button class="gp-btn gp-skip" id="gp-back" type="button" aria-label="Retroceder 15 segundos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 15a15 15 0 1 1-3.6 9.8"/><path d="M13 7v8h8"/></svg><span>15</span></button>
+<button class="gp-btn gp-play" id="gp-play" type="button" aria-label="Reproducir"><svg class="gp-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg><svg class="gp-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg></button>
+<button class="gp-btn gp-skip" id="gp-fwd" type="button" aria-label="Avanzar 15 segundos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 15a15 15 0 1 0 3.6 9.8"/><path d="M35 7v8h-8"/></svg><span>15</span></button>
+</div>
+<div class="gp-foot"><button class="gp-speed" id="gp-speed" type="button" aria-label="Velocidad de reproducción: 1x">1x</button></div>
+</div>
+
+<a class="ms-dl" id="ms-dl" href="/assets/tienda/el-matasuenos-narrado-es.m4a" download="El-Matasuenos.m4a" data-t="m7">Descargar el audio</a>
 </div>
 </div>
 </section>
@@ -121,7 +182,6 @@ html:not([lang="fr"]) .ms-fr-note { display: none; }
 <div class="section-inner">
 <article class="ms-story">
 <h2 data-t="m8">Lee el cuento</h2>
-<p class="ms-note ms-fr-note" lang="fr">Ce conte est disponible en espagnol et en anglais. Tu peux le lire ci-dessous en espagnol, ou choisir l'anglais avec le drapeau EN en haut de la page.</p>
 <div class="ms-lang-es" lang="es">
 <p>Había una vez un matasueños que, como todos los pensamientos sin cuerpo que buscaban depositarios, de vez en cuando buscaba corazones jóvenes como vehículo de vida.</p>
 <p>Todos vivíamos pensando que nuestros pensamientos nos pertenecían y nuestros cuerpos funcionaban de acuerdo a ellos, pero en realidad éramos constantemente poseídos por distintas especies y cepas de pensamientos. Si alguno encontraba una tierra fértil, este se instalaba por años hasta ver envejecido el corazón completo del humano. Entonces, empacaba los recuerdos y los instalaba en un nuevo humano. Por eso vivimos déjà vus. Es cierto, son las vidas de nuestros pasados que nunca nos pertenecieron.</p>
@@ -152,6 +212,21 @@ html:not([lang="fr"]) .ms-fr-note { display: none; }
 <p>The dreamer from that heart did not wake up but lived countless occasions of premature forgetfulness of better lives, throwing herself on the ground convinced of her vivid failures, or on the contrary, as in an attempt to regain speech of the other species (of thought) she’d stopped sleeping, forgot to eat or why her heart was beating, she’d turned sleeplessly numb so as not to lose the tenuous thread of the weak heart throbbing and trembling with pain.</p>
 <p>She dreamed of being free but she did not know from what, and in the best of cases she died, although without the answer. In the worst case scenario, she would indulge in decomposition, distorted by the dream-killer until both would co-create cruel aliments for other human beings, she’d opened the windows and doors of her life only to show a certain true bitterness, inspiring fear in the other strains which from their headquarters understood that this human had succumbed to a dream- killer. Some would say that it was better to die, than to live in the shadow of the singing voice of the dream-killer himself.</p>
 </div>
+<div class="ms-lang-fr" lang="fr">
+<p>Il était une fois un tueur de rêves qui, comme toutes les pensées sans corps en quête de dépositaires, cherchait de temps à autre des cœurs jeunes pour en faire un véhicule de vie.</p>
+<p>Nous vivions tous en pensant que nos pensées nous appartenaient et que nos corps fonctionnaient selon elles, mais en réalité nous étions constamment possédés par différentes espèces et souches de pensées. Si l'une d'elles trouvait une terre fertile, elle s'y installait pour des années, jusqu'à voir vieillir le cœur tout entier de l'humain. Alors, elle emballait les souvenirs et les installait dans un nouvel humain. C'est pourquoi nous vivons des déjà-vu. C'est vrai, ce sont les vies de nos passés qui ne nous ont jamais appartenu.</p>
+<p>C'étaient de minuscules créatures de la taille d'un éon, mais incapables d'actionner leur potentiel sans un amas récepteur pétri pour se déplacer dans un monde avide de réponses aux impulsions d'activité quantique. Plus d'une pouvait habiter un même véhicule et coexister sans hâte ni méfiance. Elles étaient même capables de s'accoupler de l'intérieur et d'engendrer des idylles ou de regrettables circonstances, car il y avait toujours une pensée dominante.</p>
+<p>Elles entrelaçaient leurs liens une infinité de fois et, lorsqu'elles avaient surpeuplé le véhicule terrestre alors que le cœur n'était pas encore vieux, elles choisissaient un véhicule dont l'âge de cœur était proche de celui du véhicule usé et, dans un moment de confluence entre véhicules, elles sautaient vers l'humain suivant. Certaines partaient sans se retourner et d'autres restaient à déplorer le succès des pensées sortantes. Car si tu te le demandais, les pensées ont un cœur, elles aussi. Elles sont faites d'émotion, et c'est là une autre grande clé de leur propre genèse.</p>
+<p>Quand une femme humaine tombait enceinte, elles se téléportaient vers le nouvel être humain en formation pour étudier le comportement d'un cœur qui n'était pas encore tout à fait développé, et cherchaient à comprendre la racine de sa relation magnétique envers eux, les cœurs jeunes et, en tout cas, nouveaux.</p>
+<p>Certaines pensées, stimulées au bord du paroxysme, jaillissaient pour capturer un cœur rêveur capable de relier en un instant toute cette source d'extase, comme en une grande chaîne d'énergie de longue durée, afin d'accroître pendant des décennies leur canal de communication avec ce cœur. L'humain éprouvait alors une connexion totale avec quelque chose de très profond en lui, qui le poussait presque à s'immerger dans une analyse de caractère investigateur quant à toute origine de sa propre genèse.</p>
+<p>Il y avait aussi des pensées de type extravagant, de celles qui, même dans leur propre souche ou espèce, n'étaient pas acceptées avec naturel. Il suffisait de les voir à l'intérieur du sujet pour savoir d'avance qu'elles étaient les outsiders de leur propre écosystème. Et le sujet porteur se persuadait alors que quelque chose en lui n'allait pas, que sa place dans la vie n'avait guère de sens ni de signification pour personne. Certaines d'entre elles atteignaient la moelle de la systole et, d'un coup sec, y inséraient des délires d'obscurité et d'isolement. Alors, si d'autres pensées ne venaient pas habiter rapidement les petits interstices, l'humain se suicidait, parfois socialement et parfois physiquement.</p>
+<p>Et de quelle sorte de pensées parlais-je plus tôt, lorsque je disais que d'autres venaient habiter ? Les pensées illustrées, une sorte de pensées folles, très folles, qui pouvaient garder en elles-mêmes des tonnes d'images de choses impossibles, impensables et paradoxalement ordonnées. Tu peux aussi les reconnaître dans la classification des humains artistes. Ceux-là ont particulièrement le cœur légèrement éveillé. Une part de la genèse des pensées, soit dit en passant, et ils sont le réceptacle parfait lorsque la pensée excentrique s'est lassée de son autoreproduction et se trouve au bord d'éteindre la lumière.</p>
+<p>L'artiste se crée, se détruit, se transforme, parce que son cœur à demi éveillé lui permet d'être la maison de multiples souches et espèces de pensées tout au long de sa vie. On dit qu'il parvient à les héberger toutes au moins une fois dans sa vie, sauf une : le tueur de rêves. Un cœur à demi éveillé a la capacité de recevoir et de rendre. De plus, il est libre penseur.</p>
+<p>Bon, nous étions peu à peu en train d'égrener l'histoire pour arriver à un type de pensée sans doute glaçant et qui, lorsqu'il venait caresser une idée de l'artiste rêveur, par exemple, engendrait rapidement en elle une lignée regrettable.</p>
+<p>C'étaient les tueurs de rêves, des êtres d'une autre lignée, une chose à part de tous les autres, sans doute puissamment influents. Tout comme les pensées illustrées, ils contenaient un puissant tourbillon condensé d'information en images, mais ceux-ci neutralisaient leur fonction de catalyseur d'expériences plaisantes, puis la déséquilibraient vers le côté opposé de la balance créative. Ils parvenaient à enfanter, en une femtoseconde, un oubli stérile. Ou si, au lieu d'oubli, ils enfantaient une idée, celle-ci avait toujours une qualité lugubre et tragique sous-jacente.</p>
+<p>Le rêveur, depuis le cœur, ne s'éveillait pas, mais vivait d'innombrables occasions d'oublis prématurés de vies meilleures, et se jetait, convaincu, au sol de ses échecs vivaces. Ou au contraire, comme pour tenter de retrouver la parole des autres espèces de pensée, il cessait de dormir, oubliait de manger ou la raison pour laquelle son cœur battait. Il dormait sans dormir pour ne pas perdre le fil ténu du faible battement tremblant de douleur.</p>
+<p>Il rêvait d'être libre, mais ne savait pas de quoi. Et dans le meilleur des cas, il mourait, mais sans la réponse. Dans le pire des cas, il s'abandonnait à la décomposition, déformé par le tueur de rêves, jusqu'à co-créer des aliments cruels pour d'autres êtres humains. Il ouvrait les fenêtres et les portes de sa vie seulement pour montrer une certaine amertume véritable, inspirant la peur aux autres souches qui, depuis leurs sièges, comprenaient que cet humain avait succombé à un tueur de rêves. Certains diraient qu'il valait mieux mourir que vivre à l'ombre de la voix chantante du tueur de rêves en personne.</p>
+</div>
 </article>
 <div class="ms-back acciones"><a class="btn-sec" href="/tienda.html#gratis" data-t="m9">Volver a la tienda</a></div>
 </div>
@@ -167,8 +242,154 @@ html:not([lang="fr"]) .ms-fr-note { display: none; }
 
     <br><span class="footer-social">Instagram: <a href="https://www.instagram.com/igitania/" target="_blank" rel="noopener me">@igitania</a> · Facebook: <a href="https://www.facebook.com/tarot.gitania.2025/" target="_blank" rel="noopener me">Tarot Gitania</a> · YouTube: <a href="https://www.youtube.com/@TarotGitania" target="_blank" rel="noopener me">Tarot Gitania</a></span>
 </footer>
-<script>window.GITANIA_I18N={"k": {"t1": {"en": "Express Readings", "fr": "Lectures Express"}, "t2": {"en": "Melomancy", "fr": "Mélomancie"}, "t3": {"en": "VIP Sessions", "fr": "Séances VIP"}, "t4": {"en": "Store", "fr": "Boutique"}, "t62": {"en": "Melomancy", "fr": "Mélomancie"}, "t63": {"en": "Hypnosis", "fr": "Hypnose"}, "t64": {"en": "Jewelry", "fr": "Bijoux"}, "t65": {"en": "Store", "fr": "Boutique"}, "t66": {"en": "and", "fr": "et"}, "t67": {"en": "Living Symbols", "fr": "Symboles vivants"}, "t68": {"en": "Privacy notice", "fr": "Avis de confidentialité"}, "t69": {"en": "Made with ❤ and intuition", "fr": "Fait avec ❤ et intuition"}, "t70": {"en": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological, medical or legal care.", "fr": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique, médical ou juridique."}, "t71": {"en": "If you need professional support, in Mexico you can call the Línea de la Vida for free: 800 911 2000, 24 hours a day.", "fr": "Si tu as besoin d'un soutien professionnel, au Mexique tu peux appeler gratuitement la Línea de la Vida : 800 911 2000, 24 h/24."}, "t75": {"en": "Sections", "fr": "Sections"}, "t76": {"en": "Contact", "fr": "Contact"}, "t77": {"en": "Message me on WhatsApp", "fr": "Écris-moi sur WhatsApp"}, "m1": {"en": "A poetry-fiction tale", "fr": "Un conte de poésie-fiction"}, "m2": {"en": "The Dream-Killer", "fr": "Le Tueur de rêves"}, "m3": {"en": "Tania Alemán Esquivel for Gitania", "fr": "Tania Alemán Esquivel pour Gitania"}, "m4": {"en": "Cover of The Dream-Killer: a faceless crowd and a golden thread", "fr": "Couverture du Tueur de rêves : une foule sans visage et un fil doré"}, "m5": {"en": "Listen to the story", "fr": "Écoute le conte"}, "m6": {"en": "Narrated in Spanish by its author. Length: 6 minutes 55 seconds.", "fr": "Raconté en espagnol par son autrice. Durée : 6 minutes 55 secondes."}, "m7": {"en": "Download the audio", "fr": "Télécharger l'audio"}, "m8": {"en": "Read the story", "fr": "Lis le conte"}, "m9": {"en": "Back to the store", "fr": "Retour à la boutique"}}, "js": {}, "title": {"en": "The Dream-Killer | A story by Tania Alemán Esquivel for Gitania", "fr": "Le Tueur de rêves | Un conte de Tania Alemán Esquivel pour Gitania"}, "desc": {"en": "The Dream-Killer, a poetry-fiction tale by Tania Alemán Esquivel for Gitania. Listen to it narrated in Spanish and read it in English or Spanish.", "fr": "Le Tueur de rêves, un conte de poésie-fiction de Tania Alemán Esquivel pour Gitania. Écoute-le raconté en espagnol et lis-le en espagnol ou en anglais."}};</script>
+<script>window.GITANIA_I18N={"k": {"t1": {"en": "Express Readings", "fr": "Lectures Express"}, "t2": {"en": "Melomancy", "fr": "Mélomancie"}, "t3": {"en": "VIP Sessions", "fr": "Séances VIP"}, "t4": {"en": "Store", "fr": "Boutique"}, "t62": {"en": "Melomancy", "fr": "Mélomancie"}, "t63": {"en": "Hypnosis", "fr": "Hypnose"}, "t64": {"en": "Jewelry", "fr": "Bijoux"}, "t65": {"en": "Store", "fr": "Boutique"}, "t66": {"en": "and", "fr": "et"}, "t67": {"en": "Living Symbols", "fr": "Symboles vivants"}, "t68": {"en": "Privacy notice", "fr": "Avis de confidentialité"}, "t69": {"en": "Made with ❤ and intuition", "fr": "Fait avec ❤ et intuition"}, "t70": {"en": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological, medical or legal care.", "fr": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique, médical ou juridique."}, "t71": {"en": "If you need professional support, in Mexico you can call the Línea de la Vida for free: 800 911 2000, 24 hours a day.", "fr": "Si tu as besoin d'un soutien professionnel, au Mexique tu peux appeler gratuitement la Línea de la Vida : 800 911 2000, 24 h/24."}, "t75": {"en": "Sections", "fr": "Sections"}, "t76": {"en": "Contact", "fr": "Contact"}, "t77": {"en": "Message me on WhatsApp", "fr": "Écris-moi sur WhatsApp"}, "m1": {"en": "A poetry-fiction tale", "fr": "Un conte de poésie-fiction"}, "m2": {"en": "The Dream-Killer", "fr": "Le Tueur de rêves"}, "m3": {"en": "Tania Alemán Esquivel for Gitania", "fr": "Tania Alemán Esquivel pour Gitania"}, "m4": {"en": "Cover of The Dream-Killer: a faceless crowd and a golden thread", "fr": "Couverture du Tueur de rêves : une foule sans visage et un fil doré"}, "m5": {"en": "Listen to the story", "fr": "Écoute le conte"}, "m6": {"en": "Narrated in English by its author. Length: 5 minutes 55 seconds.", "fr": "Raconté en français par son autrice. Durée : 6 minutes 9 secondes."}, "m7": {"en": "Download the audio", "fr": "Télécharger l'audio"}, "m8": {"en": "Read the story", "fr": "Lis le conte"}, "m9": {"en": "Back to the store", "fr": "Retour à la boutique"}}, "js": {}, "title": {"en": "The Dream-Killer | A story by Tania Alemán Esquivel for Gitania", "fr": "Le Tueur de rêves | Un conte de Tania Alemán Esquivel pour Gitania"}, "desc": {"en": "The Dream-Killer, a poetry-fiction tale by Tania Alemán Esquivel for Gitania. Listen to it narrated and read it in English, Spanish or French.", "fr": "Le Tueur de rêves, un conte de poésie-fiction de Tania Alemán Esquivel pour Gitania. Écoute-le raconté et lis-le en français, en espagnol ou en anglais."}};</script>
   <script src="/assets/gitania-i18n.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+  var TRACKS = {
+    es: { src: "/assets/tienda/el-matasuenos-narrado-es.m4a", dl: "El-Matasuenos.m4a", title: "El Matasueños", by: "Tania Alemán Esquivel para Gitania", cover: "/assets/tienda/matasuenos-portada", dur: 394.38 },
+    en: { src: "/assets/tienda/the-dream-killer-narrated-en.m4a", dl: "The-Dream-Killer.m4a", title: "The Dream-Killer", by: "Tania Alemán Esquivel for Gitania", cover: "/assets/tienda/matasuenos-portada-en", dur: 355.27 },
+    fr: { src: "/assets/tienda/le-tueur-de-reves-raconte-fr.m4a", dl: "Le-Tueur-de-reves.m4a", title: "Le Tueur de rêves", by: "Tania Alemán Esquivel pour Gitania", cover: "/assets/tienda/matasuenos-portada-fr", dur: 368.66 }
+  };
+  var L = {
+    es: { kicker: "Audiolibro", play: "Reproducir", pause: "Pausar", back: "Retroceder 15 segundos", fwd: "Avanzar 15 segundos", seek: "Progreso del audio", speed: "Velocidad de reproducción" },
+    en: { kicker: "Audiobook", play: "Play", pause: "Pause", back: "Back 15 seconds", fwd: "Forward 15 seconds", seek: "Audio progress", speed: "Playback speed" },
+    fr: { kicker: "Livre audio", play: "Lire", pause: "Pause", back: "Reculer de 15 secondes", fwd: "Avancer de 15 secondes", seek: "Progression de l'audio", speed: "Vitesse de lecture" }
+  };
+  var SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
+  var audio = document.getElementById("gp-audio");
+  if (!audio) return;
+  var playBtn = document.getElementById("gp-play"), backBtn = document.getElementById("gp-back"), fwdBtn = document.getElementById("gp-fwd");
+  var seek = document.getElementById("gp-seek"), elapsed = document.getElementById("gp-elapsed"), remain = document.getElementById("gp-remain");
+  var speedBtn = document.getElementById("gp-speed"), dl = document.getElementById("ms-dl");
+  var coverPic = document.getElementById("ms-cover-webp"), coverImg = document.getElementById("ms-cover-img");
+  var thumb = document.getElementById("gp-thumb");
+  var lang = "es", speedIdx = 0, seeking = false;
+  function curLang() {
+    var l = (window.gitaniaLang && window.gitaniaLang()) || document.documentElement.lang || "es";
+    return TRACKS[l] ? l : "es";
+  }
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    t = Math.floor(t);
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function duration() {
+    var d = audio.duration;
+    return (isFinite(d) && d > 0) ? d : TRACKS[lang].dur;
+  }
+  function paint() {
+    var d = duration(), c = audio.currentTime || 0;
+    if (!seeking) seek.value = String(Math.round(c / d * 1000));
+    var p = (Number(seek.value) / 10).toFixed(1) + "%";
+    seek.style.setProperty("--p", p);
+    var shown = seeking ? Number(seek.value) / 1000 * d : c;
+    elapsed.textContent = fmt(shown);
+    remain.textContent = "-" + fmt(Math.max(0, d - shown));
+    seek.setAttribute("aria-valuetext", fmt(shown) + " / " + fmt(d));
+  }
+  function setPlayingUI() {
+    var playing = !audio.paused && !audio.ended;
+    playBtn.classList.toggle("is-playing", playing);
+    playBtn.setAttribute("aria-label", playing ? L[lang].pause : L[lang].play);
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = playing ? "playing" : "paused"; } catch (e) {} }
+  }
+  function setSpeed(i) {
+    speedIdx = i;
+    var r = SPEEDS[i];
+    audio.playbackRate = r;
+    var txt = String(r) + "x";
+    speedBtn.textContent = txt;
+    speedBtn.setAttribute("aria-label", L[lang].speed + ": " + txt);
+  }
+  function mediaSession() {
+    if (!("mediaSession" in navigator)) return;
+    var t = TRACKS[lang];
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title, artist: t.by, album: "Gitania",
+        artwork: [
+          { src: location.origin + t.cover + ".jpg", sizes: "864x1152", type: "image/jpeg" },
+          { src: location.origin + t.cover + ".webp", sizes: "864x1152", type: "image/webp" }
+        ]
+      });
+    } catch (e) {}
+    var safe = function (fn) { return function (d) { try { fn(d); } catch (e) {} } ; };
+    var handlers = {
+      play: function () { audio.play(); },
+      pause: function () { audio.pause(); },
+      seekbackward: function (d) { skip(-((d && d.seekOffset) || 15)); },
+      seekforward: function (d) { skip((d && d.seekOffset) || 15); },
+      seekto: function (d) { if (d && isFinite(d.seekTime)) { audio.currentTime = d.seekTime; paint(); pos(); } },
+      stop: function () { audio.pause(); audio.currentTime = 0; }
+    };
+    Object.keys(handlers).forEach(function (k) { try { navigator.mediaSession.setActionHandler(k, safe(handlers[k])); } catch (e) {} });
+  }
+  function pos() {
+    if (!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
+    try {
+      var d = audio.duration;
+      if (isFinite(d) && d > 0) navigator.mediaSession.setPositionState({ duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, d) });
+    } catch (e) {}
+  }
+  function skip(sec) {
+    var d = duration();
+    audio.currentTime = Math.max(0, Math.min(d, (audio.currentTime || 0) + sec));
+    paint(); pos();
+  }
+  function applyLang(l, swap) {
+    lang = l;
+    var t = TRACKS[l], s = L[l];
+    if (swap) {
+      audio.pause();
+      audio.setAttribute("src", t.src);
+      audio.load();
+      audio.playbackRate = SPEEDS[speedIdx];
+      seeking = false;
+      seek.value = "0";
+    }
+    document.getElementById("gp-kicker").textContent = s.kicker;
+    document.getElementById("gp-title").textContent = t.title;
+    document.getElementById("gp-by").textContent = t.by;
+    backBtn.setAttribute("aria-label", s.back);
+    fwdBtn.setAttribute("aria-label", s.fwd);
+    seek.setAttribute("aria-label", s.seek);
+    thumb.src = t.cover + ".webp";
+    if (coverPic) coverPic.srcset = t.cover + ".webp";
+    if (coverImg) coverImg.src = t.cover + ".jpg";
+    if (dl) { dl.href = t.src; dl.setAttribute("download", t.dl); }
+    setSpeed(speedIdx);
+    setPlayingUI();
+    paint();
+    mediaSession();
+  }
+  playBtn.addEventListener("click", function () {
+    if (audio.paused || audio.ended) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+    else audio.pause();
+  });
+  backBtn.addEventListener("click", function () { skip(-15); });
+  fwdBtn.addEventListener("click", function () { skip(15); });
+  speedBtn.addEventListener("click", function () { setSpeed((speedIdx + 1) % SPEEDS.length); pos(); });
+  seek.addEventListener("input", function () { seeking = true; paint(); });
+  seek.addEventListener("change", function () {
+    var d = audio.duration;
+    if (isFinite(d) && d > 0) audio.currentTime = Number(seek.value) / 1000 * d;
+    seeking = false; paint(); pos();
+  });
+  ["timeupdate", "loadedmetadata", "durationchange", "seeked"].forEach(function (ev) { audio.addEventListener(ev, function () { paint(); if (ev !== "timeupdate") pos(); }); });
+  ["play", "pause", "ended"].forEach(function (ev) { audio.addEventListener(ev, setPlayingUI); });
+  audio.addEventListener("ended", function () { paint(); });
+  document.addEventListener("gitania:lang", function (e) {
+    var l = (e.detail && e.detail.lang) || curLang();
+    if (!TRACKS[l]) l = "es";
+    if (l !== lang) applyLang(l, true);
+  });
+  applyLang(curLang(), false);
+  if (audio.getAttribute("src") !== TRACKS[lang].src) applyLang(lang, true);
+})();
+</script>
   <script src="/assets/gitania-site.js?v=2" defer=""></script>
 <script src="/assets/gitania-moneda.js?v=4" defer></script>
 </body>
