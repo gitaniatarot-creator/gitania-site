@@ -14,7 +14,7 @@ function $(id) { return document.getElementById(id); }
 
 /* ---------- textos ---------- */
 var S = {
- "nav.config": {es:"Arma tu joya",en:"Design",fr:"Compose"}, "nav.cat": {es:"Catálogo",en:"Catalog",fr:"Catalogue"},
+ "nav.config": {es:"Arma tu joya",en:"Design",fr:"Compose"}, "nav.lecturas": {es:"Lecturas",en:"Readings",fr:"Lectures"}, "nav.joyeria": {es:"Joyería",en:"Jewelry",fr:"Bijoux"}, "nav.cursos": {es:"Cursos",en:"Courses",fr:"Cours"}, "nav.regalos": {es:"Regalos",en:"Gifts",fr:"Cadeaux"}, "nav.blog": {es:"Blog",en:"Blog",fr:"Blog"}, "nav.cat": {es:"Catálogo",en:"Catalog",fr:"Catalogue"},
  "hero.eyebrow": {es:"Joyería hecha a mano por Gitania",en:"Handmade jewelry by Gitania",fr:"Bijoux faits main par Gitania"},
  "hero.title": {es:"¿Quieres una joya?",en:"Want a piece of jewelry?",fr:"Tu veux un bijou ?"},
  "hero.lead": {es:"Tejo cada pieza a mano, a tu medida. Tú eliges la pieza, el metal y las piedras.",en:"I weave each piece by hand, made to measure. You choose the piece, the metal and the stones.",fr:"Je tisse chaque pièce à la main, sur mesure. Tu choisis la pièce, le métal et les pierres."},

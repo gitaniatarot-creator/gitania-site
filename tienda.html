@@ -10,7 +10,8 @@
 (function () {
   var h = (location.hash || "").replace("#", "");
   var to = "/lecturas.html", tail = "";
-  if (h === "gratis" || h === "ofrendas") to = "/ofrendas.html";
+  if (h === "gratis" || h === "ofrendas" || h === "regalos") to = "/regalos.html";
+  else if (h === "cursos" || h === "curso") to = "/cursos.html";
   else if (h === "joyeria") to = "/joyeria.html";
   else if (h) tail = "#" + h;
   location.replace(to + location.search + tail);
