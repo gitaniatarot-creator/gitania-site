@@ -27,12 +27,19 @@
   var target = 0, cur = 0, svcTarget = 0, svcCur = 0, endAll = 1, prevT = performance.now();
   var services = document.getElementById("servicios"), svcEls = [].slice.call(document.querySelectorAll(".svc")), NS = svcEls.length;
   var scrollY = 0, lastScrollMove = -1e9, lastSeenY = -1;
+  /* Recorrido de la intro sin la pausa vacia del anillo dorado: tras la primera frase (q 0.28)
+     el scroll avanza rapido hasta la frase final (q 0.705), que llega enseguida. */
+  function remapJourney(s) {
+    if (s <= 0.34) return s / 0.34 * 0.28;
+    if (s <= 0.42) return 0.28 + (s - 0.34) / 0.08 * (0.705 - 0.28);
+    return 0.705 + (s - 0.42) / 0.58 * (1 - 0.705);
+  }
   function readScroll() {
     scrollY = window.scrollY || window.pageYOffset || 0;
     if (lastSeenY < 0) lastSeenY = scrollY;
     else if (Math.abs(scrollY - lastSeenY) > 0.5) { lastScrollMove = performance.now(); lastSeenY = scrollY; idleFi = 0; idleGen++; idleBusy = false; }
     var max = Math.max(1, journey.offsetHeight - innerHeight);
-    target = Math.min(1, Math.max(0, scrollY / max));
+    target = remapJourney(Math.min(1, Math.max(0, scrollY / max)));
     var top = services.getBoundingClientRect().top + scrollY, span = Math.max(1, services.offsetHeight - innerHeight);
     svcTarget = Math.min(1, Math.max(0, (scrollY - top) / span));
     endAll = Math.max(1, top + span);
@@ -46,8 +53,8 @@
   function onFor(k, p) {
     if (k === "hero") return p < 0.06;
     if (k === "drip") return p < 0.025;
-    if (k === "w1") return p > 0.095 && p < 0.28;
-    return p > 0.705 && p < 0.965;
+    if (k === "w1") return p > 0.095 && p < 0.70;
+    return p > 0.705 && p < 0.999;
   }
   function updateLayers(p) {
     for (var i = 0; i < layers.length; i++) {

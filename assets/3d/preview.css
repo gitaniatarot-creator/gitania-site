@@ -46,7 +46,7 @@ body.past .progress{opacity:0}
 @media (max-width:760px){.wa-float{top:auto;bottom:16px;margin-top:0;right:14px;width:46px;height:46px}}
 /* ---------- journey ---------- */
 main{position:relative;z-index:10}
-.journey{height:560vh;position:relative}
+.journey{height:380vh;position:relative}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .layer{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;will-change:transform,opacity;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
 .layer.on{opacity:1;visibility:visible;transition:opacity .3s ease .14s,visibility 0s}
@@ -124,3 +124,21 @@ body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready
 @media (hover:none){.cursor-orb,.stardust-sparkle{display:none}}
 /* celular angosto: el logo solo, para que Tienda y el idioma siempre quepan en el encabezado */
 @media (max-width:360px){.brand{font-size:0;gap:0;letter-spacing:0}.top-link{font-size:10px;letter-spacing:.08em}}
+
+/* ---------- portada 28 dic: menu vertical a la izquierda, indicador de scroll a la derecha ---------- */
+.hero-eyebrow-spacer{visibility:hidden;pointer-events:none}
+.home-side{position:fixed;left:clamp(18px,2.8vw,44px);top:50%;right:auto;bottom:auto;margin:0;z-index:35;display:flex;flex-direction:column;align-items:flex-start;gap:26px;width:auto;text-align:left;transform:none!important;pointer-events:none}
+.home-side.on{pointer-events:auto}
+.home-side a{color:var(--ivory-m);font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:4px 0;transition:color .18s ease;text-shadow:0 2px 12px rgba(8,24,48,.8)}
+.home-side a:hover,.home-side a:focus-visible{color:var(--ivory)}
+.progress{left:auto;right:clamp(14px,2.4vw,30px);top:auto;bottom:7vh;margin-top:0;height:150px}
+@media (max-width:760px){
+.home-side{left:14px;gap:14px}
+.home-side a{font-size:9.5px;letter-spacing:.18em;padding:3px 0}
+}
+@media (max-width:760px){
+.home-side{left:0;right:0;top:auto;bottom:5.5vh;flex-direction:row;justify-content:center;align-items:center;gap:clamp(10px,3.4vw,18px);width:100%}
+.home-side{padding:0 64px 0 12px;box-sizing:border-box}
+.home-side a{font-size:8.5px;letter-spacing:.1em;padding:6px 0}
+.progress{display:none}
+}
