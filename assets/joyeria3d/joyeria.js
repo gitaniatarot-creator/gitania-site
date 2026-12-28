@@ -524,6 +524,7 @@ function renderCart(bump) {
  if (dz) { dz.hidden = !(n && envioOk && !T.quote); if (!dz.hidden) dz.innerHTML = '<div><span>' + esc(tr("ship.pieces")) + '</span><span>' + moneyBk(T.s) + '</span></div><div><span>' + esc(tr("ship.line")) + '</span><span>' + (EV.incluido ? esc(tr("ship.incl")) : moneyBk(EV.precio)) + '</span></div>'; }
  var ez = $("envZona"); if (ez) ez.hidden = !n;
  $("bkList").innerHTML = n ? cart.map(function (p) { var v = priceOf(p); return '<li>' + (p.img ? '<img src="' + esc(p.img) + '" alt="" width="52" height="52">' : miniSvg(p)) + '<div class="nm">' + esc(pieceTitle(p)) + '<small>' + esc(itemDesc(p)) + '</small></div><div class="rt">' + (v == null ? esc(tr("quote")) : moneyBk(v)) + '<button type="button" class="rm" data-rm="' + p.uid + '">' + esc(tr("bk.rm")) + '</button></div></li>'; }).join("") : '<li class="empty">' + esc(tr("bk.empty")) + '</li>';
+ var fo = document.querySelector(".bk-foot"); if (fo) fo.classList.toggle("form-abierto", !$("envio").hidden);
  $("bkPay").disabled = !n; $("bkPay").textContent = T.quote ? tr("bk.quote") : tr("bk.pay");
  $("envGo").textContent = T.quote || (EV && EV.cotizar) ? tr("env.goq") : tr("env.go");
  $("envFine").textContent = T.quote ? tr("gold.note") : tr("env.fine");
@@ -551,6 +552,10 @@ function armarHoja() {
  var tot = document.createElement("p"); tot.className = "bk-foot-total";
  tot.innerHTML = '<span data-s="bk.total">' + esc(tr("bk.total")) + '</span> <b id="bkTot3"></b>';
  foot.appendChild(tot); foot.appendChild(scroll.querySelector("#bkPay"));
+ /* en celular el botón de Mercado Pago pasa al pie fijo; en escritorio se queda dentro del formulario */
+ var go = scroll.querySelector("#envGo"), mqPie = window.matchMedia("(max-width:1100px)");
+ function acomodarGo() { if (!go) return; if (mqPie.matches) { if (go.parentNode !== foot) { go.setAttribute("form", "envio"); foot.appendChild(go); } } else { var fm = scroll.querySelector("#envio"); if (go.parentNode !== fm) { go.removeAttribute("form"); fm.insertBefore(go, scroll.querySelector("#envFine")); } } }
+ acomodarGo(); if (mqPie.addEventListener) mqPie.addEventListener("change", acomodarGo); else if (mqPie.addListener) mqPie.addListener(acomodarGo);
  body.appendChild(scroll); body.appendChild(foot);
 }
 function bindCart() {

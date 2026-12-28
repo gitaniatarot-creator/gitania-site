@@ -882,9 +882,9 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
  .basket.open .bk-head .bk-total b{display:inline;font-size:20px;margin-left:6px}
  .basket.open .bk-scroll{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 0 20px}
  .basket.open .bk-foot{flex:0 0 auto;display:flex;align-items:center;gap:14px;margin:0 -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,240,255,.16);background:#00204f;box-shadow:0 -14px 30px -18px rgba(0,0,0,.7)}
- .bk-foot-total{flex:1 1 auto;min-width:0;margin:0;font-size:12.5px;line-height:1.25;color:rgba(226,240,255,.74)}
+ .bk-foot-total{flex:0 0 auto;min-width:0;margin:0;font-size:12.5px;line-height:1.25;color:rgba(226,240,255,.74)}
  .bk-foot-total b{display:block;font-size:20px;color:#eef6ff;white-space:nowrap}
- .basket.open .bk-foot .btn{flex:0 0 auto;width:auto;min-width:46%;min-height:50px;margin:0;padding:12px 22px;font-size:16px}
+ .basket.open .bk-foot .btn{flex:1 1 auto;width:auto;min-width:0;min-height:50px;margin:0 4px 0 0;padding:10px 12px;font-size:16px;line-height:1.2;text-align:center}
  /* la pieza primero, luego el envío */
  .basket.open .bk-list{order:1;margin:0 0 18px}
  .basket.open #bkShip{order:2}
@@ -895,8 +895,9 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
  .basket.open .bk-status{order:7}
  .basket.open .bk-list li{padding:12px 0}
  /* con los datos de envío abiertos, el botón de Mercado Pago se queda a la vista */
- .basket.open .bk-body:has(.envio:not([hidden])) .bk-foot #bkPay{display:none}
- .basket.open .envio #envGo{position:sticky;bottom:0;z-index:2;min-height:50px;font-size:16px;box-shadow:0 -10px 24px -8px #00204f}
+ .basket.open .bk-foot #envGo{display:none}
+ .basket.open .bk-foot.form-abierto #bkPay{display:none}
+ .basket.open .bk-foot.form-abierto #envGo{display:inline-flex;min-height:50px;font-size:16px;padding:10px 12px}
 }
 @media (min-width:1101px){.bk-foot-total{display:none}}
 
