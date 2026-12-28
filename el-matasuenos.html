@@ -27,57 +27,48 @@
   <script src="/assets/g3d/g3d.js?v=1" defer></script>
 <style>
 .ms-hero { text-align: center; }
-.ms-cover { display: block; width: min(72%, 300px); margin: 36px auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(236, 200, 115, 0.45), 0 24px 60px rgba(0, 0, 0, 0.45); }
-.ms-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-.ms-author { margin: 30px auto 0; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); }
-.ms-audio { max-width: 560px; margin: 52px auto 0; padding: 38px 30px 34px; border: 1px solid rgba(236, 200, 115, 0.35); border-radius: 26px; background: rgba(8, 24, 48, 0.55); }
-.ms-audio h2 { margin: 0 0 10px; font-size: 20px; font-weight: 500; color: var(--ink); }
-.ms-audio > p { margin: 0 0 30px; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
-.ms-audio .ms-dl { display: inline-block; margin-top: 30px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bright); text-decoration: none; border-bottom: 1px solid rgba(236, 200, 115, 0.5); padding-bottom: 2px; }
-/* Reproductor de audiolibro */
-.gp { padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(160deg, #0b214a 0%, #081830 70%); border: 1px solid rgba(236, 200, 115, 0.28); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); color: #f5efe2; }
+.ms-hero .section-inner { max-width: 1040px; }
+.ms-cover { display: block; width: 100%; margin: 0 auto; }
+.ms-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+.ms-author { margin: 22px auto 0; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); }
+/* Panel único: portada, título, descripción y reproductor. Sin marcos ni sombras. */
+.ms-panel { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 72px; align-items: center; max-width: 960px; margin: 48px auto 0; padding: 24px 0 16px; }
+.ms-panel-body { min-width: 0; }
+.ms-panel .section-eyebrow { margin: 0 0 16px; }
+.ms-panel .section-title { margin: 0; }
+.ms-audio { margin: 44px auto 0; }
+.ms-audio > p { margin: 0 auto 40px; max-width: 38ch; font-size: 14.5px; line-height: 1.8; color: var(--ink-muted); }
+.ms-audio .ms-dl { display: inline-block; margin-top: 40px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bright); text-decoration: none; border-bottom: 1px solid rgba(236, 200, 115, 0.4); padding-bottom: 2px; }
+/* Reproductor mínimo */
+.gp { color: #f5efe2; }
 .gp audio { display: none; }
-.gp-head { display: flex; align-items: center; gap: 18px; text-align: left; }
-.gp-thumb { flex: 0 0 auto; width: 64px; height: 85px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(236, 200, 115, 0.45); }
-.gp-meta { min-width: 0; }
-.gp-kicker { margin: 0 0 6px; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #ecc873; }
-.gp-title { margin: 0 0 6px; font-size: 20px; line-height: 1.25; font-weight: 500; color: #f5efe2; }
-.gp-by { margin: 0; font-size: 13px; line-height: 1.5; color: #a79d8c; }
-.gp-bar { display: flex; align-items: center; gap: 12px; margin: 28px 0 0; }
-.gp-time { flex: 0 0 auto; min-width: 44px; font-size: 12.5px; font-variant-numeric: tabular-nums; color: #f5efe2; opacity: 0.85; }
+.gp-bar { display: flex; align-items: center; gap: 14px; }
+.gp-time { flex: 0 0 auto; min-width: 42px; font-size: 12px; font-variant-numeric: tabular-nums; color: #f5efe2; opacity: 0.7; }
 .gp-time.gp-rem { text-align: right; }
 .gp-seek { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 28px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
-.gp-seek::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: linear-gradient(to right, #ecc873 0 var(--p), rgba(245, 239, 226, 0.18) var(--p) 100%); }
-.gp-seek::-moz-range-track { height: 5px; border-radius: 999px; background: rgba(245, 239, 226, 0.18); }
-.gp-seek::-moz-range-progress { height: 5px; border-radius: 999px; background: #ecc873; }
-.gp-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -6.5px; border-radius: 50%; background: #f5efe2; border: 2px solid #d4a017; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
-.gp-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #f5efe2; border: 2px solid #d4a017; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
-.gp-seek:focus-visible { outline: 2px solid #ecc873; outline-offset: 4px; border-radius: 999px; }
-.gp-controls { display: flex; align-items: center; justify-content: center; gap: 26px; margin: 24px 0 0; }
-.gp-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: #ecc873; cursor: pointer; border-radius: 50%; transition: transform 160ms ease, color 160ms ease; }
+.gp-seek::-webkit-slider-runnable-track { height: 2px; border-radius: 999px; background: linear-gradient(to right, #ecc873 0 var(--p), rgba(245, 239, 226, 0.2) var(--p) 100%); }
+.gp-seek::-moz-range-track { height: 2px; border-radius: 999px; background: rgba(245, 239, 226, 0.2); }
+.gp-seek::-moz-range-progress { height: 2px; border-radius: 999px; background: #ecc873; }
+.gp-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: #ecc873; border: 0; }
+.gp-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #ecc873; border: 0; }
+.gp-seek:focus-visible { outline: 1px solid #ecc873; outline-offset: 4px; border-radius: 999px; }
+.gp-controls { display: flex; align-items: center; justify-content: center; gap: 40px; margin: 32px 0 0; }
+.gp-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: #ecc873; cursor: pointer; border-radius: 50%; transition: color 160ms ease, opacity 160ms ease; }
 .gp-btn:hover { color: #f5efe2; }
-.gp-btn:active { transform: scale(0.94); }
-.gp-btn:focus-visible, .gp-speed:focus-visible { outline: 2px solid #ecc873; outline-offset: 3px; }
-.gp-skip { position: relative; width: 52px; height: 52px; }
-.gp-skip svg { width: 40px; height: 40px; }
-.gp-skip span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0; color: inherit; pointer-events: none; }
-.gp-play { width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d68c 0%, #d4a017 60%, #a87a0e 100%); color: #081830; box-shadow: 0 10px 28px rgba(212, 160, 23, 0.35), inset 0 0 0 1px rgba(255, 247, 232, 0.35); }
-.gp-play:hover { color: #081830; transform: scale(1.03); }
-.gp-play svg { width: 34px; height: 34px; fill: currentColor; }
+.gp-btn:focus-visible, .gp-speed:focus-visible { outline: 1px solid #ecc873; outline-offset: 4px; }
+.gp-skip { position: relative; width: 48px; height: 48px; opacity: 0.9; }
+.gp-skip svg { width: 36px; height: 36px; }
+.gp-skip span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 3px; font-size: 10.5px; font-weight: 500; color: inherit; pointer-events: none; }
+.gp-play { width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(236, 200, 115, 0.7); color: #ecc873; }
+.gp-play:hover { color: #f5efe2; border-color: #f5efe2; }
+.gp-play svg { width: 28px; height: 28px; fill: currentColor; }
+.gp-play .gp-ico-play { margin-left: 3px; }
 .gp-play .gp-ico-pause, .gp-play.is-playing .gp-ico-play { display: none; }
 .gp-play.is-playing .gp-ico-pause { display: block; }
-.gp-foot { display: flex; justify-content: center; margin: 22px 0 0; }
-.gp-speed { min-width: 64px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(236, 200, 115, 0.5); background: transparent; color: #ecc873; font: inherit; font-size: 13px; letter-spacing: 0.06em; cursor: pointer; }
-.gp-speed:hover { background: rgba(236, 200, 115, 0.1); }
-@media (max-width: 480px) {
-  .ms-audio { padding: 30px 16px 28px; margin-top: 44px; }
-  .gp { padding: 22px 16px 20px; }
-  .gp-controls { gap: 20px; }
-  .gp-bar { gap: 8px; }
-  .gp-thumb { width: 56px; height: 75px; }
-  .gp-title { font-size: 18px; }
-}
-.ms-story { max-width: 62ch; margin: 72px auto 0; text-align: left; }
+.gp-foot { display: flex; justify-content: center; margin: 26px 0 0; }
+.gp-speed { padding: 4px 6px; border: 0; background: transparent; color: #ecc873; opacity: 0.85; font: inherit; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; }
+.gp-speed:hover { opacity: 1; color: #f5efe2; }
+.ms-story { max-width: 62ch; margin: 88px auto 0; text-align: left; }
 .ms-story h2 { margin: 0 0 36px; text-align: center; font-size: clamp(24px, 4vw, 32px); font-weight: 500; color: var(--ink); }
 .ms-story p { margin: 0 0 1.7em; font-size: 17px; line-height: 1.95; color: var(--ink); }
 .ms-lang-es p, .ms-lang-en p, .ms-lang-fr p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
@@ -86,6 +77,13 @@
 html[lang="en"] .ms-lang-es, html[lang="fr"] .ms-lang-es { display: none; }
 html[lang="en"] .ms-lang-en { display: block; }
 html[lang="fr"] .ms-lang-fr { display: block; }
+@media (max-width: 860px) {
+  .ms-panel { grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 28px; padding: 8px 0 0; }
+  .ms-panel-cover .ms-cover { width: min(74%, 280px); }
+  .ms-audio { margin-top: 36px; }
+  .ms-audio > p { margin-bottom: 34px; }
+  .gp-controls { gap: 32px; margin-top: 28px; }
+}
 </style>
 </head>
 <body>
@@ -144,27 +142,22 @@ html[lang="fr"] .ms-lang-fr { display: block; }
 <main>
 <section class="page-section first compact ms-hero" id="inicio">
 <div class="section-inner" data-reveal="">
+<div class="ms-panel" data-reveal-child="">
+<div class="ms-panel-cover">
+<div class="ms-cover"><picture><source id="ms-cover-webp" srcset="/assets/tienda/matasuenos-portada.webp" type="image/webp"><img id="ms-cover-img" src="/assets/tienda/matasuenos-portada.jpg" alt="Portada de El Matasueños: una multitud sin rostro y un hilo dorado" width="864" height="1152" data-t-alt="m4"></picture></div>
+</div>
+<div class="ms-panel-body">
 <p class="section-eyebrow" data-reveal-child="" data-t="m1">Cuento de poesía-ficción</p>
 <h1 class="section-title" data-reveal-child="" data-t="m2">El Matasueños</h1>
 <p class="ms-author" data-reveal-child="" data-t="m3">Tania Alemán Esquivel para Gitania</p>
-<div class="ms-cover" data-reveal-child=""><picture><source id="ms-cover-webp" srcset="/assets/tienda/matasuenos-portada.webp" type="image/webp"><img id="ms-cover-img" src="/assets/tienda/matasuenos-portada.jpg" alt="Portada de El Matasueños: una multitud sin rostro y un hilo dorado" width="864" height="1152" data-t-alt="m4"></picture></div>
-<div class="ms-audio" data-reveal-child="">
-<h2 data-t="m5">Escucha el cuento</h2>
-<p data-t="m6">Narrado en español por su autora. Duración: 6 minutos 34 segundos.</p>
+<div class="ms-audio">
+<p data-t="m6">Narrado en español por su autora. Duración: 6 minutos 39 segundos.</p>
 <div class="gp" id="gp">
-<audio id="gp-audio" preload="metadata" playsinline src="/assets/tienda/el-matasuenos-narrado-es.m4a"></audio>
-<div class="gp-head">
-<img class="gp-thumb" id="gp-thumb" src="/assets/tienda/matasuenos-portada.webp" alt="" width="64" height="85">
-<div class="gp-meta">
-<p class="gp-kicker" id="gp-kicker">Audiolibro</p>
-<p class="gp-title" id="gp-title">El Matasueños</p>
-<p class="gp-by" id="gp-by">Tania Alemán Esquivel para Gitania</p>
-</div>
-</div>
+<audio id="gp-audio" preload="metadata" playsinline src="/assets/tienda/el-matasuenos-narracion-serena-es.m4a"></audio>
 <div class="gp-bar">
 <span class="gp-time" id="gp-elapsed" aria-hidden="true">0:00</span>
 <input class="gp-seek" id="gp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Progreso del audio">
-<span class="gp-time gp-rem" id="gp-remain" aria-hidden="true">-6:34</span>
+<span class="gp-time gp-rem" id="gp-remain" aria-hidden="true">-6:39</span>
 </div>
 <div class="gp-controls">
 <button class="gp-btn gp-skip" id="gp-back" type="button" aria-label="Retroceder 15 segundos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 15a15 15 0 1 1-3.6 9.8"/><path d="M13 7v8h8"/></svg><span>15</span></button>
@@ -174,7 +167,9 @@ html[lang="fr"] .ms-lang-fr { display: block; }
 <div class="gp-foot"><button class="gp-speed" id="gp-speed" type="button" aria-label="Velocidad de reproducción: 1x">1x</button></div>
 </div>
 
-<a class="ms-dl" id="ms-dl" href="/assets/tienda/el-matasuenos-narrado-es.m4a" download="El-Matasuenos.m4a" data-t="m7">Descargar el audio</a>
+<a class="ms-dl" id="ms-dl" href="/assets/tienda/el-matasuenos-narracion-serena-es.m4a" download="El-Matasuenos.m4a" data-t="m7">Descargar el audio</a>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -242,15 +237,15 @@ html[lang="fr"] .ms-lang-fr { display: block; }
 
     <br><span class="footer-social">Instagram: <a href="https://www.instagram.com/igitania/" target="_blank" rel="noopener me">@igitania</a> · Facebook: <a href="https://www.facebook.com/tarot.gitania.2025/" target="_blank" rel="noopener me">Tarot Gitania</a> · YouTube: <a href="https://www.youtube.com/@TarotGitania" target="_blank" rel="noopener me">Tarot Gitania</a></span>
 </footer>
-<script>window.GITANIA_I18N={"k": {"t1": {"en": "Express Readings", "fr": "Lectures Express"}, "t2": {"en": "Melomancy", "fr": "Mélomancie"}, "t3": {"en": "VIP Sessions", "fr": "Séances VIP"}, "t4": {"en": "Store", "fr": "Boutique"}, "t62": {"en": "Melomancy", "fr": "Mélomancie"}, "t63": {"en": "Hypnosis", "fr": "Hypnose"}, "t64": {"en": "Jewelry", "fr": "Bijoux"}, "t65": {"en": "Store", "fr": "Boutique"}, "t66": {"en": "and", "fr": "et"}, "t67": {"en": "Living Symbols", "fr": "Symboles vivants"}, "t68": {"en": "Privacy notice", "fr": "Avis de confidentialité"}, "t69": {"en": "Made with ❤ and intuition", "fr": "Fait avec ❤ et intuition"}, "t70": {"en": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological, medical or legal care.", "fr": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique, médical ou juridique."}, "t71": {"en": "If you need professional support, in Mexico you can call the Línea de la Vida for free: 800 911 2000, 24 hours a day.", "fr": "Si tu as besoin d'un soutien professionnel, au Mexique tu peux appeler gratuitement la Línea de la Vida : 800 911 2000, 24 h/24."}, "t75": {"en": "Sections", "fr": "Sections"}, "t76": {"en": "Contact", "fr": "Contact"}, "t77": {"en": "Message me on WhatsApp", "fr": "Écris-moi sur WhatsApp"}, "m1": {"en": "A poetry-fiction tale", "fr": "Un conte de poésie-fiction"}, "m2": {"en": "The Dream-Killer", "fr": "Le Tueur de rêves"}, "m3": {"en": "Tania Alemán Esquivel for Gitania", "fr": "Tania Alemán Esquivel pour Gitania"}, "m4": {"en": "Cover of The Dream-Killer: a faceless crowd and a golden thread", "fr": "Couverture du Tueur de rêves : une foule sans visage et un fil doré"}, "m5": {"en": "Listen to the story", "fr": "Écoute le conte"}, "m6": {"en": "Narrated in English by its author. Length: 5 minutes 55 seconds.", "fr": "Raconté en français par son autrice. Durée : 6 minutes 9 secondes."}, "m7": {"en": "Download the audio", "fr": "Télécharger l'audio"}, "m8": {"en": "Read the story", "fr": "Lis le conte"}, "m9": {"en": "Back to the store", "fr": "Retour à la boutique"}}, "js": {}, "title": {"en": "The Dream-Killer | A story by Tania Alemán Esquivel for Gitania", "fr": "Le Tueur de rêves | Un conte de Tania Alemán Esquivel pour Gitania"}, "desc": {"en": "The Dream-Killer, a poetry-fiction tale by Tania Alemán Esquivel for Gitania. Listen to it narrated and read it in English, Spanish or French.", "fr": "Le Tueur de rêves, un conte de poésie-fiction de Tania Alemán Esquivel pour Gitania. Écoute-le raconté et lis-le en français, en espagnol ou en anglais."}};</script>
+<script>window.GITANIA_I18N={"k": {"t1": {"en": "Express Readings", "fr": "Lectures Express"}, "t2": {"en": "Melomancy", "fr": "Mélomancie"}, "t3": {"en": "VIP Sessions", "fr": "Séances VIP"}, "t4": {"en": "Store", "fr": "Boutique"}, "t62": {"en": "Melomancy", "fr": "Mélomancie"}, "t63": {"en": "Hypnosis", "fr": "Hypnose"}, "t64": {"en": "Jewelry", "fr": "Bijoux"}, "t65": {"en": "Store", "fr": "Boutique"}, "t66": {"en": "and", "fr": "et"}, "t67": {"en": "Living Symbols", "fr": "Symboles vivants"}, "t68": {"en": "Privacy notice", "fr": "Avis de confidentialité"}, "t69": {"en": "Made with ❤ and intuition", "fr": "Fait avec ❤ et intuition"}, "t70": {"en": "Gitania offers symbolic card readings for reflection, introspection and self-knowledge. It does not replace psychological, medical or legal care.", "fr": "Gitania propose des lectures symboliques des cartes pour la réflexion, l'introspection et la connaissance de soi. Cela ne remplace pas un suivi psychologique, médical ou juridique."}, "t71": {"en": "If you need professional support, in Mexico you can call the Línea de la Vida for free: 800 911 2000, 24 hours a day.", "fr": "Si tu as besoin d'un soutien professionnel, au Mexique tu peux appeler gratuitement la Línea de la Vida : 800 911 2000, 24 h/24."}, "t75": {"en": "Sections", "fr": "Sections"}, "t76": {"en": "Contact", "fr": "Contact"}, "t77": {"en": "Message me on WhatsApp", "fr": "Écris-moi sur WhatsApp"}, "m1": {"en": "A poetry-fiction tale", "fr": "Un conte de poésie-fiction"}, "m2": {"en": "The Dream-Killer", "fr": "Le Tueur de rêves"}, "m3": {"en": "Tania Alemán Esquivel for Gitania", "fr": "Tania Alemán Esquivel pour Gitania"}, "m4": {"en": "Cover of The Dream-Killer: a faceless crowd and a golden thread", "fr": "Couverture du Tueur de rêves : une foule sans visage et un fil doré"}, "m5": {"en": "Listen to the story", "fr": "Écoute le conte"}, "m6": {"en": "Narrated in English by its author. Length: 6 minutes 5 seconds.", "fr": "Raconté en français par son autrice. Durée : 7 minutes 33 secondes."}, "m7": {"en": "Download the audio", "fr": "Télécharger l'audio"}, "m8": {"en": "Read the story", "fr": "Lis le conte"}, "m9": {"en": "Back to the store", "fr": "Retour à la boutique"}}, "js": {}, "title": {"en": "The Dream-Killer | A story by Tania Alemán Esquivel for Gitania", "fr": "Le Tueur de rêves | Un conte de Tania Alemán Esquivel pour Gitania"}, "desc": {"en": "The Dream-Killer, a poetry-fiction tale by Tania Alemán Esquivel for Gitania. Listen to it narrated and read it in English, Spanish or French.", "fr": "Le Tueur de rêves, un conte de poésie-fiction de Tania Alemán Esquivel pour Gitania. Écoute-le raconté et lis-le en français, en espagnol ou en anglais."}};</script>
   <script src="/assets/gitania-i18n.js?v=2"></script>
 <script>
 (function () {
   "use strict";
   var TRACKS = {
-    es: { src: "/assets/tienda/el-matasuenos-narrado-es.m4a", dl: "El-Matasuenos.m4a", title: "El Matasueños", by: "Tania Alemán Esquivel para Gitania", cover: "/assets/tienda/matasuenos-portada", dur: 394.38 },
-    en: { src: "/assets/tienda/the-dream-killer-narrated-en.m4a", dl: "The-Dream-Killer.m4a", title: "The Dream-Killer", by: "Tania Alemán Esquivel for Gitania", cover: "/assets/tienda/matasuenos-portada-en", dur: 355.27 },
-    fr: { src: "/assets/tienda/le-tueur-de-reves-raconte-fr.m4a", dl: "Le-Tueur-de-reves.m4a", title: "Le Tueur de rêves", by: "Tania Alemán Esquivel pour Gitania", cover: "/assets/tienda/matasuenos-portada-fr", dur: 368.66 }
+    es: { src: "/assets/tienda/el-matasuenos-narracion-serena-es.m4a", dl: "El-Matasuenos.m4a", title: "El Matasueños", by: "Tania Alemán Esquivel para Gitania", cover: "/assets/tienda/matasuenos-portada", dur: 399.17 },
+    en: { src: "/assets/tienda/the-dream-killer-narration-calm-en.m4a", dl: "The-Dream-Killer.m4a", title: "The Dream-Killer", by: "Tania Alemán Esquivel for Gitania", cover: "/assets/tienda/matasuenos-portada-en", dur: 364.55 },
+    fr: { src: "/assets/tienda/le-tueur-de-reves-narration-calme-fr.m4a", dl: "Le-Tueur-de-reves.m4a", title: "Le Tueur de rêves", by: "Tania Alemán Esquivel pour Gitania", cover: "/assets/tienda/matasuenos-portada-fr", dur: 453.26 }
   };
   var L = {
     es: { kicker: "Audiolibro", play: "Reproducir", pause: "Pausar", back: "Retroceder 15 segundos", fwd: "Avanzar 15 segundos", seek: "Progreso del audio", speed: "Velocidad de reproducción" },
@@ -264,7 +259,6 @@ html[lang="fr"] .ms-lang-fr { display: block; }
   var seek = document.getElementById("gp-seek"), elapsed = document.getElementById("gp-elapsed"), remain = document.getElementById("gp-remain");
   var speedBtn = document.getElementById("gp-speed"), dl = document.getElementById("ms-dl");
   var coverPic = document.getElementById("ms-cover-webp"), coverImg = document.getElementById("ms-cover-img");
-  var thumb = document.getElementById("gp-thumb");
   var lang = "es", speedIdx = 0, seeking = false;
   function curLang() {
     var l = (window.gitaniaLang && window.gitaniaLang()) || document.documentElement.lang || "es";
@@ -272,7 +266,7 @@ html[lang="fr"] .ms-lang-fr { display: block; }
   }
   function fmt(t) {
     if (!isFinite(t) || t < 0) t = 0;
-    t = Math.floor(t);
+    t = Math.round(t);
     var m = Math.floor(t / 60), s = t % 60;
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
@@ -350,13 +344,9 @@ html[lang="fr"] .ms-lang-fr { display: block; }
       seeking = false;
       seek.value = "0";
     }
-    document.getElementById("gp-kicker").textContent = s.kicker;
-    document.getElementById("gp-title").textContent = t.title;
-    document.getElementById("gp-by").textContent = t.by;
     backBtn.setAttribute("aria-label", s.back);
     fwdBtn.setAttribute("aria-label", s.fwd);
     seek.setAttribute("aria-label", s.seek);
-    thumb.src = t.cover + ".webp";
     if (coverPic) coverPic.srcset = t.cover + ".webp";
     if (coverImg) coverImg.src = t.cover + ".jpg";
     if (dl) { dl.href = t.src; dl.setAttribute("download", t.dl); }
