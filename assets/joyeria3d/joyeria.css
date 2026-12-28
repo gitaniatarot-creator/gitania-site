@@ -864,3 +864,74 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
   }
   .libro-texto .libro-pie,.libro-pie,.libro-hoja.comp-1 .libro-pie{font-size:14.5px}
 }
+
+/* ================= 27 dic 2026: canastita y Arma tu joya cómodas en celular ================= */
+.bk-scroll,.bk-foot{display:contents}
+/* el aviso de arriba repetía lo que ya dice el bloque de envío */
+#bkShip:has(+ #envZona:not([hidden])){display:none}
+
+@media (max-width:1100px){
+ /* main crea su propia capa: sin esto el encabezado del sitio quedaba encima de la hoja */
+ main:has(.basket.open){z-index:60}
+ .basket.open{top:0;bottom:0;height:100dvh}
+ .basket.open .bk-body{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;border-radius:0;border-left:0;border-right:0;padding:calc(14px + env(safe-area-inset-top)) 18px 0}
+ .basket.open .bk-head{flex:0 0 auto;gap:12px;padding:0 0 12px;border-bottom:1px solid rgba(226,240,255,.14)}
+ .basket.open .bk-head .bk-ico{width:52px;height:52px}
+ .basket.open .bk-head h2{font-size:24px}
+ .basket.open .bk-head .bk-total{margin-top:2px;font-size:13px}
+ .basket.open .bk-head .bk-total b{display:inline;font-size:20px;margin-left:6px}
+ .basket.open .bk-scroll{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 0 20px}
+ .basket.open .bk-foot{flex:0 0 auto;display:flex;align-items:center;gap:14px;margin:0 -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,240,255,.16);background:#00204f;box-shadow:0 -14px 30px -18px rgba(0,0,0,.7)}
+ .bk-foot-total{flex:1 1 auto;min-width:0;margin:0;font-size:12.5px;line-height:1.25;color:rgba(226,240,255,.74)}
+ .bk-foot-total b{display:block;font-size:20px;color:#eef6ff;white-space:nowrap}
+ .basket.open .bk-foot .btn{flex:0 0 auto;width:auto;min-width:46%;min-height:50px;margin:0;padding:12px 22px;font-size:16px}
+ /* la pieza primero, luego el envío */
+ .basket.open .bk-list{order:1;margin:0 0 18px}
+ .basket.open #bkShip{order:2}
+ .basket.open #envZona{order:3}
+ .basket.open #bkDesg{order:4;margin:16px 0 0}
+ .basket.open .bk-moneda{order:5}
+ .basket.open .envio{order:6;margin-top:22px}
+ .basket.open .bk-status{order:7}
+ .basket.open .bk-list li{padding:12px 0}
+ /* con los datos de envío abiertos, el botón de Mercado Pago se queda a la vista */
+ .basket.open .bk-body:has(.envio:not([hidden])) .bk-foot #bkPay{display:none}
+ .basket.open .envio #envGo{position:sticky;bottom:0;z-index:2;min-height:50px;font-size:16px;box-shadow:0 -10px 24px -8px #00204f}
+}
+@media (min-width:1101px){.bk-foot-total{display:none}}
+
+/* campos de 16 px o más: el iPhone no hace zoom al escribir */
+.envz-pais-btn,.envz .envz-cp,.envz .envz-buscar,.envio input,.field input{font-size:16px}
+.envz-serv{font-size:15px;min-height:44px}
+.envz-pais-btn,.envz .envz-cp{min-height:46px}
+.envz{padding:16px 14px;margin:0 0 4px}
+.envz-row{gap:12px}
+.envz-servs{gap:10px;margin-top:14px}
+.envz-res{margin-top:12px}
+
+/* ---- Arma tu joya en celular: el dibujo se queda arriba, compacto, mientras eliges ---- */
+@media (max-width:860px){
+ #configura .cfg{display:flex;flex-direction:column;gap:22px}
+ #configura .cfg-preview{display:contents}
+ #configura .lam-paper{order:0;position:sticky;top:calc(76px + env(safe-area-inset-top));z-index:6;
+  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:stretch;
+  max-width:none;width:100%;margin:0;padding:8px 8px 8px 24px;
+  box-shadow:0 18px 34px -16px rgba(0,0,0,.9),0 0 0 1px rgba(210,232,255,.35)}
+ #configura .lam-paper::before{left:5px;top:10px;bottom:10px;width:12px;background-size:12px 22px}
+ #configura .lam-paper::after{inset:5px 5px 5px 21px}
+ #configura .lam-paper .stage.lam{max-width:none;width:100%;margin:0;align-self:center}
+ #configura .lam-ficha{border-top:0;border-left:1px solid rgba(232,244,255,.45);padding:8px 8px 8px 12px;display:flex;flex-direction:column;justify-content:center}
+ #configura .lam-ficha .lf-t{font-size:10px;letter-spacing:.18em;margin:0 0 4px}
+ #configura .lam-ficha .lf-row{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0}
+ #configura .lam-ficha .lf-k{font-size:9.5px;letter-spacing:.16em}
+ #configura .lam-ficha .lf-v{font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+ #configura .lam-ficha .lf-sig{display:none}
+ #configura .cfg-steps{order:1}
+ #configura .medida-box{order:2}
+ #configura .lam-cap{order:3}
+ #configura .sum-t{order:4}
+ #configura .sum-p{order:5}
+ #configura #addCfg{order:6;min-height:50px}
+ #configura .cfg-preview > .fine{order:7}
+ #configura .step{margin-top:4px}
+}

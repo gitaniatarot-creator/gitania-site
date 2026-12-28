@@ -76,15 +76,18 @@ function diasTxt(d) { if (!d) return ""; return d[0] === d[1] ? tr("dias1").repl
     root = document.createElement("div"); root.className = "envz"; root.id = "envZona";
     ship.parentNode.insertBefore(root, ship.nextSibling);
     root.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-pais]");
+      var b = e.target.closest("button[data-pais]"); /* solo las opciones de la lista: <html> también lleva data-pais (país detectado) */
       if (b) { st.pais = b.dataset.pais; st.elegido = true; try { document.dispatchEvent(new CustomEvent("gitania:destino")); } catch (x) {} st.cp = ""; guardar(); render(); syncForm(); avisar(); var cp = root.querySelector(".envz-cp"); if (cp) cp.focus(); return; }
       var s = e.target.closest("[data-serv]");
-      if (s) { st.servicio = s.dataset.serv; guardar(); render(); avisar(); return; }
+      if (s) { var cpT = root.querySelector(".envz-cp"); if (cpT && cpT.value !== st.cp) st.cp = cpT.value; st.servicio = s.dataset.serv; guardar(); render(); avisar(); return; }
       if (e.target.closest(".envz-pais-btn")) { abrir(!root.querySelector(".envz-lista").hidden ? false : true); }
     });
     root.addEventListener("input", function (e) {
       if (e.target.classList.contains("envz-buscar")) { filtrar(e.target.value); return; }
       if (e.target.classList.contains("envz-cp")) { st.cp = e.target.value; guardar(); pintarResultado(); syncForm(); avisar(); }
+    });
+    root.addEventListener("change", function (e) {
+      if (e.target.classList && e.target.classList.contains("envz-cp") && e.target.value !== st.cp) { st.cp = e.target.value; guardar(); pintarResultado(); syncForm(); avisar(); }
     });
     root.addEventListener("keydown", function (e) { if (e.key === "Escape") abrir(false); });
     document.addEventListener("click", function (e) { if (root && !root.contains(e.target)) abrir(false); });
@@ -127,7 +130,7 @@ function diasTxt(d) { if (!d) return ""; return d[0] === d[1] ? tr("dias1").repl
       '<div class="envz-row">' +
       '<div class="envz-f envz-pais"><span class="envz-l" id="envzPaisL">' + esc(tr("pais")) + '</span><button type="button" class="envz-pais-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="envzPaisL"><span class="envz-flag" aria-hidden="true">' + p[1] + '</span><span class="envz-pn">' + esc(t3(p[5])) + '</span><span aria-hidden="true">▾</span></button>' +
       '<div class="envz-lista" hidden><input type="text" class="envz-buscar" placeholder="' + esc(tr("buscar")) + '" aria-label="' + esc(tr("buscar")) + '" autocomplete="off"><ul role="listbox">' + ops + '</ul><p class="envz-nada" hidden>' + esc(tr("nada")) + '</p></div></div>' +
-      '<label class="envz-f envz-cpf"><span class="envz-l">' + esc(tr("cp")) + '</span><input type="text" class="envz-cp" value="' + esc(st.cp) + '" autocomplete="postal-code" inputmode="' + (p[0] === "MX" || /^\^?\\d/.test(p[3]) ? "numeric" : "text") + '" maxlength="12" placeholder="' + esc(p[4]) + '"></label>' +
+      '<label class="envz-f envz-cpf"><span class="envz-l">' + esc(tr("cp")) + '</span><input type="text" class="envz-cp" value="' + esc(st.cp) + '" autocomplete="postal-code" inputmode="' + (p[0] === "MX" || /^\^?\\d/.test(p[3]) ? "numeric" : "text") + '" maxlength="' + (p[0] === "MX" ? "5" : "12") + '" placeholder="' + esc(p[4]) + '"></label>' +
       '</div>' +
       '<div class="envz-servs" role="group" aria-label="' + esc(tr("servicio")) + '">' + serv + '</div>' +
       '<div class="envz-res" aria-live="polite"></div>';

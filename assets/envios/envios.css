@@ -4,7 +4,7 @@
 .envz-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .envz-f{display:flex;flex-direction:column;gap:4px;position:relative;min-width:0}
 .envz-l{font-size:12px;color:rgba(255,247,232,.75)}
-.envz-pais-btn,.envz .envz-cp,.envz .envz-buscar{width:100%;min-width:0;padding:9px 10px;border-radius:11px;border:1px solid rgba(255,247,232,.22);background:rgba(255,247,232,.06);color:#fff7e8;font:inherit;font-size:14px;text-align:left}
+.envz-pais-btn,.envz .envz-cp,.envz .envz-buscar{width:100%;min-width:0;padding:9px 10px;border-radius:11px;border:1px solid rgba(255,247,232,.22);background:rgba(255,247,232,.06);color:#fff7e8;font:inherit;font-size:16px;text-align:left}
 .envz-pais-btn{display:flex;align-items:center;gap:7px;cursor:pointer}
 .envz-pn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .envz-flag{font-size:18px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -17,7 +17,7 @@
 .envz-nada{margin:6px 2px 0;font-size:13px;color:rgba(255,247,232,.7)}
 .envz .envz-cp[aria-invalid="true"]{border-color:#ff9c86}
 .envz-servs{display:flex;gap:6px;margin-top:9px}
-.envz-serv{flex:1;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,247,232,.25);background:transparent;color:#fff7e8;font:inherit;font-size:13.5px;cursor:pointer}
+.envz-serv{flex:1;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,247,232,.25);background:transparent;color:#fff7e8;font:inherit;font-size:15px;cursor:pointer}
 .envz-serv[aria-pressed="true"]{background:linear-gradient(180deg,#f1d27f,#d9ac3a);border-color:#e3bb52;color:#1a1608;font-weight:700}
 .envz-res{margin-top:9px}
 .envz-res p{margin:3px 0}

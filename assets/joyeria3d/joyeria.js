@@ -528,10 +528,11 @@ function renderCart(bump) {
  $("envGo").textContent = T.quote || (EV && EV.cotizar) ? tr("env.goq") : tr("env.go");
  $("envFine").textContent = T.quote ? tr("gold.note") : tr("env.fine");
  if (!n) $("envio").hidden = true;
+ var t3b = $("bkTot3"); if (t3b) t3b.textContent = n ? tg : "$0 MXN";
  if (bump) { document.querySelectorAll(".bk-ico").forEach(function (el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }); var tb = $("bkTot"); tb.classList.remove("bump"); void tb.offsetWidth; tb.classList.add("bump"); }
 }
 function orderText(d) {
- var T = total(), EV = envioCalc(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + " — " + itemDesc(p) + (p.nota ? " — Nota: " + p.nota : "") + " — " + (v == null ? "cotización" : money(v)); });
+ var T = total(), EV = envioCalc(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + ", " + itemDesc(p) + (p.nota ? ", Nota: " + p.nota : "") + ", " + (v == null ? "cotización" : money(v)); });
  var s = "Hola Gitania, quiero esta joya de Gitania:\n" + lines.join("\n") + "\nTotal: " + (T.quote ? (T.s ? money(T.s) + " + oro por cotizar" : "oro por cotizar") : money(T.s));
  if (EV && EV.estado === "ok") s += "\nEnvío (" + (EV.servicio === "expres" ? "exprés" : "estándar") + ", " + EV.paisNombre + "): " + (EV.incluido ? "incluido" : money(EV.precio)) + "\nTotal con envío: " + money(T.s + EV.precio);
  else if (EV && EV.cotizar) s += "\nEnvío a " + EV.paisNombre + (EV.cp ? ", CP " + EV.cp : "") + ": por cotizar";
@@ -539,7 +540,21 @@ function orderText(d) {
  return s;
 }
 function waUrl(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+/* celular y tableta: la canastita se vuelve una hoja de alto completo con encabezado fijo,
+   contenido que se desplaza solo y un pie fijo con el total y el botón de pago */
+function armarHoja() {
+ var body = $("bkBody"); if (!body || body.querySelector(".bk-scroll")) return;
+ var scroll = document.createElement("div"); scroll.className = "bk-scroll";
+ var foot = document.createElement("div"); foot.className = "bk-foot";
+ var mover = Array.prototype.filter.call(body.children, function (el) { return !el.classList.contains("bk-head"); });
+ mover.forEach(function (el) { scroll.appendChild(el); });
+ var tot = document.createElement("p"); tot.className = "bk-foot-total";
+ tot.innerHTML = '<span data-s="bk.total">' + esc(tr("bk.total")) + '</span> <b id="bkTot3"></b>';
+ foot.appendChild(tot); foot.appendChild(scroll.querySelector("#bkPay"));
+ body.appendChild(scroll); body.appendChild(foot);
+}
 function bindCart() {
+ armarHoja();
  if (window.GitaniaEnvios) window.GitaniaEnvios.onChange(function () { renderCart(false); });
  document.addEventListener("gitania:moneda", function () { renderCart(false); });
  $("bkList").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (!b) return; cart = cart.filter(function (p) { return p.uid !== b.dataset.rm; }); save(); renderCart(true); renderGrid(); });
