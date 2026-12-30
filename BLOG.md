@@ -113,6 +113,11 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 - Imagen social: `assets/og/og-<slug>.jpg`, 1200×630, menos de 300 KB. El texto a la izquierda y la ilustración a la derecha. Actualiza también `og:image:alt`.
 - Si cambia la ilustración, se actualizan también el `alt` y el pie de figura en ES, EN y FR.
 
+## Ilustraciones reservadas (30 dic 2026)
+
+- Antes de generar ilustraciones nuevas, revisa /workspace/gitania/blog-opciones/reservadas/INDICE.md.
+- Mientras la imagen del abanico guardada el 30 dic 2026 (abanico-turquesa-cobre-mujer-lago-estrellado) siga sin usarse, elige un próximo tema con el que encaje de verdad y ofrécela sin cambios como una de las dos opciones para que Tania la apruebe. A Tania le encantó explícitamente, por lo que la precaución sobre el estilo asiático no se aplica a esta imagen. Una vez publicada, márcala como usada en INDICE.md.
+
 ## Pies de foto (regla de Gitania, 11 dic 2026)
 
 - **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `Tania Alemán Esquivel para Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. Tania Alemán Esquivel para Gitania`.
