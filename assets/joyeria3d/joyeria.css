@@ -1002,3 +1002,33 @@ body.arrastrando{cursor:grabbing;-webkit-user-select:none;user-select:none}
 @media (max-width:860px){#lamina .lam-x{width:15px;height:15px;font-size:11px;line-height:13px}}
 /* en pantallas táctiles la × del dibujo se oculta: el navegador le reasigna toques de la piedra. Para quitar: la × de la lista o arrastrar fuera */
 @media (hover:none),(pointer:coarse){#lamina .lam-x{display:none}}
+
+/* ================= tejidos, modelos y línea de estilógrafo aprobados el 18 dic 2026 (portados el 31 dic 2026) ================= */
+/* el material se ve en el dibujo: trazo del metal elegido encima del plano (todas las vistas) */
+.stage.lam .lam-metal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:lamFade .6s ease both}
+/* los trazos del tejido toman el color del metal: cuando el trazo de color ya está, se oculta el trazo blanco del plano */
+.lam-paper .stage.lam.metal-listo .lam-base,
+.lam-paper .stage.lam.metal-listo.swap .lam-base{opacity:0;animation:none}
+/* ================= 18 dic 2026, cascarón de variantes, modelos y puntos (propuesta local, sin publicar) ================= */
+.stage.lam .lam-punto{position:absolute;height:auto;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen}
+/* el punto se ve en trazo claro de lápiz; el color del material llegará al calibrar */
+.lam-variantes{position:relative;z-index:4;grid-column:1 / -1;padding:6px 10px 8px;display:flex;flex-direction:column;gap:5px;border-top:1px solid rgba(232,244,255,.35)}
+.lam-variantes .vr-row{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lam-variantes .vr-t{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e7f3ff;opacity:.9}
+.lam-variantes .vr-list{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.lam-variantes .vr-b{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;max-width:190px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid rgba(226,240,255,.45);background:rgba(255,255,255,.06);color:#eef6ff;font:inherit;font-size:12.5px;line-height:1.15;text-align:left;cursor:pointer}
+.lam-variantes .vr-b[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#0d2a55;border-color:#fff}
+.lam-variantes .vr-ico{flex:0 0 auto;width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 1px rgba(226,240,255,.5)}
+.lam-variantes .vr-none{display:inline-flex;align-items:center;justify-content:center;color:#5a6b80;font-size:16px}
+/* piedra real (cianita de la foto de Tania) encima del metal: nunca se tiñe */
+.stage.lam .lam-piedra-real{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3}
+
+/* piedras dibujadas con lápices de color en su hueco, debajo de los trazos (Tania, 18 dic 2026, 10:40) */
+.stage.lam .lam-piedra-lapiz{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:0}
+.stage.lam .lam-metal{z-index:1}
+
+/* piedras siempre en primer plano, encima de los trazos del alambre y del tejido (Tania, 18 dic 2026, 11:32) */
+.stage.lam .lam-st{z-index:2}
+.stage.lam .lam-piedra-lapiz{z-index:2}
+.lam-mini .lam-metal,.lam-mini .lam-piedra-real{display:none}
+@media (max-width:860px){.lam-variantes{padding:5px 6px 6px}.lam-variantes .vr-b{font-size:12px;max-width:160px}.lam-variantes .vr-ico{width:26px;height:26px}}

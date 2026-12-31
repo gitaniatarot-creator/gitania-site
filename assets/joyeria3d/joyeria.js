@@ -134,14 +134,72 @@ var INTENCIONES = [["proteccion",{es:"Protección",en:"Protection",fr:"Protectio
 var IMAP = {}; INTENCIONES.forEach(function (i) { IMAP[i[0]] = i[1]; });
 function metalById(id) { for (var i = 0; i < METALES.length; i++) if (METALES[i].id === id) return METALES[i]; return METALES[0]; }
 function tipoById(id) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].id === id) return TIPOS[i]; return TIPOS[0]; }
+/* ===== Cascarón de variantes de tejido, modelos y puntos (18 dic 2026, propuesta local, sin publicar) =====
+   Cada variante o modelo tiene su dibujo a lápiz base en lamina/variantes/. «actual» es el plano de siempre.
+   Los modelos de aretes y anillo son PROPUESTAS sacadas de sus fotos y de su catálogo; Tania decide cuáles quedan. */
+var VARIANTES = {
+ collar: [
+  ["actual", {"es": "Tejido actual", "en": "Current weave", "fr": "Tissage actuel"}],
+  ["tubo", {"es": "Tubo tejido delgado", "en": "Slim woven tube", "fr": "Tube tissé fin"}],
+  ["plano", {"es": "Tejido plano ancho", "en": "Wide flat weave", "fr": "Tissage plat large"}],
+  ["nudos", {"es": "Cadena con nudos de aros y cuentas", "en": "Chain with ring knots and beads", "fr": "Chaîne à nœuds d'anneaux et perles"}],
+  ["cordon", {"es": "Cordón trenzado fino", "en": "Fine braided cord", "fr": "Cordon tressé fin"}],
+ ],
+ pulsera: [
+  ["actual", {"es": "Tejido actual", "en": "Current weave", "fr": "Tissage actuel"}],
+  ["tubo", {"es": "Tubo tejido delgado", "en": "Slim woven tube", "fr": "Tube tissé fin"}],
+  ["plano", {"es": "Tejido plano ancho", "en": "Wide flat weave", "fr": "Tissage plat large"}],
+  ["nudos", {"es": "Cadena con nudos de aros y cuentas", "en": "Chain with ring knots and beads", "fr": "Chaîne à nœuds d'anneaux et perles"}],
+  ["cordon", {"es": "Cordón trenzado fino", "en": "Fine braided cord", "fr": "Cordon tressé fin"}],
+ ],
+ aretes: [
+  ["espiral", {"es": "Espiral con piedra", "en": "Spiral with stone", "fr": "Spirale avec pierre"}],
+  ["cadenita", {"es": "Cadenita de aros", "en": "Ring chain", "fr": "Chaînette d'anneaux"}],
+  ["corta", {"es": "Placa corta con piedra en bruto", "en": "Short plate with rough stone", "fr": "Plaque courte avec pierre brute"}],
+  ["asimetrica", {"es": "Placa vertical asimétrica con cianita", "en": "Asymmetric vertical plate with kyanite", "fr": "Plaque verticale asymétrique avec cyanite"}],
+  ["piedra", {"es": "Poste con piedra en bruto pequeña", "en": "Post with small rough stone", "fr": "Tige avec petite pierre brute"}]
+ ],
+ anillo: [
+  ["actual", {"es": "Modelo actual", "en": "Current model", "fr": "Modèle actuel"}],
+  ["banda", {"es": "Banda tejida ancha con laja", "en": "Wide woven band with slab", "fr": "Large bande tissée avec plaque"}],
+  ["crochet", {"es": "Tejido de crochet con piedra", "en": "Crochet weave with stone", "fr": "Tissage crochet avec pierre"}],
+  ["tubo", {"es": "Tubo tejido", "en": "Woven tube", "fr": "Tube tissé"}],
+  ["espirales", {"es": "Espirales laterales", "en": "Side spirals", "fr": "Spirales latérales"}],
+  ["laja", {"es": "Piedra en bruto montada", "en": "Mounted rough stone", "fr": "Pierre brute montée"}]
+ ]
+};
+/* puntos del catálogo de Tania, como detalle opcional */
+var PUNTOS = [
+ ["ninguno", {"es": "Sin punto", "en": "No stitch", "fr": "Sans point"}],
+ ["gota", {"es": "Gota envuelta", "en": "Wrapped drop", "fr": "Goutte enroulée"}],
+ ["triangulo", {"es": "Triángulo tejido", "en": "Woven triangle", "fr": "Triangle tissé"}],
+ ["flor", {"es": "Flor", "en": "Flower", "fr": "Fleur"}],
+ ["ocho", {"es": "Trenzado en ocho", "en": "Figure-eight braid", "fr": "Tresse en huit"}],
+ ["ovalo", {"es": "Óvalo tejido", "en": "Woven oval", "fr": "Ovale tissé"}],
+ ["espiral", {"es": "Espiral", "en": "Spiral", "fr": "Spirale"}],
+ ["cadenita", {"es": "Cadenita de aros", "en": "Ring chain", "fr": "Chaînette d'anneaux"}],
+ ["nudo4", {"es": "Nudo de cuatro aros", "en": "Four-ring knot", "fr": "Nœud de quatre anneaux"}],
+ ["flor-aros", {"es": "Flor de aros", "en": "Ring flower", "fr": "Fleur d'anneaux"}]
+];
+var VT = { tejido:{es:"Tejido",en:"Weave",fr:"Tissage"}, modelo:{es:"Modelo",en:"Model",fr:"Modèle"}, punto:{es:"Punto (detalle opcional)",en:"Stitch (optional detail)",fr:"Point (détail facultatif)"} };
+function listaVar(tipo) { return VARIANTES[tipo] || []; }
+function varianteDe(p) { var l = listaVar(p.tipo), v = (p.variantes && p.variantes[p.tipo]) || "actual"; for (var i = 0; i < l.length; i++) if (l[i][0] === v) return v; for (var j = 0; j < l.length; j++) if (l[j][0] === "actual") return "actual"; return l.length ? l[0][0] : "actual"; }
+function puntoDe(p) { var v = p.punto || "ninguno"; for (var i = 0; i < PUNTOS.length; i++) if (PUNTOS[i][0] === v) return v; return "ninguno"; }
+function nombreVar(tipo, v) { var l = listaVar(tipo); for (var i = 0; i < l.length; i++) if (l[i][0] === v) return t3(l[i][1]); return ""; }
+function nombrePunto(v) { for (var i = 0; i < PUNTOS.length; i++) if (PUNTOS[i][0] === v) return t3(PUNTOS[i][1]); return ""; }
+function varImg(tipo, v) { return "/assets/joyeria3d/lamina/variantes/" + tipo + "-" + v + ".webp?v=" + LAMV; }
+function puntoImg(v) { return "/assets/joyeria3d/lamina/variantes/punto-" + v + ".webp?v=" + LAMV; }
+/* dónde se apoya el punto, en % de la lámina: [centro x, centro y, ancho] */
+var PUNTO_POS = { collar:[50, 84, 15], pulsera:[50, 76, 15], anillo:[50, 24, 13], aretes:[50, 80, 12] };
 function opOf(m, op) { for (var i = 0; i < m.ops.length; i++) if (m.ops[i][0] === op) return m.ops[i]; return m.ops[0]; }
 function basePrice(metal, op) { if (metal === "oro") return null; if (metal === "plata") return opOf(METALES[1], op)[3] || 999; return 999; }
 function priceOf(p) { var b = basePrice(p.metal, p.op); return b == null ? null : b + p.piedras.length * PRECIO_PIEDRA; }
 function gemBg(id) { var p = PMAP[id]; if (!p) return "#ccc"; return "radial-gradient(circle at 34% 30%," + p[2] + " 0%," + p[3] + " 78%)"; }
 
 /* ---------- estado ---------- */
-var cfg = { tipo:"pulsera", metal:"cobre", op:"criterio", piedras:["amatista"], intencion:"claridad", nota:"", medida:"", ref:null, refName:null, forma:"redondo", broche:"gancho" };
+var cfg = { tipo:"pulsera", metal:"cobre", op:"criterio", piedras:["amatista"], intencion:"claridad", nota:"", medida:"", ref:null, refName:null, forma:"redondo", broche:"gancho", variantes:{}, punto:"ninguno" };
 var cart = []; try { cart = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { cart = []; }
+cart.forEach(function (c) { soloPlataUOro(c); }); /* canastita guardada: aretes en cobre pasan a plata (18 dic 2026) */
 function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
 
 /* ---------- vista previa SVG de la pieza ---------- */
@@ -181,7 +239,7 @@ function drawPiece(p) {
 
 
 /* ---------- lámina de taller: ensamblador a lápiz y acuarela (bases y piedras reales en capas) ---------- */
-var LAMV = "17";
+var LAMV = "18t";
 /* garras del engaste: solo las uñas y el labio frontal se dibujan encima de la piedra */
 var LAMGARRAS = ""; /* ya no se dibujan garras encima de la piedra */
 /* medida de la persona (Gitania, 15 dic 2026): receptáculo para escribirla mientras arma su joya */
@@ -238,15 +296,57 @@ var EA = {
 function formaOf(p) { for (var i = 0; i < FORMAS.length; i++) if (FORMAS[i][0] === p.forma) return FORMAS[i]; return FORMAS[0]; }
 function brocheOf(p) { for (var i = 0; i < BROCHES.length; i++) if (BROCHES[i][0] === p.broche) return BROCHES[i]; return BROCHES[0]; }
 function aretesBaseName(p) { var f = formaOf(p)[0], b = brocheOf(p)[0]; return "aretes" + (f === "redondo" ? "" : "-" + f) + (b === "poste" ? "-poste" : ""); }
-function aretesDesc(p) { return t3(formaOf(p)[1]) + " · " + t3(EA.brocheL) + " " + t3(brocheOf(p)[1]).toLowerCase(); }
+/* aretes: desde el 18 dic todos los modelos son de poste; la ficha dice el modelo elegido */
+var POSTE_TXT = {es:"de poste",en:"post",fr:"à tige"};
+function aretesDesc(p) { return nombreVar("aretes", varianteDe(p)) + " · " + t3(POSTE_TXT); }
 function lamBase(p) { var m = p.metal === "cobre" ? "cobre-" + (p.op || "criterio") : p.metal; return "/assets/joyeria3d/lamina/base/" + (p.tipo === "aretes" ? aretesBaseName(p) : p.tipo) + "-" + m + ".webp?v=" + LAMV; }
 /* anillo: piedra que embona en el asiento del engaste (silueta del hueco, sin halo de papel) */
 function lamRingStone(id) { return "/assets/joyeria3d/lamina/st/anillo/" + id + ".webp?v=" + LAMV; }
 /* lámina azul: el mismo boceto sin la aguada de acuarela, solo el trazo (un plano por forma) */
-function lamPlano(p) { return "/assets/joyeria3d/lamina/plano/" + (p.tipo === "aretes" ? aretesBaseName(p) : p.tipo) + ".webp?v=" + LAMV; }
+function lamPlano(p) { var v = varianteDe(p); if (v !== "actual") return varImg(p.tipo, v); return "/assets/joyeria3d/lamina/plano/" + (p.tipo === "aretes" ? aretesBaseName(p) : p.tipo) + ".webp?v=" + LAMV; }
 function lamStone(id) { return "/assets/joyeria3d/lamina/st/" + id + ".webp?v=" + LAMV; }
 function deg(r) { return r * 180 / Math.PI; }
 /* posiciones en % de la lámina (medidas sobre cada boceto a lápiz y acuarela) */
+/* piedras arrastradas sobre los tejidos y modelos del 18 dic: cada dibujo tiene su propia forma,
+   asi que las posiciones se ajustan a cada uno (medidas sobre cada plano de variante). */
+function lamSlotsVar(p, ids) {
+ var tipo = p.tipo, v = varianteDe(p), n = ids.length, out = [];
+ if (v === "actual") return null;
+ if (tipo === "pulsera") {
+  ids.forEach(function (id, i) { var a = Math.PI / 2 + (i - (n - 1) / 2) * 0.33, x = 50 + 36 * Math.cos(a), y = 46.5 + 23.8 * Math.sin(a);
+   out.push({ id:id, i:i, k:id + i, x:x, y:y, s:8.5 * (0.85 + 0.15 * Math.sin(a)), r:deg(Math.atan2(23.8 * Math.cos(a), -36 * Math.sin(a))) - 180, sy:.9 }); });
+  return out;
+ }
+ if (tipo === "collar") {
+  var pend = { nudos:[49.9, 82.2, 5.2], cordon:[50.0, 77.0, 5.4] }[v];
+  ids.forEach(function (id, i) {
+   if (i === 0 && pend) { out.push({ id:id, i:i, k:id + i, x:pend[0], y:pend[1], s:pend[2], r:0, sy:1 }); return; }
+   var m = pend ? i : i + 1, left = m % 2 === 1, k = Math.ceil(m / 2), dx = 9.5 * k, x = 50 + (left ? -dx : dx);
+   var y = (v === "plano" ? 75.0 : 74.3) - 0.0195 * dx * dx;
+   out.push({ id:id, i:i, k:id + i, x:x, y:y, s:6.2, r:deg(Math.atan(-0.039 * (x - 50))), sy:1, left:left });
+  });
+  return out;
+ }
+ if (tipo === "anillo") {
+  var S = { banda:[50.2, 34.0, 16.4], crochet:[49.9, 38.4, 11.0], espirales:[50.0, 36.1, 10.0], laja:[50.3, 32.6, 20.0], tubo:[50.0, 38.6, 9.0] }[v] || [50, 36, 11];
+  ids.forEach(function (id, i) {
+   if (i === 0) { out.push({ id:id, i:i, k:id + i, x:S[0], y:S[1], s:S[2], r:0, sy:1 }); return; }
+   var a = Math.PI / 2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.36; out.push({ id:id, i:i, k:id + i, x:51 + 31 * Math.cos(a), y:56.5 + 12 * Math.sin(a), s:7.5, r:deg(Math.atan2(12 * Math.cos(a), -31 * Math.sin(a))) - 180, sy:.85 });
+  });
+  return out;
+ }
+ if (tipo === "aretes") {
+  if (v === "asimetrica") return [];
+  var E = { espiral:[[36.7, 64.1], [63.4, 63.7], 8.6], cadenita:[[36.6, 64.1], [63.3, 64.4], 6.8], corta:[[35.9, 52.4], [64.9, 46.8], 9.0], piedra:[[37.7, 51.5], [62.1, 51.7], 11.0] }[v];
+  if (!E) return null;
+  [0, 1].forEach(function (side) {
+   ids.forEach(function (id, i) { var cx = E[side][0], cy = E[side][1] - i * (E[2] * 0.9);
+    out.push({ id:id, i:i, side2:side, k:id + i + "_" + side, x:cx, y:cy, s:E[2] * (i ? 0.8 : 1), r:0, sy:1, side:side }); });
+  });
+  return out;
+ }
+ return null;
+}
 function lamSlots(tipo, ids) {
  var n = ids.length, out = [];
  if (tipo === "pulsera") {
@@ -290,8 +390,11 @@ function lamLabels(tipo, slots) {
 }
 var lamPrev = {};
 function lamHTML(p, mini) {
- var ids = p.piedras.slice(0, MAX_PIEDRAS), slots = lamSlots(p.tipo, ids), h = "", now = {}, bsrc = mini ? lamBase(p) : lamPlano(p);
+ var ids = p.piedras.slice(0, MAX_PIEDRAS), slots = lamSlotsVar(p, ids) || lamSlots(p.tipo, ids), h = "", now = {}, bsrc = mini ? lamBase(p) : lamPlano(p);
+ if (mini && varianteDe(p) !== "actual") bsrc = lamPlano(p);
  h += '<img class="lam-base" src="' + bsrc + '" alt="" draggable="false">';
+ if (!mini && piedraReal(p)) h += '<img class="lam-piedra-real" src="' + piedraReal(p) + '" alt="" draggable="false">';
+ if (!mini && puntoDe(p) !== "ninguno") { var pp = PUNTO_POS[p.tipo] || [50, 80, 14]; if (p.tipo === "pulsera" && varianteDe(p) !== "actual") pp = [50, 71, 11]; h += '<img class="lam-punto" src="' + puntoImg(puntoDe(p)) + '" alt="" draggable="false" style="left:' + pp[0] + '%;top:' + pp[1] + '%;width:' + pp[2] + '%">'; }
  slots.forEach(function (s) { now[s.k] = 1; var isNew = !mini && !lamPrev[s.k];
   h += '<img class="lam-st' + (s.ring ? " ring" : "") + (isNew ? " drop" : "") + '" data-pi="' + s.i + '"' + (mini ? "" : ' data-side="' + (s.side2 == null ? "" : s.side2) + '"') + ' src="' + (s.ring ? lamRingStone(s.id) : lamStone(s.id)) + '" alt="" draggable="false" style="left:' + s.x.toFixed(2) + '%;top:' + s.y.toFixed(2) + '%;width:' + s.s.toFixed(2) + '%;transform:translate(-50%,-50%) rotate(' + s.r.toFixed(1) + 'deg) scaleY(' + s.sy + ')">';
   /* anillo: las garras quedan abajo y la piedra encima, abarcando todo el asiento (Gitania, 15 dic 2026) */
@@ -328,9 +431,10 @@ function lamHTML(p, mini) {
 function renderLamina() {
  var el = $("lamina"); if (!el) return;
  el.classList.toggle("t-" + cfg.tipo, true); ["pulsera", "collar", "anillo", "aretes"].forEach(function (t) { el.classList.toggle("t-" + t, t === cfg.tipo); });
- var key = cfg.tipo + "|" + cfg.metal + "|" + cfg.op + "|" + cfg.forma + "|" + cfg.broche;
+ var key = cfg.tipo + "|" + cfg.metal + "|" + cfg.op + "|" + cfg.forma + "|" + cfg.broche + "|" + varianteDe(cfg) + "|" + puntoDe(cfg);
  if (el.dataset.k !== key) { lamPrev = {}; el.dataset.k = key; el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
  el.innerHTML = lamHTML(cfg, false);
+ lamMetal(el, cfg);
  el.setAttribute("aria-label", pieceTitle(cfg));
  var cap = $("lamCap"); if (cap) cap.textContent = t3(LS.cap);
  renderFicha();
@@ -355,10 +459,177 @@ var fichaPrev = {};
 function renderFicha() {
  var el = $("lamFicha"); if (!el) return;
  var p = cfg, metal = p.metal === "cobre" ? (p.op === "criterio" ? t3(METALES[0].n) : t3(METALES[0].n) + " " + t3(opOf(METALES[0], p.op)[1]).toLowerCase()) : metalLabel(p);
- var pieza = t3(tipoById(p.tipo).n) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : "");
+ var pieza = t3(tipoById(p.tipo).n) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : (varianteDe(p) !== "actual" ? " · " + nombreVar(p.tipo, varianteDe(p)) : "")) + (puntoDe(p) !== "ninguno" ? " · " + nombrePunto(puntoDe(p)) : "");
  var st = p.piedras.length ? piedrasTxt(p.piedras) : "<em>" + esc(t3(LS.pick)) + "</em>";
+ if (p.tipo === "aretes" && varianteDe(p) === "asimetrica") st = PMAP.cianita ? t3(PMAP.cianita[1]) : "Cianita";
  var rows = [["pieza", t3(LS.piece), esc(pieza)], ["metal", tr("metal"), esc(metal)], ["st", tr("stones"), p.piedras.length ? esc(st) : st], ["int", tr("intent"), esc(intentOf(p))], ["med", t3(MED.k), medidaTxt(p) ? esc(medidaTxt(p)) : "<em>" + esc(t3(MED.falta)) + "</em>"]];
  el.innerHTML = '<p class="lf-t"><span>' + esc(t3(LS.ficha)) + '</span></p>' + rows.map(function (r) { var on = fichaPrev[r[0]] !== undefined && fichaPrev[r[0]] !== r[2]; fichaPrev[r[0]] = r[2]; return '<div class="lf-row"><span class="lf-k">' + esc(r[1]) + '</span><span class="lf-v' + (on ? " on" : "") + '">' + r[2] + '</span></div>'; }).join("") + '<p class="lf-sig"><img class="sig-logo" src="/assets/joyeria3d/logo-g-blanco.webp" alt="Gitania" width="52" height="52">' + esc(t3(LS.sig)) + '</p>';
+}
+/* el material se ve en el dibujo (Tania, 15 dic 2026; 18 dic 2026: los TRAZOS del tejido toman el color).
+   Se toma el boceto a color del metal elegido (cobre en toda su gama, plata u oro). Su tono y saturación dan el color
+   del lápiz; la claridad de cada píxel del boceto da la textura (presión del lápiz y reflejos metálicos).
+   El trazo blanco del plano se oculta cuando el trazo de color ya está puesto, para que el tejido mismo sea de color. */
+var METAL_CACHE = {};
+function hsv(r, g, b) {
+ r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+ if (d > 1e-6) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+ return [h, mx > 0 ? d / mx : 0, mx];
+}
+function hsvRgb(h, s, v) {
+ h = (h % 360) / 60; var i = Math.floor(h), f = h - i, p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f)), r, g, b;
+ switch (i % 6) { case 0: r = v; g = t; b = p; break; case 1: r = q; g = v; b = p; break; case 2: r = p; g = v; b = t; break; case 3: r = p; g = q; b = v; break; case 4: r = t; g = p; b = v; break; default: r = v; g = p; b = q; }
+ return [r * 255, g * 255, b * 255];
+}
+function mediana(arr) { if (!arr.length) return 0; arr.sort(function (a, b) { return a - b; }); return arr[arr.length >> 1]; }
+/* color natural de cada piedra para los trazos de las piedras dibujadas en las variantes (Tania, 18 dic 2026):
+   el color del metal solo va en alambre, placa y poste; la piedra conserva su color.
+   [claro, profundo]. Cianita: tonos medidos en la foto de los aretes de cianita de Tania (attachments e0686d60):
+   mediana [99,120,149], parte oscura [33,52,84]. Las demás piedras: su color profundo de la lista PIEDRAS. */
+var PIEDRA_LAPIZ = {
+ cianita: ["#7e9cc4", "#2f4a78"]
+};
+var PIEDRA_DIBUJADA = { "aretes-asimetrica": "cianita" }; /* modelos cuya piedra dibujada es cianita */
+function piedraNatural(p) {
+ var fija = PIEDRA_DIBUJADA[p.tipo + "-" + varianteDe(p)];
+ var id = fija || (p.piedras && p.piedras.length ? p.piedras[0] : null);
+ if (id && PIEDRA_LAPIZ[id]) return PIEDRA_LAPIZ[id];
+ if (id && PMAP[id]) { var c = PMAP[id][3]; return [mezclaHex(c, "#ffffff", 0.38), mezclaHex(c, "#000000", 0.18)]; }
+ return null; /* sin piedra elegida: la piedra dibujada se queda en lápiz gris, nunca del color del metal */
+}
+function mezclaHex(a, b, t) { var A = hexRgb(a), B = hexRgb(b); return "#" + A.map(function (v, i) { return ("0" + Math.round(v + (B[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+function hexRgb(h) { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+/* piedra real de la foto de Tania encima del dibujo (Tania, 18 dic 2026, 10:19): cianita recortada de su foto de aretes */
+var PIEDRA_REAL = { "aretes-asimetrica": "/assets/joyeria3d/lamina/variantes/piedras/aretes-asimetrica-cianita.webp?v=" + LAMV + "d" };
+function piedraReal(p) { return PIEDRA_REAL[p.tipo + "-" + varianteDe(p)] || null; }
+/* todas las piedras dibujadas con lápices de color dentro de su hueco (Tania, 18 dic 2026, 10:40):
+   una capa por variante y piedra elegida, debajo de los trazos del metal y del alambre */
+var HUECOS_DIB = { "collar-nudos": 1, "collar-cordon": 1, "aretes-espiral": 1, "aretes-cadenita": 1, "aretes-corta": 1, "aretes-piedra": 1, "anillo-banda": 1, "anillo-crochet": 1, "anillo-espirales": 1, "anillo-laja": 1 };
+function piedraLapiz(p) {
+ var k = p.tipo + "-" + varianteDe(p);
+ if (!HUECOS_DIB[k] || !p.piedras || !p.piedras.length || !PMAP[p.piedras[0]]) return null;
+ return "/assets/joyeria3d/lamina/variantes/piedras/lapiz/" + k + "/" + p.piedras[0] + ".webp?v=" + LAMV;
+}
+/* filo de luz más blancuzco en los trazos que definen la silueta (Tania, 18 dic 2026, 12:22): máscara precalculada, mismo metal aclarado hacia blanco */
+var BORDE_FUERZA = 0.86;
+function mascaraBorde(p) {
+ var v = varianteDe(p);
+ if (v !== "actual") return "/assets/joyeria3d/lamina/borde/variantes/" + p.tipo + "-" + v + ".webp?v=" + LAMV;
+ return "/assets/joyeria3d/lamina/borde/plano/" + (p.tipo === "aretes" ? aretesBaseName(p) : p.tipo) + ".webp?v=" + LAMV;
+}
+/* tonos intermedios de lápiz en cobre (Tania, 18 dic 2026, 1:59 PM): sombras cafés/cobre oscuro bajo los cruces y en el volumen bajo de la banda, luces algo más claras arriba */
+var SOMBRA_FUERZA = 0.56, LUZ_FUERZA = 0.36;
+/* 3:08 PM: los mismos tonos intermedios, volumen y contraste en todas las piezas y todos los metales (en plata y oro, sus propios tonos oscuros) */
+function mascaraSombra(p) {
+ var v = varianteDe(p), k = v === "actual" ? p.tipo : p.tipo + "-" + v;
+ return "/assets/joyeria3d/lamina/sombra/" + k + ".webp?v=" + LAMV;
+}
+/* bolígrafo negro tipo estilógrafo en los bordes, siguiendo el entramado (Tania, 18 dic 2026, 2:48 PM): línea de tinta casi negra, súper fina, solo en la pulsera actual de cobre */
+var TINTA_FUERZA = 0.82, TINTA_RGB = [30, 21, 16];
+/* 3:06 PM: la linea de estilografo va en todas las piezas y todos los metales */
+function mascaraTinta(p) {
+ var v = varianteDe(p), k = v === "actual" ? p.tipo : p.tipo + "-" + v;
+ return "/assets/joyeria3d/lamina/tinta/" + k + ".webp?v=" + LAMV;
+}
+function mascaraPiedras(p) { var v = varianteDe(p); if (v === "actual") return null; return "/assets/joyeria3d/lamina/variantes/piedras/" + p.tipo + "-" + v + ".webp?v=" + LAMV; }
+function lamMetal(el, p) {
+ var base = el.querySelector(".lam-base"); if (!base) return;
+ var url = lamBase(p), purl = lamPlano(p), murl = mascaraPiedras(p), burl = mascaraBorde(p), surl = mascaraSombra(p), turl = mascaraTinta(p), pnat = piedraNatural(p), key = url + "|" + purl + "|" + (pnat ? pnat.join() : "lapiz"), hit = METAL_CACHE[key], plata = p.metal === "plata";
+ el.classList.add("con-metal");
+ function put(cv) { if (!el.contains(base)) return; var old = el.querySelector(".lam-metal"); if (old && old !== cv) old.remove(); if (cv.parentNode !== el || cv.previousSibling !== base) base.insertAdjacentElement("afterend", cv); el.classList.add("metal-listo"); }
+ if (hit && hit.cv) { put(hit.cv); return; }
+ if (hit) { hit.wait.push(function (cv) { if (lamBase(cfg) === url && lamPlano(cfg) === purl) { var b2 = $("lamina") && $("lamina").querySelector(".lam-base"); if (b2) { base = b2; el = $("lamina"); put(cv); } } }); return; }
+ hit = METAL_CACHE[key] = { cv: null, wait: [] };
+ var im = new Image(), ip = new Image(), imk = new Image(), imb = new Image(), ims = new Image(), imt = new Image(), pend = (murl ? 3 : 2) + 1 + (surl ? 1 : 0) + (turl ? 1 : 0), maskOk = false, bordeOk = false, sombraOk = false, tintaOk = false; im.decoding = "async"; ip.decoding = "async";
+ function ready() {
+  if (--pend) return;
+  /* el trazo sale del plano a lápiz (líneas finas, sin aguada ni sombra); del boceto a color solo se toma el tono del metal */
+  var S = Math.min(900, ip.naturalWidth || 900), cv = document.createElement("canvas"); cv.width = cv.height = S; cv.className = "lam-metal"; cv.setAttribute("aria-hidden", "true");
+  var x = cv.getContext("2d");
+  try {
+   x.drawImage(im, 0, 0, S, S);
+   var c0 = x.getImageData(0, 0, S, S).data;
+   x.clearRect(0, 0, S, S); x.drawImage(ip, 0, 0, S, S);
+   var d = x.getImageData(0, 0, S, S), a = d.data, n = S * S, i, k;
+   var mS = [], mV = [], sx = 0, sy = 0;
+   for (i = 0; i < c0.length; i += 4) {
+    var r = c0[i], g = c0[i + 1], b = c0[i + 2], c = hsv(r, g, b), L = (r + g + b) / 3;
+    if (L < 150) { mS.push(c[1]); mV.push(c[2]); sx += Math.cos(c[0] * Math.PI / 180); sy += Math.sin(c[0] * Math.PI / 180); }
+   }
+   var H = (Math.atan2(sy, sx) * 180 / Math.PI + 360) % 360, Sm = mediana(mS), Vm = mediana(mV);
+   var S0 = plata ? 0.10 : Math.min(1, Sm * 1.45 + 0.05);
+   if (plata) H = 215;
+   var q = Math.min(1, Math.max(0, (Vm - 0.34) / 0.28)), vb = 0.62 + 0.35 * q;
+   if (plata) vb = 0.97; else if (H > 195 && H < 245) vb = Math.max(vb, 0.93);
+   /* textura de lápiz: dentro del trazo, lo menos oscuro se aclara un poco (presión y reflejo) */
+   var tn = plata ? 0.9 : 0.8; /* cobre y oro: un tono más luminoso, como el boceto a color */
+   var val = Math.min(1, vb * (0.70 + 0.30 * tn)), sat = Math.min(1, Math.max(0, S0 * (1.08 - 0.25 * tn)));
+   var rgb = hsvRgb(H, sat, val);
+   var hl = Math.min(1, Math.max(0, (tn - 0.72) / 0.28)) * (plata ? 0.6 : 0.45);
+   var cr = rgb[0] + (255 - rgb[0]) * hl, cg = rgb[1] + (255 - rgb[1]) * hl, cb = rgb[2] + (255 - rgb[2]) * hl;
+   var mk = null, a0 = new Uint8ClampedArray(a), pc = null, pd = null, bd = null, sd = null, td = null;
+   if (surl && ims.naturalWidth) {
+    try { x.clearRect(0, 0, S, S); x.drawImage(ims, 0, 0, S, S); var sdd = x.getImageData(0, 0, S, S).data; sd = new Uint8Array(n); for (k = 0; k < n; k++) sd[k] = sdd[k*4]; sombraOk = true; x.clearRect(0, 0, S, S); } catch (e) { sombraOk = false; }
+   }
+   if (turl && imt.naturalWidth) {
+    try { x.clearRect(0, 0, S, S); x.drawImage(imt, 0, 0, S, S); var tdd = x.getImageData(0, 0, S, S).data; td = new Uint8Array(n); for (k = 0; k < n; k++) td[k] = tdd[k*4]; tintaOk = true; x.clearRect(0, 0, S, S); } catch (e) { tintaOk = false; }
+   }
+   if (imb.naturalWidth) {
+    try { x.clearRect(0, 0, S, S); x.drawImage(imb, 0, 0, S, S); var bdd = x.getImageData(0, 0, S, S).data; bd = new Uint8Array(n); for (k = 0; k < n; k++) bd[k] = bdd[k*4]; bordeOk = true; x.clearRect(0, 0, S, S); } catch (e) { bordeOk = false; }
+   }
+   if (murl && imk.naturalWidth) {
+    try { x.clearRect(0, 0, S, S); x.drawImage(imk, 0, 0, S, S); var md = x.getImageData(0, 0, S, S).data; mk = new Uint8Array(n); var suma = 0; for (k = 0; k < n; k++) { mk[k] = md[k*4]; /* la máscara es gris: blanco = piedra */ suma += mk[k]; }
+     maskOk = suma > 0; x.clearRect(0, 0, S, S); } catch (e) { maskOk = false; }
+   }
+   if (pnat) { pc = hexRgb(pnat[0]); pd = hexRgb(pnat[1]); }
+   for (i = 0, k = 0; i < a.length; i += 4, k++) {
+    var Lp = (a[i] + a[i + 1] + a[i + 2]) / 3;
+    /* opacidad = oscuridad del lápiz del plano, sin engordar: el papel (>236) queda transparente y el borde conserva su degradado */
+    var al = (236 - Lp) / (236 - 70); al = al <= 0 ? 0 : al >= 1 ? 1 : al;
+    a[i] = cr; a[i + 1] = cg; a[i + 2] = cb; a[i + 3] = al * 255;
+    if (sombraOk && al > 0) {
+     var sv = sd[k] / 255, ss = Math.min(1, sv * SOMBRA_FUERZA);
+     var sr0 = cr + (cr * 0.47 - cr) * ss, sg0 = cg + (cg * 0.47 - cg) * ss, sb0 = cb + (cb * 0.47 - cb) * ss;
+     var hv = Math.max(0, 1 - sv / 0.35) * LUZ_FUERZA;
+     a[i] = sr0 + (cr + (255 - cr) * 0.45 - sr0) * hv; a[i + 1] = sg0 + (cg + (255 - cg) * 0.45 - sg0) * hv; a[i + 2] = sb0 + (cb + (255 - cb) * 0.45 - sb0) * hv;
+    }
+    if (bordeOk && bd[k] > 2 && al > 0) {
+     /* solo sobre el trazo: el metal se aclara hacia blanco según la máscara del contorno */
+     var lum = (0.3 * cr + 0.59 * cg + 0.11 * cb) / 255;
+     var fz = BORDE_FUERZA + (plata ? 0.30 : 0.22 * Math.max(0, Math.min(1, (lum - 0.62) / 0.25))); /* plata y metales claros: un poco más de filo para que se note */
+     var bw = Math.min(0.95, fz) * bd[k] / 255;
+     a[i] = cr + (255 - cr) * bw; a[i + 1] = cg + (255 - cg) * bw; a[i + 2] = cb + (255 - cb) * bw;
+    }
+    if (maskOk && mk[k] > 8) {
+     /* piedra: color natural, nunca el del metal. La presión del lápiz pasa del tono claro al profundo. */
+     var w = mk[k] / 255, t = Math.min(1, al * 1.15);
+     var sr = pnat ? pc[0] + (pd[0] - pc[0]) * t : a0[k*4], sg = pnat ? pc[1] + (pd[1] - pc[1]) * t : a0[k*4+1], sb = pnat ? pc[2] + (pd[2] - pc[2]) * t : a0[k*4+2];
+     a[i] = cr + (sr - cr) * w; a[i + 1] = cg + (sg - cg) * w; a[i + 2] = cb + (sb - cb) * w;
+     if (!pnat) a[i + 3] = Math.max(al, (236 - (a0[k*4] + a0[k*4+1] + a0[k*4+2]) / 3) / (236 - 70)) * 255 * w + al * 255 * (1 - w);
+    }
+   }
+   if (tintaOk) {
+    /* la línea de estilógrafo se dibuja encima del metal, con su propia opacidad (no depende del trazo) */
+    for (k = 0, i = 0; k < n; k++, i += 4) {
+     if (td[k] < 3) continue;
+     var tw = Math.min(1, td[k] / 255 * 1.15) * TINTA_FUERZA, a1 = a[i + 3] / 255, ao = tw + a1 * (1 - tw);
+     if (ao <= 0) continue;
+     for (var ch = 0; ch < 3; ch++) a[i + ch] = (TINTA_RGB[ch] * tw + a[i + ch] * a1 * (1 - tw)) / ao;
+     a[i + 3] = ao * 255;
+    }
+   }
+   x.putImageData(d, 0, 0);
+  } catch (e) { return; }
+  hit.cv = cv; var w = hit.wait; hit.wait = [];
+  if (lamBase(cfg) === url && lamPlano(cfg) === purl) { var L2 = $("lamina"), b3 = L2 && L2.querySelector(".lam-base"); if (b3) { base = b3; el = L2; put(cv); } }
+  w.forEach(function (f) { f(cv); });
+ }
+ im.onload = ready; ip.onload = ready;
+ im.onerror = function () { pend = 99; }; ip.onerror = function () { pend = 99; };
+ imk.onload = ready; imk.onerror = function () { murl = null; pend--; if (pend <= 0) { pend = 1; ready(); } };
+ im.src = url; ip.src = purl; if (murl) imk.src = murl;
+ imb.onload = ready; imb.onerror = function () { pend--; if (pend <= 0) { pend = 1; ready(); } }; imb.src = burl;
+ if (turl) { imt.onload = ready; imt.onerror = function () { pend--; if (pend <= 0) { pend = 1; ready(); } }; imt.src = turl; }
+ if (surl) { ims.onload = ready; ims.onerror = function () { pend--; if (pend <= 0) { pend = 1; ready(); } }; ims.src = surl; }
 }
 function lamPreload() { TIPOS.forEach(function (t) { ["plata", "oro", "cobre-criterio"].forEach(function (m) { var i = new Image(); i.src = "/assets/joyeria3d/lamina/base/" + t.id + "-" + m + ".webp?v=" + LAMV; }); }); }
 
@@ -370,16 +641,40 @@ function renderStatic() {
 
 /* ---------- configurador ---------- */
 function tipoIcon(id) { return '<img class="tipo-ph" src="/assets/joyeria3d/lamina/base/' + id + '-plata.webp?v=' + LAMV + '" alt="" width="64" height="64" loading="lazy">'; }
+/* selector de tejido/modelo y de punto, con iconito + nombre, dentro de la lámina (misma zona que la pieza) */
+function varIco(tipo, v) {
+ var src = v === "actual" ? "/assets/joyeria3d/lamina/plano/" + (tipo === "aretes" ? aretesBaseName(cfg) : tipo) + ".webp?v=" + LAMV : varImg(tipo, v);
+ if (tipo === "aretes" && v === "asimetrica") src = "/assets/joyeria3d/lamina/variantes/aretes-asimetrica-icono.webp?v=" + LAMV + "d"; /* icono con la cianita dibujada */
+ return '<img class="vr-ico" src="' + src + '" alt="" loading="lazy">';
+}
+function renderVariantes() {
+ var paper = document.querySelector("#configura .lam-paper"); if (!paper) return;
+ var box = $("lamVariantes");
+ if (!box) { box = document.createElement("div"); box.id = "lamVariantes"; box.className = "lam-variantes"; paper.appendChild(box); }
+ var tipo = cfg.tipo, va = varianteDe(cfg), pu = puntoDe(cfg), tej = (tipo === "collar" || tipo === "pulsera");
+ var h = '<div class="vr-row"><span class="vr-t">' + esc(t3(tej ? VT.tejido : VT.modelo)) + '</span><div class="vr-list" role="group">'
+  + listaVar(tipo).map(function (v) { return '<button type="button" class="vr-b" data-var="' + v[0] + '" aria-pressed="' + (va === v[0]) + '">' + varIco(tipo, v[0]) + '<span>' + esc(t3(v[1])) + '</span></button>'; }).join("")
+  + '</div></div>';
+ h += '<div class="vr-row"><span class="vr-t">' + esc(t3(VT.punto)) + '</span><div class="vr-list" role="group">'
+  + PUNTOS.map(function (v) { return '<button type="button" class="vr-b" data-punto="' + v[0] + '" aria-pressed="' + (pu === v[0]) + '">' + (v[0] === "ninguno" ? '<span class="vr-ico vr-none" aria-hidden="true">∅</span>' : '<img class="vr-ico" src="' + puntoImg(v[0]) + '" alt="" loading="lazy">') + '<span>' + esc(t3(v[1])) + '</span></button>'; }).join("")
+  + '</div></div>';
+ box.innerHTML = h;
+}
+/* aretes solo en plata y oro; los hilos de cobre y sus colores son solo para lo tejido (Tania, 18 dic 2026, 10:32) */
+function metalesDe(tipo) { return tipo === "aretes" ? METALES.filter(function (m) { return m.id !== "cobre"; }) : METALES; }
+function soloPlataUOro(p) { if (p && p.tipo === "aretes" && p.metal === "cobre") { p.metal = "plata"; p.op = "925"; } return p; }
 function renderCfg() {
+ soloPlataUOro(cfg);
+ renderVariantes();
  $("optTipo").innerHTML = TIPOS.map(function (t) { return '<button type="button" class="opt" data-tipo="' + t.id + '" aria-pressed="' + (cfg.tipo === t.id) + '">' + tipoIcon(t.id) + '<b>' + esc(t3(t.n)) + '</b></button>'; }).join("");
- $("optMetal").innerHTML = METALES.map(function (m) { var b = basePrice(m.id, m.id === "plata" ? "925" : null); return '<button type="button" class="opt" data-metal="' + m.id + '" aria-pressed="' + (cfg.metal === m.id) + '"><span class="swatch" style="background:' + m.sw + '"></span><b>' + esc(t3(m.n)) + '</b><small>' + esc(t3(m.d)) + '</small><small>' + (b ? tr("from") + " " + money(b) : esc(tr("quote"))) + '</small></button>'; }).join("");
+ $("optMetal").innerHTML = metalesDe(cfg.tipo).map(function (m) { var b = basePrice(m.id, m.id === "plata" ? "925" : null); return '<button type="button" class="opt" data-metal="' + m.id + '" aria-pressed="' + (cfg.metal === m.id) + '"><span class="swatch" style="background:' + m.sw + '"></span><b>' + esc(t3(m.n)) + '</b><small>' + esc(t3(m.d)) + '</small><small>' + (b ? tr("from") + " " + money(b) : esc(tr("quote"))) + '</small></button>'; }).join("");
  var m = metalById(cfg.metal);
  $("optMetalOp").innerHTML = m.ops.map(function (o) { return '<button type="button" class="chip" data-op="' + o[0] + '" aria-pressed="' + (cfg.op === o[0]) + '">' + (o[2] ? '<span class="gem" style="display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;background:' + o[2] + '"></span>' : "") + esc(t3(o[1])) + (o[3] ? " · " + money(o[3]) : "") + '</button>'; }).join("");
  $("optPiedras").innerHTML = PIEDRAS.map(function (p) { var c = cfg.piedras.filter(function (q) { return q === p[0]; }).length; return '<button type="button" class="stone" data-st="' + p[0] + '" aria-pressed="' + (c > 0) + '" aria-label="' + esc(t3(p[1]) + (c ? " · " + c : "")) + '" title="' + esc(tr("trad") + " " + t3(p[4])) + '"><span class="gem real" style="background-image:url(' + lamStone(p[0]) + ')"></span>' + esc(t3(p[1])) + (c ? '<span class="stone-n" aria-hidden="true">×' + c + '</span>' : "") + '</button>'; }).join("");
  renderPlaced();
  $("stoneCount").textContent = cfg.piedras.length + " / " + MAX_PIEDRAS;
  var ea = $("optAretes");
- if (ea) { ea.hidden = cfg.tipo !== "aretes";
+ if (ea) { ea.hidden = true; /* forma y broche del modelo anterior: los modelos de aretes del 18 dic son todos de poste */
   ea.innerHTML = '<div class="ea-row"><span class="ea-t">' + esc(t3(EA.forma)) + '</span><div class="subopts">' + FORMAS.map(function (f) { return '<button type="button" class="chip" data-forma="' + f[0] + '" aria-pressed="' + (formaOf(cfg)[0] === f[0]) + '">' + esc(t3(f[1])) + '</button>'; }).join("") + '</div></div>'
    + '<div class="ea-row"><span class="ea-t">' + esc(t3(EA.broche)) + '</span><div class="subopts">' + BROCHES.map(function (f) { return '<button type="button" class="chip" data-broche="' + f[0] + '" aria-pressed="' + (brocheOf(cfg)[0] === f[0]) + '">' + esc(t3(f[1])) + '</button>'; }).join("") + '</div></div>'; }
  renderSummary();
@@ -403,6 +698,8 @@ function bindCfg() {
   else if (b.dataset.metal) { cfg.metal = b.dataset.metal; cfg.op = metalById(cfg.metal).def; }
   else if (b.dataset.op) { cfg.op = b.dataset.op; }
   else if (b.dataset.forma) { cfg.forma = b.dataset.forma; }
+  else if (b.dataset.var) { cfg.variantes = cfg.variantes || {}; cfg.variantes[cfg.tipo] = b.dataset.var; }
+  else if (b.dataset.punto) { cfg.punto = b.dataset.punto; }
   else if (b.dataset.broche) { cfg.broche = b.dataset.broche; }
   else if (b.dataset.st) {
    if (dragHecho) { dragHecho = false; return; }
@@ -415,7 +712,7 @@ function bindCfg() {
   renderCfg();
  });
 }
-function clonePiece(p) { return { tipo:p.tipo, metal:p.metal, op:p.op, piedras:p.piedras.slice(), intencion:simboloId(p), nota:(p.nota || "").trim(), medida:(p.medida || "").trim(), ref:p.ref || null, refName:p.refName || null, img:p.img || null, forma:formaOf(p)[0], broche:brocheOf(p)[0] }; }
+function clonePiece(p) { return { tipo:p.tipo, metal:p.metal, op:p.op, piedras:p.piedras.slice(), intencion:simboloId(p), nota:(p.nota || "").trim(), medida:(p.medida || "").trim(), ref:p.ref || null, refName:p.refName || null, img:p.img || null, forma:formaOf(p)[0], broche:brocheOf(p)[0], variantes:Object.assign({}, p.variantes || {}), punto:puntoDe(p) }; }
 
 /* ---------- catálogo ---------- */
 var J = window.GITANIA_JOYAS || [], filtro = "todas";
@@ -527,7 +824,7 @@ function piedrasTxt(ids) {
  return orden.map(function (id) { return (rep ? cuenta[id] + " × " : "") + t3(PMAP[id][1]); }).join(", ");
 }
 function posicionesTxt(ids) { return ids.map(function (id, i) { return (i + 1) + " " + t3(PMAP[id][1]); }).join(", "); }
-function itemDesc(p) { var st = p.piedras.length ? piedrasTxt(p.piedras) : tr("nostones"); return metalLabel(p) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : "") + " · " + st + " · " + tr("intent") + ": " + intentOf(p) + (medidaTxt(p) ? " · " + t3(MED.k) + ": " + medidaTxt(p) : ""); }
+function itemDesc(p) { var st = p.piedras.length ? piedrasTxt(p.piedras) : tr("nostones"); return metalLabel(p) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : (varianteDe(p) !== "actual" ? " · " + nombreVar(p.tipo, varianteDe(p)) : "")) + (puntoDe(p) !== "ninguno" ? " · " + nombrePunto(puntoDe(p)) : "") + " · " + st + " · " + tr("intent") + ": " + intentOf(p) + (medidaTxt(p) ? " · " + t3(MED.k) + ": " + medidaTxt(p) : ""); }
 function miniSvg(p) { return '<span class="mini lam-mini">' + lamHTML(p, true) + '</span>'; }
 /* envío por tabulador (assets/envios): null si todavía no se puede cobrar, false si se cotiza por WhatsApp */
 function envioCalc() { var E = window.GitaniaEnvios; if (!E) return null; var T = total(); return E.calcular(T.quote ? null : T.s); }
