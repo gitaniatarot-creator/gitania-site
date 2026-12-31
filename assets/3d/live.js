@@ -130,11 +130,13 @@ void main(){
    }
    if(dP0>.06){
     float ang=atan(pv.y,pv.x);
-    float ring=smoothstep(rr*.07,0.,abs(pd-rr*1.035))*po;
-    col=mix(col,GOLD,ring*.95);
-    col+=GOLD*.30*po*smoothstep(rr*.012,0.,abs(pd-rr*.985));
-    col+=GOLD*.22*po*exp(-abs(pd-rr*1.04)/(rr*.18))*(1.-inside);
-    col+=GOLD*.07*po*exp(-abs(pd-rr)/(rr*.5));
+    // Aro suave durante todo el recorrido: trazo fino y dorado apagado.
+    vec3 softGold=vec3(.70,.61,.43);
+    float px=1./uRes.y;
+    float rd=abs(pd-rr*1.035);
+    float ring=(1.-smoothstep(px*.45,px*1.55,rd))*po;
+    col=mix(col,softGold,ring*.78);
+    col+=softGold*.045*po*exp(-rd/(px*5.));
     float bw=(1.-po)*uBeads;
     if(bw>.002){
      float tr=uTime*.22; float n2=12.; float a2=mod(ang-tr+3.14159,6.28318)/6.28318*n2; float ai2=floor(a2);
@@ -147,9 +149,9 @@ void main(){
     }
     float n=28.; float a=mod(ang+3.14159,6.28318)/6.28318*n; float ai=floor(a);
     float aa=(ai+.5)/n*6.28318-3.14159; vec2 bp=pc+vec2(cos(aa),sin(aa))*rr*1.13;
-    float bd=length(uv-bp); float bsz=rr*.028;
-    col=mix(col,GOLD,smoothstep(bsz,bsz*.4,bd)*.9*po);
-    col+=GOLD*.12*po*exp(-bd/(bsz*2.));
+    float bd=length(uv-bp); float bsz=max(px*2.6,rr*.012);
+    float softDot=exp(-(bd*bd)/(bsz*bsz));
+    col=mix(col,softGold,softDot*.80*po);
    }
   }
   // burbujas del cielo a esta profundidad
