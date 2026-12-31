@@ -42,7 +42,7 @@ Cada tarjeta nueva entre `<!-- POSTS:START -->` y `<!-- POSTS:END -->` usa clave
 ```html
 <li class="post-card">
   <a href="blog/<slug>.html">
-    <img class="post-thumb" src="assets/og/og-<slug>.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+    <img class="post-thumb" src="assets/blog-thumbs/<slug>.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
     <div class="post-card-body">
       <p class="post-meta" data-i18n="post.<id>.meta"><time datetime="AAAA-MM-DD">17 nov 2026</time> · Historia del tarot</p>
       <h2 data-i18n="post.<id>.title">Título en español</h2>
@@ -55,7 +55,7 @@ Cada tarjeta nueva entre `<!-- POSTS:START -->` y `<!-- POSTS:END -->` usa clave
 
 La cuadrícula del índice es simétrica: 3 columnas en escritorio, 2 en tableta y 1 en móvil. Toda la tarjeta, incluida la imagen, va dentro de un solo enlace a la entrada.
 
-- **Imagen:** usa la imagen horizontal aprobada de esa misma entrada. Puedes usar su imagen de `assets/og/` (1200 × 630 px) o una versión horizontal `.webp` de la ilustración, ajustando `width` y `height` a sus dimensiones reales. No uses el logotipo genérico en lugar de la imagen de la entrada. Conserva `loading="lazy"` y `alt=""`: la imagen es decorativa dentro del enlace y el título traducido identifica la entrada.
+- **Imagen:** usa la ilustración principal aprobada de la figura `.post-figure` de esa misma entrada, recortada o convertida a 16:9 y guardada como `assets/blog-thumbs/<slug>.webp` (960 × 540 px). La ilustración debe ocupar toda la parte superior de la tarjeta y **no llevar texto ni título**, tampoco letras, números ni marcas. Si la ilustración contiene texto, recorta una zona sin texto o usa otra imagen sin texto de la misma entrada, y revisa el resultado antes de subir. **Nunca uses la imagen para redes (`assets/og/`, `og:image`)** ni el logotipo genérico para la tarjeta. Conserva `loading="lazy"` y `alt=""`: la imagen es decorativa dentro del enlace y el título traducido identifica la entrada.
 - **Autoría:** conserva `Tania Alemán Esquivel` en ES, EN y FR, sin añadir otros nombres.
 - Usa un extracto breve en los tres idiomas. Traduce solo la fecha y categoría, el título y el extracto; no pongas `data-i18n` en el enlace ni en `.post-card-body`, porque eso borraría la imagen o la autoría al cambiar de idioma.
 
