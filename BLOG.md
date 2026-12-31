@@ -120,18 +120,18 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 
 ## Pies de foto (regla de Gitania, 11 dic 2026)
 
-- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `Tania Alemán Esquivel para Gitania`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. Tania Alemán Esquivel para Gitania`.
+- **Pie visible (`<figcaption>`) de una ilustración original de Gitania:** muy breve y poético, una sola frase corta y evocadora (unas 6 a 14 palabras), ligada al tema del post, que termina con la autoría: `Tania Alemán Esquivel`. Ejemplo: `Bajo el cielo de Percé, la estrella abre el espejo. Tania Alemán Esquivel`.
 - Cada post lleva su propia frase, sin repetir frases de otros posts.
 - **Nunca** descripciones literales de la escena, notas aclaratorias ni disclaimers («Una evocación nuestra, no una reproducción...», «Ilustración original de Gitania, 2026.»).
-- Lo mismo en EN y FR, con la misma autoría traducida: `Tania Alemán Esquivel for Gitania` (EN) y `Tania Alemán Esquivel pour Gitania` (FR).
+- Lo mismo en EN y FR, con la misma autoría sin traducir: `Tania Alemán Esquivel` (EN) y `Tania Alemán Esquivel` (FR).
 - **Imágenes históricas o de archivo** (cartas antiguas, grabados, piezas de museo): pie igual de breve y limpio, solo con su crédito real (obra, autor o mazo, institución, dominio público). Nunca se atribuyen a Tania Alemán Esquivel ni a Gitania.
-- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Tania Alemán Esquivel para Gitania sobre [tema del post]: …» (EN: «Original illustration by Tania Alemán Esquivel for Gitania on …»; FR : « Illustration originale de Tania Alemán Esquivel pour Gitania sur … »). Lo mismo en la línea de imagen de las fuentes: «Imagen: ilustración original de Tania Alemán Esquivel para Gitania, 2026.» (EN: «Image: original illustration by Tania Alemán Esquivel for Gitania, 2026.»; FR : « Image : illustration originale de Tania Alemán Esquivel pour Gitania, 2026. »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
-## Autoría del blog (regla aprobada por Tania, 19 dic 2026)
+- **SEO:** el `alt` de la imagen y `og:image:alt` sí son descriptivos, naturales y con las palabras clave del post, y nombran la autoría: «Ilustración original de Tania Alemán Esquivel sobre [tema del post]: …» (EN: «Original illustration by Tania Alemán Esquivel on …»; FR : « Illustration originale de Tania Alemán Esquivel sur … »). Lo mismo en la línea de imagen de las fuentes: «Imagen: ilustración original de Tania Alemán Esquivel, 2026.» (EN: «Image: original illustration by Tania Alemán Esquivel, 2026.»; FR : « Image : illustration originale de Tania Alemán Esquivel, 2026. »), sin relleno artificial. En imágenes históricas, el `alt` describe la obra y su procedencia.
+## Autoría del blog (regla actualizada por Tania, 31 dic 2026)
 
-- **Autoría personal del blog:** los posts, las ilustraciones originales y los datos de autor para Google llevan el nombre **Tania Alemán Esquivel**. La marca sigue siendo **Gitania**.
+- **Autoría personal del blog:** los posts, los créditos de las ilustraciones originales y los datos de autor para Google se firman únicamente como **Tania Alemán Esquivel**, en español, inglés y francés, sin añadir otros nombres ni textos a la firma. La marca y el editor siguen siendo **Gitania**.
 - **Tienda, configurador de joyería, botones, WhatsApp, encuestas, lecturas y marca comercial:** siguen 100 % como **Gitania**, sin nombre personal.
 - **JSON-LD (BlogPosting)** de cada post: el autor es una persona, con nombre «Tania Alemán Esquivel», `alternateName` «Tania Alemán», tipo Person y url https://gitania.gold/; el editor sigue siendo la marca Gitania (Organization).
-- Pies de ilustraciones originales: «Tania Alemán Esquivel para Gitania» (ES), «Tania Alemán Esquivel for Gitania» (EN), «Tania Alemán Esquivel pour Gitania» (FR). Textos alt, og:image:alt y línea de imagen en fuentes: «Ilustración original de Tania Alemán Esquivel para Gitania» / «Original illustration by Tania Alemán Esquivel for Gitania» / «Illustration originale de Tania Alemán Esquivel pour Gitania».
+- Pies de ilustraciones originales: «Tania Alemán Esquivel» (ES), «Tania Alemán Esquivel» (EN), «Tania Alemán Esquivel» (FR). Textos alt, og:image:alt y línea de imagen en fuentes: «Ilustración original de Tania Alemán Esquivel» / «Original illustration by Tania Alemán Esquivel» / «Illustration originale de Tania Alemán Esquivel».
 - Imágenes históricas o de archivo: conservan solo su crédito real.
 
 - Antes de subir, revisa que ningún `<figcaption>` sea largo, descriptivo o lleve un disclaimer.
@@ -141,7 +141,7 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 - **Nunca** se usa la raya larga (el guion largo, carácter U+2014), bajo ninguna circunstancia. Tampoco sus formas escritas como entidad HTML (`&` + `mdash;`, `&#8212;`, `&#x2014;`) ni como escape (`\u2014`).
 - Vale para todo el post en ES, EN y FR: títulos, texto, citas, títulos de fuentes, pies de foto, `alt`, meta, Open Graph, JSON-LD y comentarios HTML. También para `blog.html`, la portada y esta guía.
 - En su lugar se usan comas, puntos, dos puntos o paréntesis, sin cambiar el sentido ni los datos. No se sustituye por una raya media ni por dos guiones seguidos.
-- Los pies de ilustraciones originales terminan así: `frase. Tania Alemán Esquivel para Gitania` (EN: `frase. Tania Alemán Esquivel for Gitania`; FR: `frase. Tania Alemán Esquivel pour Gitania`).
+- Los pies de ilustraciones originales terminan así: `frase. Tania Alemán Esquivel` (EN: `frase. Tania Alemán Esquivel`; FR: `frase. Tania Alemán Esquivel`).
 
 ## Lista de revisión antes de subir
 
