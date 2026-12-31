@@ -976,3 +976,29 @@ html body .btn.ink:focus-visible,html body .btn.gold:focus-visible{outline:2px s
  #configura .lam-ficha .lf-row{padding:1px 0}
  #configura .lam-ficha .lf-v{font-size:14.5px}
 }
+
+/* ================= 31 dic 2026: arrastrar piedras al dibujo y repetir la misma piedra ================= */
+#optPiedras .stone{position:relative;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#optPiedras .stone .gem.real{-webkit-user-drag:none;pointer-events:none}
+#optPiedras .stone.dragging-src{opacity:.45}
+.stone-n{margin-left:auto;flex:none;min-width:24px;padding:1px 6px;border-radius:999px;border:1px solid rgba(236,200,115,.75);color:#f6e3ad;font-size:12px;line-height:1.35;text-align:center;letter-spacing:0}
+#lamina .lam-st[data-pi]{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-drag:none}
+#lamina .lam-st.dragging-src{opacity:.3}
+#lamina .lam-st.destino{filter:drop-shadow(0 0 3px rgba(255,244,210,.95)) drop-shadow(0 0 8px rgba(236,200,115,.8))}
+#lamina.drop-ok{box-shadow:inset 0 0 0 2px rgba(236,200,115,.85)}
+#lamina.drop-no{box-shadow:inset 0 0 0 2px rgba(255,150,150,.8)}
+#lamina .lam-x{position:absolute;z-index:3;width:20px;height:20px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(238,246,255,.8);background:rgba(2,28,68,.88);color:#eef6ff;font:600 14px/18px "Karla",sans-serif;text-align:center;cursor:pointer;transform:translate(-50%,-50%) translate(calc(var(--sx) * .5cqw + 2px),calc(var(--sx) * -.5cqw - 2px));opacity:.82;touch-action:manipulation}
+#lamina .lam-x:hover,#lamina .lam-x:focus-visible{opacity:1;background:#ecc873;color:#1a1608;border-color:#ecc873;outline:0}
+.drag-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));opacity:.95}
+body.arrastrando{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.placed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+.placed[hidden]{display:none}
+.placed .pl-t{flex-basis:100%;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,246,255,.7)}
+.pl-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 4px 4px 8px;border:1px solid rgba(226,240,255,.26);border-radius:999px;color:#eef6ff;font-size:14px;line-height:1.2}
+.pl-chip .gem.real{width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.pl-chip .pl-n{font-size:11px;opacity:.65}
+.pl-x{width:24px;height:24px;border-radius:50%;border:1px solid rgba(238,246,255,.45);background:transparent;color:#eef6ff;font-size:15px;line-height:1;cursor:pointer}
+.pl-x:hover,.pl-x:focus-visible{background:#ecc873;color:#1a1608;border-color:#ecc873;outline:0}
+@media (max-width:860px){#lamina .lam-x{width:15px;height:15px;font-size:11px;line-height:13px}}
+/* en pantallas táctiles la × del dibujo se oculta: el navegador le reasigna toques de la piedra. Para quitar: la × de la lista o arrastrar fuera */
+@media (hover:none),(pointer:coarse){#lamina .lam-x{display:none}}

@@ -70,6 +70,15 @@ var S = {
  "nostones": {es:"Sin piedras, solo el tejido",en:"No stones, just the weave",fr:"Sans pierres, seulement le tissage"},
  "quote": {es:"Cotización el día de compra",en:"Quoted on the day of purchase",fr:"Devis le jour de l'achat"},
  "from": {es:"desde",en:"from",fr:"dès"}, "max": {es:"Ya elegiste cinco piedras. Quita una para cambiarla.",en:"You've chosen five stones. Remove one to change it.",fr:"Tu as choisi cinq pierres. Retires-en une pour changer."},
+ "s3.hint": {es:"Arrastra las piedras al dibujo o tócalas para agregarlas. Puedes repetir la misma piedra, hasta cinco en total. Cada piedra suma $500 MXN.",en:"Drag the stones onto the drawing, or tap them to add. You can repeat the same stone, up to five in total. Each stone adds $500 MXN.",fr:"Fais glisser les pierres sur le dessin, ou touche-les pour les ajouter. Tu peux répéter la même pierre, jusqu'à cinq au total. Chaque pierre ajoute 500 MXN."},
+ "drag.drop": {es:"Suelta aquí la piedra",en:"Drop the stone here",fr:"Dépose la pierre ici"},
+ "drag.placed": {es:"Piedras en tu pieza",en:"Stones on your piece",fr:"Pierres sur ta pièce"},
+ "drag.rm": {es:"Quitar",en:"Remove",fr:"Retirer"},
+ "drag.move": {es:"Arrástrala para moverla o sacarla",en:"Drag it to move it or take it off",fr:"Fais-la glisser pour la déplacer ou la retirer"},
+ "drag.added": {es:"agregada",en:"added",fr:"ajoutée"},
+ "drag.removed": {es:"quitada",en:"removed",fr:"retirée"},
+ "drag.moved": {es:"movida",en:"moved",fr:"déplacée"},
+ "pos.lbl": {es:"posiciones",en:"positions",fr:"positions"},
  "inspired": {es:"Inspirada en",en:"Inspired by",fr:"Inspiré de"}, "yours": {es:"Tu",en:"Your",fr:"Ton"}
 };
 var TIPOS = [
@@ -242,22 +251,22 @@ function lamSlots(tipo, ids) {
  var n = ids.length, out = [];
  if (tipo === "pulsera") {
   ids.forEach(function (id, i) { var a = Math.PI / 2 + (i - (n - 1) / 2) * 0.33, x = 50 + 37 * Math.cos(a), y = 44.5 + 15 * Math.sin(a);
-   out.push({ id:id, k:id + i, x:x, y:y, s:13 * (0.8 + 0.2 * Math.sin(a)), r:deg(Math.atan2(15 * Math.cos(a), -37 * Math.sin(a))) - 180, sy:.82 }); });
+   out.push({ id:id, i:i, k:id + i, x:x, y:y, s:13 * (0.8 + 0.2 * Math.sin(a)), r:deg(Math.atan2(15 * Math.cos(a), -37 * Math.sin(a))) - 180, sy:.82 }); });
  } else if (tipo === "collar") {
   ids.forEach(function (id, i) {
-   if (i === 0) { out.push({ id:id, k:id + i, x:51.7, y:84.6, s:9.6, r:0, sy:1 }); return; }
+   if (i === 0) { out.push({ id:id, i:i, k:id + i, x:51.7, y:84.6, s:9.6, r:0, sy:1 }); return; }
    var left = i % 2 === 1, k = Math.ceil(i / 2), dx = 10.5 * k, x = left ? 50 - dx : 50 + dx, y = 73.6 - 0.0179 * dx * dx;
-   out.push({ id:id, k:id + i, x:x, y:y, s:7.2, r:deg(Math.atan(-0.0336 * (x - 50))), sy:1, left:left });
+   out.push({ id:id, i:i, k:id + i, x:x, y:y, s:7.2, r:deg(Math.atan(-0.0336 * (x - 50))), sy:1, left:left });
   });
  } else if (tipo === "anillo") {
   ids.forEach(function (id, i) {
-   if (i === 0) { out.push({ id:id, k:id + i, x:50.06, y:39.06, s:26.78, r:0, sy:1, ring:1 }); return; }
-   var a = Math.PI / 2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.36; out.push({ id:id, k:id + i, x:51 + 31 * Math.cos(a), y:55.5 + 12 * Math.sin(a), s:10, r:deg(Math.atan2(12 * Math.cos(a), -31 * Math.sin(a))) - 180, sy:.85 });
+   if (i === 0) { out.push({ id:id, i:i, k:id + i, x:50.06, y:39.06, s:26.78, r:0, sy:1, ring:1 }); return; }
+   var a = Math.PI / 2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.36; out.push({ id:id, i:i, k:id + i, x:51 + 31 * Math.cos(a), y:55.5 + 12 * Math.sin(a), s:10, r:deg(Math.atan2(12 * Math.cos(a), -31 * Math.sin(a))) - 180, sy:.85 });
   });
  } else {
   var AR = [[50.8, 20], [76.5, 9], [37.5, 5.8], [68.5, 4.8], [29.5, 4.4]];
   [34.4, 65.4].forEach(function (cx, side) {
-   ids.forEach(function (id, i) { out.push({ id:id, k:id + i + "_" + side, x:cx, y:AR[i][0], s:AR[i][1], r:0, sy:1, side:side }); });
+   ids.forEach(function (id, i) { out.push({ id:id, i:i, side2:side, k:id + i + "_" + side, x:cx, y:AR[i][0], s:AR[i][1], r:0, sy:1, side:side }); });
   });
  }
  return out;
@@ -284,10 +293,12 @@ function lamHTML(p, mini) {
  var ids = p.piedras.slice(0, MAX_PIEDRAS), slots = lamSlots(p.tipo, ids), h = "", now = {}, bsrc = mini ? lamBase(p) : lamPlano(p);
  h += '<img class="lam-base" src="' + bsrc + '" alt="" draggable="false">';
  slots.forEach(function (s) { now[s.k] = 1; var isNew = !mini && !lamPrev[s.k];
-  h += '<img class="lam-st' + (s.ring ? " ring" : "") + (isNew ? " drop" : "") + '" src="' + (s.ring ? lamRingStone(s.id) : lamStone(s.id)) + '" alt="" draggable="false" style="left:' + s.x.toFixed(2) + '%;top:' + s.y.toFixed(2) + '%;width:' + s.s.toFixed(2) + '%;transform:translate(-50%,-50%) rotate(' + s.r.toFixed(1) + 'deg) scaleY(' + s.sy + ')">';
+  h += '<img class="lam-st' + (s.ring ? " ring" : "") + (isNew ? " drop" : "") + '" data-pi="' + s.i + '"' + (mini ? "" : ' data-side="' + (s.side2 == null ? "" : s.side2) + '"') + ' src="' + (s.ring ? lamRingStone(s.id) : lamStone(s.id)) + '" alt="" draggable="false" style="left:' + s.x.toFixed(2) + '%;top:' + s.y.toFixed(2) + '%;width:' + s.s.toFixed(2) + '%;transform:translate(-50%,-50%) rotate(' + s.r.toFixed(1) + 'deg) scaleY(' + s.sy + ')">';
   /* anillo: las garras quedan abajo y la piedra encima, abarcando todo el asiento (Gitania, 15 dic 2026) */
   if (isNew) h += '<span class="lam-spark" style="left:' + s.x.toFixed(2) + '%;top:' + (s.y - s.s * .25).toFixed(2) + '%"></span>'; });
  if (mini) return h;
+ slots.forEach(function (s) { if (s.side2 === 0) return;
+  h += '<span role="button" tabindex="0" class="lam-x" data-rm-pi="' + s.i + '" aria-label="' + esc(tr("drag.rm") + " " + t3(PMAP[s.id][1])) + '" title="' + esc(tr("drag.rm") + " " + t3(PMAP[s.id][1])) + '" style="left:' + s.x.toFixed(2) + '%;top:' + s.y.toFixed(2) + '%;--sx:' + s.s.toFixed(2) + '">×</span>'; });
  lamPrev = now;
  var labs = lamLabels(p.tipo, slots), svg = '<svg class="lam-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
  /* trazos de construcción */
@@ -300,7 +311,8 @@ function lamHTML(p, mini) {
  labs.forEach(function (l) {
   var ty = l.y - 1.6, dy = l.y > l.sy ? 1 : -1;
   svg += '<path class="lead" d="M' + l.sx.toFixed(1) + " " + (l.sy + dy * l.r * .8).toFixed(1) + " Q" + ((l.sx + l.x) / 2 + 2).toFixed(1) + " " + ((l.sy + ty) / 2).toFixed(1) + " " + (l.al === "r" ? l.x - 1 : l.al === "l" ? l.x + 1 : l.x).toFixed(1) + " " + (ty - 1.8).toFixed(1) + '"/>';
-  txt += '<span class="lam-lab ' + l.al + '" style="left:' + l.x.toFixed(1) + '%;top:' + l.y.toFixed(1) + '%">' + esc(t3(PMAP[l.id][1])) + '</span>';
+  var rep_ = ids.filter(function (q) { return q === l.id; }).length;
+  txt += '<span class="lam-lab ' + l.al + '" style="left:' + l.x.toFixed(1) + '%;top:' + l.y.toFixed(1) + '%">' + esc(t3(PMAP[l.id][1])) + (rep_ > 1 ? ' ×' + rep_ : '') + '</span>';
  });
  svg += "</svg>";
  var dimT = p.tipo === "pulsera" ? '<span class="lam-dim" style="left:50%;top:8.5%">' + esc(t3(LS.measure)) + '</span>'
@@ -344,7 +356,7 @@ function renderFicha() {
  var el = $("lamFicha"); if (!el) return;
  var p = cfg, metal = p.metal === "cobre" ? (p.op === "criterio" ? t3(METALES[0].n) : t3(METALES[0].n) + " " + t3(opOf(METALES[0], p.op)[1]).toLowerCase()) : metalLabel(p);
  var pieza = t3(tipoById(p.tipo).n) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : "");
- var st = p.piedras.length ? p.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : "<em>" + esc(t3(LS.pick)) + "</em>";
+ var st = p.piedras.length ? piedrasTxt(p.piedras) : "<em>" + esc(t3(LS.pick)) + "</em>";
  var rows = [["pieza", t3(LS.piece), esc(pieza)], ["metal", tr("metal"), esc(metal)], ["st", tr("stones"), p.piedras.length ? esc(st) : st], ["int", tr("intent"), esc(intentOf(p))], ["med", t3(MED.k), medidaTxt(p) ? esc(medidaTxt(p)) : "<em>" + esc(t3(MED.falta)) + "</em>"]];
  el.innerHTML = '<p class="lf-t"><span>' + esc(t3(LS.ficha)) + '</span></p>' + rows.map(function (r) { var on = fichaPrev[r[0]] !== undefined && fichaPrev[r[0]] !== r[2]; fichaPrev[r[0]] = r[2]; return '<div class="lf-row"><span class="lf-k">' + esc(r[1]) + '</span><span class="lf-v' + (on ? " on" : "") + '">' + r[2] + '</span></div>'; }).join("") + '<p class="lf-sig"><img class="sig-logo" src="/assets/joyeria3d/logo-g-blanco.webp" alt="Gitania" width="52" height="52">' + esc(t3(LS.sig)) + '</p>';
 }
@@ -363,7 +375,8 @@ function renderCfg() {
  $("optMetal").innerHTML = METALES.map(function (m) { var b = basePrice(m.id, m.id === "plata" ? "925" : null); return '<button type="button" class="opt" data-metal="' + m.id + '" aria-pressed="' + (cfg.metal === m.id) + '"><span class="swatch" style="background:' + m.sw + '"></span><b>' + esc(t3(m.n)) + '</b><small>' + esc(t3(m.d)) + '</small><small>' + (b ? tr("from") + " " + money(b) : esc(tr("quote"))) + '</small></button>'; }).join("");
  var m = metalById(cfg.metal);
  $("optMetalOp").innerHTML = m.ops.map(function (o) { return '<button type="button" class="chip" data-op="' + o[0] + '" aria-pressed="' + (cfg.op === o[0]) + '">' + (o[2] ? '<span class="gem" style="display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;background:' + o[2] + '"></span>' : "") + esc(t3(o[1])) + (o[3] ? " · " + money(o[3]) : "") + '</button>'; }).join("");
- $("optPiedras").innerHTML = PIEDRAS.map(function (p) { return '<button type="button" class="stone" data-st="' + p[0] + '" aria-pressed="' + (cfg.piedras.indexOf(p[0]) > -1) + '" title="' + esc(tr("trad") + " " + t3(p[4])) + '"><span class="gem real" style="background-image:url(' + lamStone(p[0]) + ')"></span>' + esc(t3(p[1])) + '</button>'; }).join("");
+ $("optPiedras").innerHTML = PIEDRAS.map(function (p) { var c = cfg.piedras.filter(function (q) { return q === p[0]; }).length; return '<button type="button" class="stone" data-st="' + p[0] + '" aria-pressed="' + (c > 0) + '" aria-label="' + esc(t3(p[1]) + (c ? " · " + c : "")) + '" title="' + esc(tr("trad") + " " + t3(p[4])) + '"><span class="gem real" style="background-image:url(' + lamStone(p[0]) + ')"></span>' + esc(t3(p[1])) + (c ? '<span class="stone-n" aria-hidden="true">×' + c + '</span>' : "") + '</button>'; }).join("");
+ renderPlaced();
  $("stoneCount").textContent = cfg.piedras.length + " / " + MAX_PIEDRAS;
  var ea = $("optAretes");
  if (ea) { ea.hidden = cfg.tipo !== "aretes";
@@ -392,10 +405,10 @@ function bindCfg() {
   else if (b.dataset.forma) { cfg.forma = b.dataset.forma; }
   else if (b.dataset.broche) { cfg.broche = b.dataset.broche; }
   else if (b.dataset.st) {
-   var id = b.dataset.st, i = cfg.piedras.indexOf(id);
-   if (i > -1) cfg.piedras.splice(i, 1);
-   else if (cfg.piedras.length >= MAX_PIEDRAS) { $("stoneNote").textContent = tr("max"); return; }
-   else { cfg.piedras.push(id); $("stoneNote").textContent = t3(PMAP[id][1]) + " · " + tr("trad").toLowerCase() + " " + t3(PMAP[id][4]) + "."; }
+   if (dragHecho) { dragHecho = false; return; }
+   var id = b.dataset.st;
+   if (cfg.piedras.length >= MAX_PIEDRAS) { $("stoneNote").textContent = tr("max"); return; }
+   cfg.piedras.push(id); $("stoneNote").textContent = t3(PMAP[id][1]) + " · " + tr("trad").toLowerCase() + " " + t3(PMAP[id][4]) + ".";
   }
   else if (b.id === "addCfg") { addToCart(clonePiece(cfg), b); return; }
   else return;
@@ -506,7 +519,15 @@ function addToCart(p, btn) {
  p.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); cart.push(p); save(); renderCart(true);
  if (btn && btn.id === "addCfg") { btn.textContent = tr("cfg.added"); setTimeout(function () { renderSummary(); }, 1400); }
 }
-function itemDesc(p) { var st = p.piedras.length ? p.piedras.map(function (id) { return t3(PMAP[id][1]); }).join(", ") : tr("nostones"); return metalLabel(p) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : "") + " · " + st + " · " + tr("intent") + ": " + intentOf(p) + (medidaTxt(p) ? " · " + t3(MED.k) + ": " + medidaTxt(p) : ""); }
+/* «3 × Amatista, 1 × Cuarzo rosa»: cantidades por tipo, en el orden en que aparecen */
+function piedrasTxt(ids) {
+ var orden = [], cuenta = {};
+ ids.forEach(function (id) { if (!PMAP[id]) return; if (!cuenta[id]) { cuenta[id] = 0; orden.push(id); } cuenta[id]++; });
+ var rep = orden.some(function (id) { return cuenta[id] > 1; });
+ return orden.map(function (id) { return (rep ? cuenta[id] + " × " : "") + t3(PMAP[id][1]); }).join(", ");
+}
+function posicionesTxt(ids) { return ids.map(function (id, i) { return (i + 1) + " " + t3(PMAP[id][1]); }).join(", "); }
+function itemDesc(p) { var st = p.piedras.length ? piedrasTxt(p.piedras) : tr("nostones"); return metalLabel(p) + (p.tipo === "aretes" ? " · " + aretesDesc(p) : "") + " · " + st + " · " + tr("intent") + ": " + intentOf(p) + (medidaTxt(p) ? " · " + t3(MED.k) + ": " + medidaTxt(p) : ""); }
 function miniSvg(p) { return '<span class="mini lam-mini">' + lamHTML(p, true) + '</span>'; }
 /* envío por tabulador (assets/envios): null si todavía no se puede cobrar, false si se cotiza por WhatsApp */
 function envioCalc() { var E = window.GitaniaEnvios; if (!E) return null; var T = total(); return E.calcular(T.quote ? null : T.s); }
@@ -533,7 +554,7 @@ function renderCart(bump) {
  if (bump) { document.querySelectorAll(".bk-ico").forEach(function (el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }); var tb = $("bkTot"); tb.classList.remove("bump"); void tb.offsetWidth; tb.classList.add("bump"); }
 }
 function orderText(d) {
- var T = total(), EV = envioCalc(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + ", " + itemDesc(p) + (p.nota ? ", Nota: " + p.nota : "") + ", " + (v == null ? "cotización" : money(v)); });
+ var T = total(), EV = envioCalc(), lines = cart.map(function (p, i) { var v = priceOf(p); return (i + 1) + ". " + pieceTitle(p) + ", " + itemDesc(p) + (p.piedras.length > 1 ? " (" + tr("pos.lbl") + ": " + posicionesTxt(p.piedras) + ")" : "") + (p.nota ? ", Nota: " + p.nota : "") + ", " + (v == null ? "cotización" : money(v)); });
  var s = "Hola Gitania, quiero esta joya de Gitania:\n" + lines.join("\n") + "\nTotal: " + (T.quote ? (T.s ? money(T.s) + " + oro por cotizar" : "oro por cotizar") : money(T.s));
  if (EV && EV.estado === "ok") s += "\nEnvío (" + (EV.servicio === "expres" ? "exprés" : "estándar") + ", " + EV.paisNombre + "): " + (EV.incluido ? "incluido" : money(EV.precio)) + "\nTotal con envío: " + money(T.s + EV.precio);
  else if (EV && EV.cotizar) s += "\nEnvío a " + EV.paisNombre + (EV.cp ? ", CP " + EV.cp : "") + ": por cotizar";
@@ -606,9 +627,166 @@ function sky() {
  if (!REDUCE) { var last = 0; (function loop(t) { if (t - last > 120) { draw(t); last = t; } requestAnimationFrame(loop); })(0); }
 }
 
+
+/* ---------- arrastrar y soltar piedras (ratón, lápiz y dedo) · repetir la misma piedra ---------- */
+var dragHecho = false;
+function renderPlaced() {
+ var box = $("placedList"); if (!box) return;
+ if (!cfg.piedras.length) { box.innerHTML = ""; box.hidden = true; return; }
+ box.hidden = false;
+ box.innerHTML = '<span class="pl-t">' + esc(tr("drag.placed")) + '</span>' + cfg.piedras.map(function (id, i) {
+  return '<span class="pl-chip"><span class="gem real" style="background-image:url(' + lamStone(id) + ')"></span><span class="pl-n">' + (i + 1) + '</span>' + esc(t3(PMAP[id][1]))
+   + '<button type="button" class="pl-x" data-rm-pi="' + i + '" aria-label="' + esc(tr("drag.rm") + " " + t3(PMAP[id][1]) + " " + (i + 1)) + '">×</button></span>';
+ }).join("");
+}
+function quitarPiedra(i) {
+ if (i < 0 || i >= cfg.piedras.length) return;
+ var id = cfg.piedras.splice(i, 1)[0];
+ renderCfg();
+ $("stoneNote").textContent = t3(PMAP[id][1]) + " · " + tr("drag.removed") + ".";
+}
+function agregarPiedra(id, at) {
+ if (!PMAP[id]) return false;
+ if (cfg.piedras.length >= MAX_PIEDRAS) { $("stoneNote").textContent = tr("max"); return false; }
+ if (at == null || at < 0 || at > cfg.piedras.length) cfg.piedras.push(id); else cfg.piedras.splice(at, 0, id);
+ renderCfg();
+ $("stoneNote").textContent = t3(PMAP[id][1]) + " · " + tr("drag.added") + " · " + tr("trad").toLowerCase() + " " + t3(PMAP[id][4]) + ".";
+ return true;
+}
+function bindDrag() {
+ var note = $("stoneNote");
+ if (note && !$("placedList")) { var ul = document.createElement("div"); ul.id = "placedList"; ul.className = "placed"; ul.hidden = true; note.parentNode.insertBefore(ul, note.nextSibling); renderPlaced(); }
+ /* quitar con la × (en el dibujo o en la lista) */
+ document.getElementById("configura").addEventListener("click", function (e) {
+  var x = e.target.closest("[data-rm-pi]"); if (!x) return;
+  if (rmHecho) { rmHecho = false; return; }
+  e.preventDefault(); e.stopPropagation(); quitarPiedra(+x.dataset.rmPi);
+ });
+
+ var D = null, ghost = null, holdT = 0;
+ function lamina() { return $("lamina"); }
+ function dentro(el, x, y, m) { var r = el.getBoundingClientRect(); m = m || 0; return x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m; }
+ /* posición de cada piedra colocada, en píxeles de pantalla */
+ function centros() {
+  var out = [], lam = lamina();
+  lam.querySelectorAll(".lam-st[data-pi]").forEach(function (im) {
+   if (im.dataset.side === "0") return;
+   var r = im.getBoundingClientRect(); out.push({ i: +im.dataset.pi, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width });
+  });
+  return out;
+ }
+ function cercana(x, y, radio) {
+  var best = null, bd = Infinity;
+  centros().forEach(function (c) { var d = Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; best = c; } });
+  if (!best) return null;
+  return bd <= Math.max(radio, best.w * 1.1) ? best : null;
+ }
+ function crearGhost(src, size) {
+  ghost = document.createElement("img"); ghost.className = "drag-ghost"; ghost.src = src; ghost.alt = ""; ghost.draggable = false;
+  ghost.style.width = size + "px"; document.body.appendChild(ghost);
+ }
+ function moverGhost(x, y) { if (ghost) ghost.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%)"; }
+ function limpiar() {
+  clearTimeout(holdT); holdT = 0;
+  if (ghost) { ghost.remove(); ghost = null; }
+  var lam = lamina(); if (lam) { lam.classList.remove("drop-ok", "drop-no"); lam.querySelectorAll(".lam-st.destino").forEach(function (el) { el.classList.remove("destino"); }); }
+  document.body.classList.remove("arrastrando");
+  if (D && D.el) D.el.classList.remove("dragging-src");
+  if (D && D.srcImg) D.srcImg.forEach(function (im) { im.classList.remove("dragging-src"); });
+ }
+ function empezar() {
+  if (!D || D.activo) return;
+  D.activo = true;
+  var size = Math.max(34, Math.min(72, (lamina().getBoundingClientRect().width || 300) * 0.13));
+  crearGhost(lamStone(D.id), size); moverGhost(D.x, D.y);
+  document.body.classList.add("arrastrando");
+  if (D.tipo === "paleta" && D.el) D.el.classList.add("dragging-src");
+  if (D.tipo === "puesta") { D.srcImg = Array.prototype.slice.call(lamina().querySelectorAll('.lam-st[data-pi="' + D.i + '"]')); D.srcImg.forEach(function (im) { im.classList.add("dragging-src"); }); }
+  if (navigator.vibrate && D.pointerType === "touch") { try { navigator.vibrate(12); } catch (e) {} }
+ }
+ function marcarDestino(x, y) {
+  var lam = lamina(), sobre = dentro(lam, x, y, 0);
+  lam.classList.toggle("drop-ok", sobre && (D.tipo === "puesta" || cfg.piedras.length < MAX_PIEDRAS));
+  lam.classList.toggle("drop-no", sobre && D.tipo === "paleta" && cfg.piedras.length >= MAX_PIEDRAS);
+  lam.querySelectorAll(".lam-st.destino").forEach(function (el) { el.classList.remove("destino"); });
+  if (sobre) { var c = cercana(x, y, 0); if (c && !(D.tipo === "puesta" && c.i === D.i)) lam.querySelectorAll('.lam-st[data-pi="' + c.i + '"]').forEach(function (el) { el.classList.add("destino"); }); }
+ }
+
+ document.addEventListener("pointerdown", function (e) {
+  if (e.button != null && e.button !== 0) return;
+  if (e.target.closest && e.target.closest("[data-rm-pi]")) return;
+  var pal = e.target.closest ? e.target.closest("#optPiedras .stone") : null;
+  var puesta = !pal && e.target.closest ? e.target.closest("#lamina .lam-st[data-pi]") : null;
+  if (!pal && !puesta) return;
+  if (D) { limpiar(); D = null; }
+  dragHecho = false;
+  if (pal) D = { tipo: "paleta", id: pal.dataset.st, el: pal };
+  else { var i = +puesta.dataset.pi; D = { tipo: "puesta", i: i, id: cfg.piedras[i], el: null }; }
+  D.pid = e.pointerId; D.x0 = D.x = e.clientX; D.y0 = D.y = e.clientY; D.pointerType = e.pointerType; D.activo = false;
+  if (e.pointerType !== "mouse") {
+   /* dedo: mantener un momento para arrastrar; si se desliza antes, es desplazamiento de la página */
+   holdT = setTimeout(function () { if (D && !D.activo) empezar(); }, 170);
+  }
+ }, true);
+
+ document.addEventListener("pointermove", function (e) {
+  if (!D || e.pointerId !== D.pid) return;
+  D.x = e.clientX; D.y = e.clientY;
+  var dist = Math.hypot(D.x - D.x0, D.y - D.y0);
+  if (!D.activo) {
+   if (D.pointerType === "mouse") { if (dist > 5) empezar(); else return; }
+   else { if (dist > 9) { limpiar(); D = null; } return; }
+  }
+  if (e.cancelable) e.preventDefault();
+  moverGhost(D.x, D.y);
+  marcarDestino(D.x, D.y);
+ }, { passive: false });
+
+ /* mientras se arrastra con el dedo, la página no se desplaza */
+ document.addEventListener("touchmove", function (e) { if (D && D.activo && e.cancelable) e.preventDefault(); }, { passive: false });
+
+ function soltar(e, cancelado) {
+  if (!D || e.pointerId !== D.pid) return;
+  var d = D, x = e.clientX, y = e.clientY;
+  limpiar(); D = null;
+  if (!d.activo) return;
+  dragHecho = true; setTimeout(function () { dragHecho = false; }, 400);
+  if (cancelado) return;
+  var lam = lamina(), sobre = dentro(lam, x, y, 0);
+  if (d.tipo === "paleta") {
+   if (!sobre) return;
+   var c = cercana(x, y, 0);
+   agregarPiedra(d.id, c ? c.i : null);
+  } else {
+   if (!sobre) { quitarPiedra(d.i); return; }
+   var t = cercana(x, y, 0);
+   if (!t || t.i === d.i) return;
+   var arr = cfg.piedras, tmp = arr[d.i]; arr[d.i] = arr[t.i]; arr[t.i] = tmp;
+   renderCfg();
+   $("stoneNote").textContent = t3(PMAP[tmp][1]) + " · " + tr("drag.moved") + ".";
+  }
+ }
+ document.addEventListener("pointerup", function (e) { soltar(e, false); }, true);
+ document.addEventListener("pointercancel", function (e) { soltar(e, true); }, true);
+ document.addEventListener("dragstart", function (e) { if (e.target.closest && e.target.closest("#optPiedras .stone, #lamina .lam-st")) e.preventDefault(); });
+}
+
+
+ /* la × del dibujo: respuesta directa al toque o al clic del ratón */
+ var xTap = null, rmHecho = false;
+ document.addEventListener("pointerdown", function (e) { var x = e.target.closest && e.target.closest("#lamina .lam-x"); xTap = x ? { x: x, cx: e.clientX, cy: e.clientY, id: e.pointerId } : null; }, true);
+ document.addEventListener("pointerup", function (e) {
+  if (!xTap || xTap.id !== e.pointerId) return;
+  var x = xTap.x; xTap = null;
+  if (Math.hypot(e.clientX - x.cx, e.clientY - x.cy) > 8 || !x.isConnected) return;
+  quitarPiedra(+x.dataset.rmPi);
+  rmHecho = true; setTimeout(function () { rmHecho = false; }, 500);
+ }, true);
+ document.addEventListener("keydown", function (e) { var x = e.target.closest && e.target.closest("#lamina .lam-x"); if (x && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); quitarPiedra(+x.dataset.rmPi); } });
+
 function renderAll() { renderStatic(); document.querySelector('[data-s="hero.cta2"]').textContent = tr('hero.cta2') + ' · ' + J.length; renderCfg(); renderFilters(); renderGrid(); renderCart(false); }
 document.addEventListener("gitania:lang", function () { renderAll(); });
-sky(); bindCfg(); bindCat(); bindCart(); renderAll(); setTimeout(lamPreload, 1200);
+sky(); bindCfg(); bindDrag(); bindCat(); bindCart(); renderAll(); setTimeout(lamPreload, 1200);
 })();
 
 /* celular: el fondo opaco detrás de la vista previa solo aparece cuando queda fija bajo el encabezado */
