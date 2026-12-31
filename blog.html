@@ -1499,12 +1499,23 @@
     .service-note { font-size: 13px; opacity: 0.85; max-width: 560px; margin-left: auto; margin-right: auto; }
     h1.section-eyebrow { font-weight: 400; line-height: normal; text-shadow: none; }
     h1.section-title { line-height: 1.2; text-shadow: none; }
-    .post-list { list-style: none; padding: 0; margin: 48px auto 0; max-width: 720px; display: grid; gap: 18px; text-align: left; position: relative; z-index: 1; }
-    .post-card a { display: block; padding: 22px 24px; border: 1px solid var(--hairline); border-radius: 16px; background: rgba(11, 33, 74, 0.55); color: var(--ink); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
-    .post-card a:hover, .post-card a:focus-visible { border-color: rgba(236, 200, 115, 0.55); transform: translateY(-2px); }
+    #blog .post-list { list-style: none; padding: 0; margin: 80px auto 0; width: 100%; max-width: 1200px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 36px; align-items: stretch; text-align: center; position: relative; z-index: 1; }
+    #blog .post-card { min-width: 0; margin: 0; padding: 0; }
+    #blog .post-card > a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--hairline); border-radius: 16px; background: rgba(11, 33, 74, 0.55); color: var(--ink); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+    #blog .post-card > a:hover, #blog .post-card > a:focus-visible { border-color: rgba(236, 200, 115, 0.55); transform: translateY(-2px); }
+    #blog .post-card > a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
+    #blog .post-card .post-thumb { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: 0; background: var(--void-soft); }
+    #blog .post-card-body { display: flex; flex: 1; flex-direction: column; align-items: center; padding: 32px 28px 30px; }
     .post-meta { margin: 0; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-bright); }
-    .post-card h2 { margin: 8px 0 8px; font-size: 21px; font-weight: 500; line-height: 1.3; }
-    .post-card p.post-excerpt { margin: 0; color: var(--ink-muted); line-height: 1.6; font-size: 15px; }
+    #blog .post-card .post-meta { line-height: 1.8; letter-spacing: 0.1em; }
+    #blog .post-card h2 { margin: 18px 0; font-size: 22px; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; text-wrap: balance; }
+    #blog .post-card p.post-excerpt { margin: 0 0 28px; color: rgba(245, 239, 226, 0.72); line-height: 1.75; font-size: 15px; }
+    #blog .post-card p.post-author { margin: auto 0 0; padding-top: 20px; width: 100%; border-top: 1px solid var(--hairline); color: var(--ink); font-size: 14px; line-height: 1.5; }
+    #blog > .vip-login-help { margin-top: 72px; }
+    @media (min-width: 768px) { #blog.page-section { padding-left: 80px; padding-right: 80px; } }
+    @media (max-width: 1099px) { #blog .post-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; gap: 36px 28px; } }
+    @media (max-width: 699px) { #blog .post-list { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-top: 56px; gap: 36px; } #blog .post-card-body { padding: 28px 24px; } }
+    @media (prefers-reduced-motion: reduce) { #blog .post-card > a { transition: none; } #blog .post-card > a:hover, #blog .post-card > a:focus-visible { transform: none; } }
     .post-empty { text-align: center; color: var(--ink-muted); padding: 24px; border: 1px dashed var(--hairline); border-radius: 16px; }
   
     /* móvil: el botón de WhatsApp baja a la esquina y no tapa textos */
@@ -1594,240 +1605,376 @@
         <!-- POSTS:START (lo más nuevo arriba; ver README-blog.md) -->
         <li class="post-card">
           <a href="blog/leyes-manifestacion-desapego-tarot.html">
-            <p class="post-meta" data-i18n="post.leyesManifestacion.meta"><time datetime="2026-12-31">31 dic 2026</time> · Tarot e introspección</p>
-            <h2 data-i18n="post.leyesManifestacion.title">Las leyes de la manifestación: el desapego y la emoción que buscamos dentro</h2>
-            <p class="post-excerpt" data-i18n="post.leyesManifestacion.excerpt">La ley del desapego, los pronósticos afectivos, las fantasías positivas y los planes si-entonces: una lectura simbólica del tarot sobre el deseo y la emoción que buscamos dentro.</p>
+            <img class="post-thumb" src="assets/og/og-leyes-manifestacion-desapego-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.leyesManifestacion.meta"><time datetime="2026-12-31">31 dic 2026</time> · Tarot e introspección</p>
+              <h2 data-i18n="post.leyesManifestacion.title">Las leyes de la manifestación: el desapego y la emoción que buscamos dentro</h2>
+              <p class="post-excerpt" data-i18n="post.leyesManifestacion.excerpt">La ley del desapego, los pronósticos afectivos, las fantasías positivas y los planes si-entonces: una lectura simbólica del tarot sobre el deseo y la emoción que buscamos dentro.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/umbral-fin-de-ano-jano-van-gennep-tarot.html">
-            <p class="post-meta" data-i18n="post.umbralFinDeAno.meta"><time datetime="2026-12-30">30 dic 2026</time> · Tarot e introspección</p>
-            <h2 data-i18n="post.umbralFinDeAno.title">El umbral de fin de año: Jano, van Gennep y el tarot entre diciembre y enero</h2>
-            <p class="post-excerpt" data-i18n="post.umbralFinDeAno.excerpt">Jano como portero en Ovidio, los ritos de paso de van Gennep y la memoria: una lectura simbólica del tarot para detenerse en el umbral entre dos años.</p>
+            <img class="post-thumb" src="assets/og/og-umbral-fin-de-ano-jano-van-gennep-tarot-opcion-a.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.umbralFinDeAno.meta"><time datetime="2026-12-30">30 dic 2026</time> · Tarot e introspección</p>
+              <h2 data-i18n="post.umbralFinDeAno.title">El umbral de fin de año: Jano, van Gennep y el tarot entre diciembre y enero</h2>
+              <p class="post-excerpt" data-i18n="post.umbralFinDeAno.excerpt">Jano como portero en Ovidio, los ritos de paso de van Gennep y la memoria: una lectura simbólica del tarot para detenerse en el umbral entre dos años.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/marziano-da-tortona-dieciseis-heroes-aves-virtudes.html">
-            <p class="post-meta" data-i18n="post.marziano.meta"><time datetime="2026-12-28">28 dic 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.marziano.title">Los dieciséis héroes de Marziano: dioses, aves y el descanso de la virtud</h2>
-            <p class="post-excerpt" data-i18n="post.marziano.excerpt">El juego de los dieciséis héroes deificados que Marziano da Tortona describió para Filippo Maria Visconti: cuatro órdenes, cuatro aves y una regla que convierte el valor de las cartas en una lección moral.</p>
+            <img class="post-thumb" src="assets/og/og-marziano-da-tortona-dieciseis-heroes-aves-virtudes.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.marziano.meta"><time datetime="2026-12-28">28 dic 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.marziano.title">Los dieciséis héroes de Marziano: dioses, aves y el descanso de la virtud</h2>
+              <p class="post-excerpt" data-i18n="post.marziano.excerpt">El juego de los dieciséis héroes deificados que Marziano da Tortona describió para Filippo Maria Visconti: cuatro órdenes, cuatro aves y una regla que convierte el valor de las cartas en una lección moral.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/teurgia-obra-divina-simbolos-tarot.html">
-            <p class="post-meta" data-i18n="post.teurgia.meta"><time datetime="2026-12-27">27 dic 2026</time> · Filosofía y símbolos</p>
-            <h2 data-i18n="post.teurgia.title">Teúrgia: la obra divina, los símbolos y la gramática visual del tarot</h2>
-            <p class="post-excerpt" data-i18n="post.teurgia.excerpt">Qué es la teúrgia, la «obra divina» de los neoplatónicos. Entre la teología, la goēteía y el debate de Porfirio y Jámblico, los synthēmata como señales que despiertan un reconocimiento, y un puente poético hacia el tarot.</p>
+            <img class="post-thumb" src="assets/og/og-teurgia-obra-divina-simbolos-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.teurgia.meta"><time datetime="2026-12-27">27 dic 2026</time> · Filosofía y símbolos</p>
+              <h2 data-i18n="post.teurgia.title">Teúrgia: la obra divina, los símbolos y la gramática visual del tarot</h2>
+              <p class="post-excerpt" data-i18n="post.teurgia.excerpt">Qué es la teúrgia, la «obra divina» de los neoplatónicos. Entre la teología, la goēteía y el debate de Porfirio y Jámblico, los synthēmata como señales que despiertan un reconocimiento, y un puente poético hacia el tarot.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-hombre-de-los-tres-bastones-eliot-tierra-baldia-tarot.html">
-            <p class="post-meta" data-i18n="post.eliotBastones.meta"><time datetime="2026-12-18">18 dic 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.eliotBastones.title">El hombre de los tres bastones: T. S. Eliot, Madame Sosostris y la lectura que inventó su propio tarot</h2>
-            <p class="post-excerpt" data-i18n="post.eliotBastones.excerpt">En The Waste Land (1922), Madame Sosostris lee un mazo lleno de inventos y ausencias. Entre Jessie Weston, el Tres de Bastos de Pamela Colman Smith y dos cartas que faltan, cómo el sentido nace en la mirada de quien lee.</p>
+            <img class="post-thumb" src="assets/og/og-el-hombre-de-los-tres-bastones-eliot-tierra-baldia-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.eliotBastones.meta"><time datetime="2026-12-18">18 dic 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.eliotBastones.title">El hombre de los tres bastones: T. S. Eliot, Madame Sosostris y la lectura que inventó su propio tarot</h2>
+              <p class="post-excerpt" data-i18n="post.eliotBastones.excerpt">En The Waste Land (1922), Madame Sosostris lee un mazo lleno de inventos y ausencias. Entre Jessie Weston, el Tres de Bastos de Pamela Colman Smith y dos cartas que faltan, cómo el sentido nace en la mirada de quien lee.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/la-lamina-en-blanco-christiana-morgan-tat-tarot.html">
-            <p class="post-meta" data-i18n="post.laminaBlanco.meta"><time datetime="2026-12-15">15 dic 2026</time> · Tarot e introspección</p>
-            <h2 data-i18n="post.laminaBlanco.title">La lámina en blanco: Christiana Morgan y las imágenes que piden una historia</h2>
-            <p class="post-excerpt" data-i18n="post.laminaBlanco.excerpt">Una pintora que trabajó con Jung firmó en 1935 el primer artículo de unas láminas para imaginar, entre ellas una sin nada dibujado. Lo que aprendieron en Harvard al pedir una historia en lugar de un desenlace, y lo que eso le deja a quien lee cartas.</p>
+            <img class="post-thumb" src="assets/og/og-la-lamina-en-blanco-christiana-morgan.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.laminaBlanco.meta"><time datetime="2026-12-15">15 dic 2026</time> · Tarot e introspección</p>
+              <h2 data-i18n="post.laminaBlanco.title">La lámina en blanco: Christiana Morgan y las imágenes que piden una historia</h2>
+              <p class="post-excerpt" data-i18n="post.laminaBlanco.excerpt">Una pintora que trabajó con Jung firmó en 1935 el primer artículo de unas láminas para imaginar, entre ellas una sin nada dibujado. Lo que aprendieron en Harvard al pedir una historia en lugar de un desenlace, y lo que eso le deja a quien lee cartas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/galeria-bajo-la-esfinge-paul-christian-arcanos-1870.html">
-            <p class="post-meta" data-i18n="post.galeriaChristian.meta"><time datetime="2026-12-14">14 dic 2026</time> · Magia y esoterismo</p>
-            <h2 data-i18n="post.galeriaChristian.title">La galería bajo la esfinge: Paul Christian y los 22 arcanos pintados al fresco</h2>
-            <p class="post-excerpt" data-i18n="post.galeriaChristian.excerpt">Setenta y ocho peldaños, veintidós frescos enfrentados y once trípodes de bronce bajo la Gran Pirámide. Cómo Paul Christian convirtió el tarot en una galería con guía en 1870, qué dice de verdad el libro de Jámblico que citó, y lo que esa galería le deja a quien lee cartas.</p>
+            <img class="post-thumb" src="assets/og/og-galeria-bajo-la-esfinge-paul-christian.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.galeriaChristian.meta"><time datetime="2026-12-14">14 dic 2026</time> · Magia y esoterismo</p>
+              <h2 data-i18n="post.galeriaChristian.title">La galería bajo la esfinge: Paul Christian y los 22 arcanos pintados al fresco</h2>
+              <p class="post-excerpt" data-i18n="post.galeriaChristian.excerpt">Setenta y ocho peldaños, veintidós frescos enfrentados y once trípodes de bronce bajo la Gran Pirámide. Cómo Paul Christian convirtió el tarot en una galería con guía en 1870, qué dice de verdad el libro de Jámblico que citó, y lo que esa galería le deja a quien lee cartas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/alma-de-la-carta-basiliscos-tarot-visconti-di-modrone.html">
-            <p class="post-meta" data-i18n="post.almaModrone.meta"><time datetime="2026-12-13">13 dic 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.almaModrone.title">El alma de la carta: nueve basiliscos escondidos en el tarot Visconti di Modrone</h2>
-            <p class="post-excerpt" data-i18n="post.almaModrone.excerpt">Luz rasante, rayos X y nueve filigranas de basilisco en el reverso de las cartas más antiguas de los Visconti. Cómo un equipo de Yale y la Morgan fechó el mazo, descubrió seis cartas por pliego y encontró su alma de papel, y lo que eso le deja a quien lee cartas.</p>
+            <img class="post-thumb" src="assets/og/og-alma-de-la-carta-visconti-di-modrone.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.almaModrone.meta"><time datetime="2026-12-13">13 dic 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.almaModrone.title">El alma de la carta: nueve basiliscos escondidos en el tarot Visconti di Modrone</h2>
+              <p class="post-excerpt" data-i18n="post.almaModrone.excerpt">Luz rasante, rayos X y nueve filigranas de basilisco en el reverso de las cartas más antiguas de los Visconti. Cómo un equipo de Yale y la Morgan fechó el mazo, descubrió seis cartas por pliego y encontró su alma de papel, y lo que eso le deja a quien lee cartas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarocchino-de-bolonia-1725-mazo-quemado-cuatro-moros.html">
-            <p class="post-meta" data-i18n="post.tarocchino1725.meta"><time datetime="2026-12-12">12 dic 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.tarocchino1725.title">Bolonia, 1725: el mazo que ardió por una palabra y dejó cuatro moros en el tarocchino</h2>
-            <p class="post-excerpt" data-i18n="post.tarocchino1725.excerpt">Un canónigo hijo de relojero, un mazo para aprender geografía, una palabra en la carta del Loco y una hoguera en la plaza. Cómo el tarocchino de Bolonia ganó sus cuatro moros en 1725, y lo que esa sustitución le deja a quien lee cartas.</p>
+            <img class="post-thumb" src="assets/og/og-tarocchino-bolonia-1725.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.tarocchino1725.meta"><time datetime="2026-12-12">12 dic 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.tarocchino1725.title">Bolonia, 1725: el mazo que ardió por una palabra y dejó cuatro moros en el tarocchino</h2>
+              <p class="post-excerpt" data-i18n="post.tarocchino1725.excerpt">Un canónigo hijo de relojero, un mazo para aprender geografía, una palabra en la carta del Loco y una hoguera en la plaza. Cómo el tarocchino de Bolonia ganó sus cuatro moros en 1725, y lo que esa sustitución le deja a quien lee cartas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/arcano-17-breton-la-estrella-cartas-en-mano.html">
-            <p class="post-meta" data-i18n="post.arcano17.meta"><time datetime="2026-12-11">11 dic 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.arcano17.title">Arcano 17: André Breton escribió la Estrella con las cartas en la mano</h2>
-            <p class="post-excerpt" data-i18n="post.arcano17.excerpt">Un cuaderno escolar, un verano frente al mar y dos cartas de la Estrella pegadas una junto a otra. Cómo André Breton escribió Arcane 17 comparando versiones de la misma lámina, y lo que ese gesto le regala a quien lee cartas.</p>
+            <img class="post-thumb" src="assets/og/og-arcano-17-breton.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.arcano17.meta"><time datetime="2026-12-11">11 dic 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.arcano17.title">Arcano 17: André Breton escribió la Estrella con las cartas en la mano</h2>
+              <p class="post-excerpt" data-i18n="post.arcano17.excerpt">Un cuaderno escolar, un verano frente al mar y dos cartas de la Estrella pegadas una junto a otra. Cómo André Breton escribió Arcane 17 comparando versiones de la misma lámina, y lo que ese gesto le regala a quien lee cartas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/libro-rojo-jung-pintar-imagenes-interiores.html">
-            <p class="post-meta" data-i18n="post.librorojo.meta"><time datetime="2026-12-10">10 dic 2026</time> · Jung y los arquetipos</p>
-            <h2 data-i18n="post.librorojo.title">El Libro Rojo de Jung: pintar una imagen para poder escucharla</h2>
-            <p class="post-excerpt" data-i18n="post.librorojo.excerpt">Un libro de cuero rojo, 205 páginas de caligrafía y pinturas, y una regla sencilla: cuando una imagen no se entiende, se pinta. Del Libro Rojo de Jung, del anciano de las cuatro llaves y de lo que ese gesto regala a quien lee cartas.</p>
+            <img class="post-thumb" src="assets/og/og-libro-rojo-jung-libro-agua.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.librorojo.meta"><time datetime="2026-12-10">10 dic 2026</time> · Jung y los arquetipos</p>
+              <h2 data-i18n="post.librorojo.title">El Libro Rojo de Jung: pintar una imagen para poder escucharla</h2>
+              <p class="post-excerpt" data-i18n="post.librorojo.excerpt">Un libro de cuero rojo, 205 páginas de caligrafía y pinturas, y una regla sencilla: cuando una imagen no se entiende, se pinta. Del Libro Rojo de Jung, del anciano de las cuatro llaves y de lo que ese gesto regala a quien lee cartas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/trece-frases-forer-efecto-barnum-lectura-simbolica.html">
-            <p class="post-meta" data-i18n="post.forer.meta"><time datetime="2026-12-09">9 dic 2026</time> · Tarot e introspección</p>
-            <h2 data-i18n="post.forer.title">Trece frases para todos: Forer, el efecto Barnum y lo que vuelve única una lectura</h2>
-            <p class="post-excerpt" data-i18n="post.forer.excerpt">Treinta y nueve hojas con nombres distintos y las mismas trece frases. Casi todos se reconocieron, y el salón estalló en risa. Del experimento de Forer, del nombre que Meehl tomó del mundo del espectáculo y de lo que hace que una lectura simbólica sea solo tuya.</p>
+            <img class="post-thumb" src="assets/og/og-trece-frases-forer.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.forer.meta"><time datetime="2026-12-09">9 dic 2026</time> · Tarot e introspección</p>
+              <h2 data-i18n="post.forer.title">Trece frases para todos: Forer, el efecto Barnum y lo que vuelve única una lectura</h2>
+              <p class="post-excerpt" data-i18n="post.forer.excerpt">Treinta y nueve hojas con nombres distintos y las mismas trece frases. Casi todos se reconocieron, y el salón estalló en risa. Del experimento de Forer, del nombre que Meehl tomó del mundo del espectáculo y de lo que hace que una lectura simbólica sea solo tuya.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarot-sola-busca-venecia-1491.html">
-            <p class="post-meta" data-i18n="post.solabusca.meta"><time datetime="2026-12-08">8 dic 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.solabusca.title">El tarot Sola Busca: Venecia, 1491, y las cartas que aprendieron a contar historias</h2>
-            <p class="post-excerpt" data-i18n="post.solabusca.excerpt">Setenta y ocho cartas grabadas, pintadas con oro en Venecia en 1491 y guardadas hoy en Brera. Guerreros romanos en lugar de los triunfos de siempre, escenas en las cartas pequeñas y un viaje en fotografía hasta el Londres de Pamela Colman Smith.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-sola-busca.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.solabusca.meta"><time datetime="2026-12-08">8 dic 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.solabusca.title">El tarot Sola Busca: Venecia, 1491, y las cartas que aprendieron a contar historias</h2>
+              <p class="post-excerpt" data-i18n="post.solabusca.excerpt">Setenta y ocho cartas grabadas, pintadas con oro en Venecia en 1491 y guardadas hoy en Brera. Guerreros romanos en lugar de los triunfos de siempre, escenas en las cartas pequeñas y un viaje en fotografía hasta el Londres de Pamela Colman Smith.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-tarot-que-se-juega-freud-tarock-excuse.html">
-            <p class="post-meta" data-i18n="post.juego.meta"><time datetime="2026-12-07">7 dic 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.juego.title">El tarot que se juega: Freud, los cafés de Viena y el Excuse de los franceses</h2>
-            <p class="post-excerpt" data-i18n="post.juego.excerpt">En el cajón central del escritorio de Freud hay una caja de cartas de tarock. Los sábados por la noche no había psicoanálisis: había baza, Pagat y tres amigos. Del tarot que todavía se juega en Viena y en París, y de lo que una mano de cartas enseña sin decirlo.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-que-se-juega.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.juego.meta"><time datetime="2026-12-07">7 dic 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.juego.title">El tarot que se juega: Freud, los cafés de Viena y el Excuse de los franceses</h2>
+              <p class="post-excerpt" data-i18n="post.juego.excerpt">En el cajón central del escritorio de Freud hay una caja de cartas de tarock. Los sábados por la noche no había psicoanálisis: había baza, Pagat y tres amigos. Del tarot que todavía se juega en Viena y en París, y de lo que una mano de cartas enseña sin decirlo.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarot-de-los-bohemios-vaillant-papus.html">
-            <p class="post-meta" data-i18n="post.bohemios.meta"><time datetime="2026-12-06">6 dic 2026</time> · Magia y esoterismo</p>
-            <h2 data-i18n="post.bohemios.title">Las cartas de los bohemios: Vaillant, Papus y el libro más antiguo del mundo</h2>
-            <p class="post-excerpt" data-i18n="post.bohemios.excerpt">Una mujer juega con cartas en una casa de montaña de Valaquia; su huésped, un profesor francés, no entiende las figuras. De esa escena, de Vaillant y de Papus nació la idea de que el tarot viajó con el pueblo rom. Lo que dicen los documentos, y lo que sigue sobre la mesa.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-bohemios.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.bohemios.meta"><time datetime="2026-12-06">6 dic 2026</time> · Magia y esoterismo</p>
+              <h2 data-i18n="post.bohemios.title">Las cartas de los bohemios: Vaillant, Papus y el libro más antiguo del mundo</h2>
+              <p class="post-excerpt" data-i18n="post.bohemios.excerpt">Una mujer juega con cartas en una casa de montaña de Valaquia; su huésped, un profesor francés, no entiende las figuras. De esa escena, de Vaillant y de Papus nació la idea de que el tarot viajó con el pueblo rom. Lo que dicen los documentos, y lo que sigue sobre la mesa.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/sincronicidad-jung-escarabajo-tarot.html">
-            <p class="post-meta" data-i18n="post.sincro.meta"><time datetime="2026-12-05">5 dic 2026</time> · Jung y los arquetipos</p>
-            <h2 data-i18n="post.sincro.title">El escarabajo en la ventana: Jung, la sincronicidad y las cartas que llegan a tiempo</h2>
-            <p class="post-excerpt" data-i18n="post.sincro.excerpt">Una cetonia verde dorada entra por una ventana de Zúrich mientras alguien cuenta un sueño. De esa escena, del I Ching y de un físico que rompía aparatos nació la palabra sincronicidad. Lo que dicen los documentos, y lo que queda abierto.</p>
+            <img class="post-thumb" src="assets/og/og-sincronicidad-escarabajo.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.sincro.meta"><time datetime="2026-12-05">5 dic 2026</time> · Jung y los arquetipos</p>
+              <h2 data-i18n="post.sincro.title">El escarabajo en la ventana: Jung, la sincronicidad y las cartas que llegan a tiempo</h2>
+              <p class="post-excerpt" data-i18n="post.sincro.excerpt">Una cetonia verde dorada entra por una ventana de Zúrich mientras alguien cuenta un sueño. De esa escena, del I Ching y de un físico que rompía aparatos nació la palabra sincronicidad. Lo que dicen los documentos, y lo que queda abierto.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/origen-del-halo-luna-sol-santos-tarot.html">
-            <p class="post-meta" data-i18n="post.halo.meta"><time datetime="2026-12-04">4 dic 2026</time> · Arte y símbolos</p>
-            <h2 data-i18n="post.halo.title">De dónde viene el halo: el anillo de la Luna, la corona del Sol y la luz de los santos</h2>
-            <p class="post-excerpt" data-i18n="post.halo.excerpt">Un anillo de hielo alrededor de la Luna, coronas de Helios y de reyes persas, discos de oro en los santos y un nimbo en El Colgado. Lo que dicen la óptica, la historia del arte y Waite, y lo que sigue abierto.</p>
+            <img class="post-thumb" src="assets/og/og-origen-del-halo.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.halo.meta"><time datetime="2026-12-04">4 dic 2026</time> · Arte y símbolos</p>
+              <h2 data-i18n="post.halo.title">De dónde viene el halo: el anillo de la Luna, la corona del Sol y la luz de los santos</h2>
+              <p class="post-excerpt" data-i18n="post.halo.excerpt">Un anillo de hielo alrededor de la Luna, coronas de Helios y de reyes persas, discos de oro en los santos y un nimbo en El Colgado. Lo que dicen la óptica, la historia del arte y Waite, y lo que sigue abierto.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/bosque-oscuro-niveles-liu-cixin-michio-kaku-tarot.html">
-            <p class="post-meta" data-i18n="post.bosque.meta"><time datetime="2026-12-04">4 dic 2026</time> · Tarot y cosmos</p>
-            <h2 data-i18n="post.bosque.title">El bosque oscuro y la escalera de los niveles: Liu Cixin, Michio Kaku y los arcanos del tarot</h2>
-            <p class="post-excerpt" data-i18n="post.bosque.excerpt">Liu Cixin imaginó un universo donde nadie enciende una luz; Michio Kaku ordena la conciencia en niveles del 0 al III. Una lectura simbólica que los cruza con la escalera del tarot, con las fuentes: Brin, Kardashev, Nautilus y Waite.</p>
+            <img class="post-thumb" src="assets/og/og-bosque-oscuro-niveles-kaku.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.bosque.meta"><time datetime="2026-12-04">4 dic 2026</time> · Tarot y cosmos</p>
+              <h2 data-i18n="post.bosque.title">El bosque oscuro y la escalera de los niveles: Liu Cixin, Michio Kaku y los arcanos del tarot</h2>
+              <p class="post-excerpt" data-i18n="post.bosque.excerpt">Liu Cixin imaginó un universo donde nadie enciende una luz; Michio Kaku ordena la conciencia en niveles del 0 al III. Una lectura simbólica que los cruza con la escalera del tarot, con las fuentes: Brin, Kardashev, Nautilus y Waite.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/eliphas-levi-tarot-22-letras-hebreas.html">
-            <p class="post-meta" data-i18n="post.levi.meta"><time datetime="2026-12-04">4 dic 2026</time> · Magia y esoterismo</p>
-            <h2 data-i18n="post.levi.title">Éliphas Lévi y el carro de las dos esfinges: veintidós arcanos, veintidós letras</h2>
-            <p class="post-excerpt" data-i18n="post.levi.excerpt">Un antiguo seminarista de París leyó los 22 arcanos como las 22 letras del alfabeto hebreo y dejó una sola carta dibujada: un Carro tirado por una esfinge blanca y una negra, que Waite y Pamela Colman Smith retomaron. Lo que dicen sus libros, la Wellcome Collection y Waite.</p>
+            <img class="post-thumb" src="assets/og/og-eliphas-levi-carro.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.levi.meta"><time datetime="2026-12-04">4 dic 2026</time> · Magia y esoterismo</p>
+              <h2 data-i18n="post.levi.title">Éliphas Lévi y el carro de las dos esfinges: veintidós arcanos, veintidós letras</h2>
+              <p class="post-excerpt" data-i18n="post.levi.excerpt">Un antiguo seminarista de París leyó los 22 arcanos como las 22 letras del alfabeto hebreo y dejó una sola carta dibujada: un Carro tirado por una esfinge blanca y una negra, que Waite y Pamela Colman Smith retomaron. Lo que dicen sus libros, la Wellcome Collection y Waite.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarocchi-de-mantegna-cincuenta-grabados-ferrara.html">
-            <p class="post-meta" data-i18n="post.mantegna.meta"><time datetime="2026-12-03">3 dic 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.mantegna.title">Los llamados tarocchi de Mantegna: cincuenta grabados para subir del mendigo a las estrellas</h2>
-            <p class="post-excerpt" data-i18n="post.mantegna.excerpt">Ferrara, hacia 1465: cincuenta hojas grabadas, tocadas con oro, suben del Mendigo a la Primera Causa. No son de Mantegna ni forman una baraja, pero su Mendigo se parece mucho al Loco. Lo que dicen el Museo Británico, el Metropolitano y Cleveland.</p>
+            <img class="post-thumb" src="assets/og/og-tarocchi-mantegna.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.mantegna.meta"><time datetime="2026-12-03">3 dic 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.mantegna.title">Los llamados tarocchi de Mantegna: cincuenta grabados para subir del mendigo a las estrellas</h2>
+              <p class="post-excerpt" data-i18n="post.mantegna.excerpt">Ferrara, hacia 1465: cincuenta hojas grabadas, tocadas con oro, suben del Mendigo a la Primera Causa. No son de Mantegna ni forman una baraja, pero su Mendigo se parece mucho al Loco. Lo que dicen el Museo Británico, el Metropolitano y Cleveland.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-tarot-secreto-de-leonora-carrington.html">
-            <p class="post-meta" data-i18n="post.carrington.meta"><time datetime="2026-12-02">2 dic 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.carrington.title">El tarot secreto de Leonora Carrington: veintidós arcanos, oro y plata en la Ciudad de México</h2>
-            <p class="post-excerpt" data-i18n="post.carrington.excerpt">Un librero en la Ciudad de México, un libro de Oswald Wirth y dos hojas de cartón: la historia, con fuentes, de los 22 arcanos con hoja de oro y plata que Leonora Carrington pintó en la Ciudad de México y guardó para sí, hasta que aparecieron en el MAM en 2018.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-leonora-carrington.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.carrington.meta"><time datetime="2026-12-02">2 dic 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.carrington.title">El tarot secreto de Leonora Carrington: veintidós arcanos, oro y plata en la Ciudad de México</h2>
+              <p class="post-excerpt" data-i18n="post.carrington.excerpt">Un librero en la Ciudad de México, un libro de Oswald Wirth y dos hojas de cartón: la historia, con fuentes, de los 22 arcanos con hoja de oro y plata que Leonora Carrington pintó en la Ciudad de México y guardó para sí, hasta que aparecieron en el MAM en 2018.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/mirar-despacio-una-carta-del-tarot.html">
-            <p class="post-meta" data-i18n="post.despacio.meta"><time datetime="2026-12-01">1 dic 2026</time> · Tarot e introspección</p>
-            <h2 data-i18n="post.despacio.title">Mirar despacio: una carta, tres preguntas y el tiempo que tarda una imagen en abrirse</h2>
-            <p class="post-excerpt" data-i18n="post.despacio.excerpt">Diecisiete segundos frente a una obra maestra en el Met, tres horas frente a un Copley en Boston, tres preguntas nacidas en el MoMA y un consejo de Pamela Colman Smith: mirar despacio una carta del tarot, con fuentes, hasta que aparece el detalle que no habíamos visto.</p>
+            <img class="post-thumb" src="assets/og/og-mirar-despacio-una-carta.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.despacio.meta"><time datetime="2026-12-01">1 dic 2026</time> · Tarot e introspección</p>
+              <h2 data-i18n="post.despacio.title">Mirar despacio: una carta, tres preguntas y el tiempo que tarda una imagen en abrirse</h2>
+              <p class="post-excerpt" data-i18n="post.despacio.excerpt">Diecisiete segundos frente a una obra maestra en el Met, tres horas frente a un Copley en Boston, tres preguntas nacidas en el MoMA y un consejo de Pamela Colman Smith: mirar despacio una carta del tarot, con fuentes, hasta que aparece el detalle que no habíamos visto.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarot-de-oswald-wirth-1889-arcanos.html">
-            <p class="post-meta" data-i18n="post.wirth.meta"><time datetime="2026-11-30">30 nov 2026</time> · Magia y esoterismo</p>
-            <h2 data-i18n="post.wirth.title">Oswald Wirth y los 22 arcanos de 1889: un tarot dibujado para iniciados</h2>
-            <p class="post-excerpt" data-i18n="post.wirth.excerpt">Un marqués poeta, un dibujante suizo y los libros de Éliphas Lévi: la historia, con fuentes, de los 350 juegos coloreados a mano en París en 1889, el primer tarot con letras hebreas en las cartas, y de cómo Wirth enseñó a escuchar las imágenes mudas.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-oswald-wirth.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.wirth.meta"><time datetime="2026-11-30">30 nov 2026</time> · Magia y esoterismo</p>
+              <h2 data-i18n="post.wirth.title">Oswald Wirth y los 22 arcanos de 1889: un tarot dibujado para iniciados</h2>
+              <p class="post-excerpt" data-i18n="post.wirth.excerpt">Un marqués poeta, un dibujante suizo y los libros de Éliphas Lévi: la historia, con fuentes, de los 350 juegos coloreados a mano en París en 1889, el primer tarot con letras hebreas en las cartas, y de cómo Wirth enseñó a escuchar las imágenes mudas.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-viaje-del-loco-arquetipos.html">
-            <p class="post-meta" data-i18n="post.loco.meta"><time datetime="2026-11-29">29 nov 2026</time> · Jung y los arquetipos</p>
-            <h2 data-i18n="post.loco.title">El viaje del Loco: veintiún puertas y un caminante sin número</h2>
-            <p class="post-excerpt" data-i18n="post.loco.excerpt">Un sermón del siglo XV que vio una escalera hacia el infierno, un conde que leyó las cartas al revés, Waite, la actriz Eden Gray y Sallie Nichols: la historia, en capas, de cómo los arcanos mayores se volvieron el viaje del Loco, con fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-viaje-del-loco.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.loco.meta"><time datetime="2026-11-29">29 nov 2026</time> · Jung y los arquetipos</p>
+              <h2 data-i18n="post.loco.title">El viaje del Loco: veintiún puertas y un caminante sin número</h2>
+              <p class="post-excerpt" data-i18n="post.loco.excerpt">Un sermón del siglo XV que vio una escalera hacia el infierno, un conde que leyó las cartas al revés, Waite, la actriz Eden Gray y Sallie Nichols: la historia, en capas, de cómo los arcanos mayores se volvieron el viaje del Loco, con fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarot-de-thoth-frieda-harris-crowley.html">
-            <p class="post-meta" data-i18n="post.thoth.meta"><time datetime="2026-11-28">28 nov 2026</time> · Arte y tarot</p>
-            <h2 data-i18n="post.thoth.title">El Tarot de Thoth: Frieda Harris, Crowley y un Mercurio que no se quedaba quieto</h2>
-            <p class="post-excerpt" data-i18n="post.thoth.excerpt">Una pintora de casi sesenta años, siete versiones del Mago, geometría proyectiva y exposiciones en plena guerra: el Tarot de Thoth contado desde el taller de Frieda Harris, hasta sus pinturas en el Warburg y en Venecia, con fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-de-thoth-frieda-harris.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.thoth.meta"><time datetime="2026-11-28">28 nov 2026</time> · Arte y tarot</p>
+              <h2 data-i18n="post.thoth.title">El Tarot de Thoth: Frieda Harris, Crowley y un Mercurio que no se quedaba quieto</h2>
+              <p class="post-excerpt" data-i18n="post.thoth.excerpt">Una pintora de casi sesenta años, siete versiones del Mago, geometría proyectiva y exposiciones en plena guerra: el Tarot de Thoth contado desde el taller de Frieda Harris, hasta sus pinturas en el Warburg y en Venecia, con fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/tarot-de-marsella-madera-color-y-nombre.html">
-            <p class="post-meta" data-i18n="post.marsella.meta"><time datetime="2026-11-27">27 nov 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.marsella.title">El Tarot de Marsella: madera tallada, color al esténcil y un nombre que llegó después</h2>
-            <p class="post-excerpt" data-i18n="post.marsella.excerpt">Un carro firmado en París hacia 1659, un mazo marsellés de 1639 que reapareció en 2023, cartas «hechas para el extranjero» y planchas de peral de 1760: la historia material del Tarot de Marsella, hasta la baraja surrealista de 1941, con fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-de-marsella-noblet.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.marsella.meta"><time datetime="2026-11-27">27 nov 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.marsella.title">El Tarot de Marsella: madera tallada, color al esténcil y un nombre que llegó después</h2>
+              <p class="post-excerpt" data-i18n="post.marsella.excerpt">Un carro firmado en París hacia 1659, un mazo marsellés de 1639 que reapareció en 2023, cartas «hechas para el extranjero» y planchas de peral de 1760: la historia material del Tarot de Marsella, hasta la baraja surrealista de 1941, con fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-tarot-como-espejo-introspeccion.html">
-            <p class="post-meta" data-i18n="post.espejo.meta"><time datetime="2026-11-26">26 nov 2026</time> · Tarot e introspección</p>
-            <h2 data-i18n="post.espejo.title">El tarot como espejo: cuando una imagen nos invita a contar nuestra propia historia</h2>
-            <p class="post-excerpt" data-i18n="post.espejo.excerpt">Un niño frente a un violín en unas láminas de Harvard, la respuesta de Yehudi Menuhin y el cuaderno de Mary K. Greer: el tarot como lectura simbólica para mirarse por dentro, con un ejercicio y fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-espejo-introspeccion.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.espejo.meta"><time datetime="2026-11-26">26 nov 2026</time> · Tarot e introspección</p>
+              <h2 data-i18n="post.espejo.title">El tarot como espejo: cuando una imagen nos invita a contar nuestra propia historia</h2>
+              <p class="post-excerpt" data-i18n="post.espejo.excerpt">Un niño frente a un violín en unas láminas de Harvard, la respuesta de Yehudi Menuhin y el cuaderno de Mary K. Greer: el tarot como lectura simbólica para mirarse por dentro, con un ejercicio y fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/golden-dawn-tarot-laboratorio-de-simbolos.html">
-            <p class="post-meta" data-i18n="post.golden.meta"><time datetime="2026-11-25">25 nov 2026</time> · Magia y esoterismo</p>
-            <h2 data-i18n="post.golden.title">La Golden Dawn y el tarot: un laboratorio de símbolos en el Londres de 1888</h2>
-            <p class="post-excerpt" data-i18n="post.golden.excerpt">Letras hebreas, astros y caminos del Árbol de la Vida: cómo una sociedad secreta del Londres victoriano dio a cada carta un nombre ceremonial y dejó su huella en los mazos de Waite-Smith y Thoth, con fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-golden-dawn-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.golden.meta"><time datetime="2026-11-25">25 nov 2026</time> · Magia y esoterismo</p>
+              <h2 data-i18n="post.golden.title">La Golden Dawn y el tarot: un laboratorio de símbolos en el Londres de 1888</h2>
+              <p class="post-excerpt" data-i18n="post.golden.excerpt">Letras hebreas, astros y caminos del Árbol de la Vida: cómo una sociedad secreta del Londres victoriano dio a cada carta un nombre ceremonial y dejó su huella en los mazos de Waite-Smith y Thoth, con fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/pamela-colman-smith-tarot-rider-waite-smith.html">
-            <p class="post-meta" data-i18n="post.pamela.meta"><time datetime="2026-11-24">24 nov 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.pamela.title">Pamela Colman Smith: la artista que convirtió el tarot en escenas</h2>
-            <p class="post-excerpt" data-i18n="post.pamela.excerpt">Teatro, música pintada y la Golden Dawn: la historia de la artista que dibujó en 1909 las 78 cartas del tarot Rider-Waite-Smith y dio escenas a los arcanos menores, con sus propias palabras y fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-pamela-colman-smith.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.pamela.meta"><time datetime="2026-11-24">24 nov 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.pamela.title">Pamela Colman Smith: la artista que convirtió el tarot en escenas</h2>
+              <p class="post-excerpt" data-i18n="post.pamela.excerpt">Teatro, música pintada y la Golden Dawn: la historia de la artista que dibujó en 1909 las 78 cartas del tarot Rider-Waite-Smith y dio escenas a los arcanos menores, con sus propias palabras y fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-castillo-de-los-destinos-cruzados-calvino-tarot.html">
-            <p class="post-meta" data-i18n="post.calvino.meta"><time datetime="2026-11-23">23 nov 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.calvino.title">El castillo de los destinos cruzados: Italo Calvino y las cartas que cuentan</h2>
-            <p class="post-excerpt" data-i18n="post.calvino.excerpt">Unos viajeros sin voz se cuentan sus vidas con un mazo de tarot. Cómo Italo Calvino hizo de las cartas Visconti y de Marsella un crucigrama de figuras, con sus propias palabras y fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-calvino-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.calvino.meta"><time datetime="2026-11-23">23 nov 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.calvino.title">El castillo de los destinos cruzados: Italo Calvino y las cartas que cuentan</h2>
+              <p class="post-excerpt" data-i18n="post.calvino.excerpt">Unos viajeros sin voz se cuentan sus vidas con un mazo de tarot. Cómo Italo Calvino hizo de las cartas Visconti y de Marsella un crucigrama de figuras, con sus propias palabras y fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-mito-del-tarot-egipcio-court-de-gebelin-etteilla.html">
-            <p class="post-meta" data-i18n="post.egipcio.meta"><time datetime="2026-11-22">22 nov 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.egipcio.title">El mito del tarot egipcio: Court de Gébelin, Etteilla y el «Libro de Thot»</h2>
-            <p class="post-excerpt" data-i18n="post.egipcio.excerpt">En 1781, Court de Gébelin vio en el tarot un libro egipcio en un cuarto de hora, y Etteilla lo convirtió en el «Libro de Thot». La historia de esa visión, con sus textos y lo que dicen los documentos.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-egipcio.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.egipcio.meta"><time datetime="2026-11-22">22 nov 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.egipcio.title">El mito del tarot egipcio: Court de Gébelin, Etteilla y el «Libro de Thot»</h2>
+              <p class="post-excerpt" data-i18n="post.egipcio.excerpt">En 1781, Court de Gébelin vio en el tarot un libro egipcio en un cuarto de hora, y Etteilla lo convirtió en el «Libro de Thot». La historia de esa visión, con sus textos y lo que dicen los documentos.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-jardin-del-tarot-de-niki-de-saint-phalle.html">
-            <p class="post-meta" data-i18n="post.jardin.meta"><time datetime="2026-11-21">21 nov 2026</time> · Arte y cultura</p>
-            <h2 data-i18n="post.jardin.title">El Jardín del Tarot de Niki de Saint Phalle: 22 arcanos para caminar</h2>
-            <p class="post-excerpt" data-i18n="post.jardin.excerpt">En la Toscana, Niki de Saint Phalle convirtió los 22 arcanos mayores en esculturas de espejo y cerámica, y vivió dentro de La Emperatriz. Su historia, con fuentes.</p>
+            <img class="post-thumb" src="assets/og/og-jardin-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.jardin.meta"><time datetime="2026-11-21">21 nov 2026</time> · Arte y cultura</p>
+              <h2 data-i18n="post.jardin.title">El Jardín del Tarot de Niki de Saint Phalle: 22 arcanos para caminar</h2>
+              <p class="post-excerpt" data-i18n="post.jardin.excerpt">En la Toscana, Niki de Saint Phalle convirtió los 22 arcanos mayores en esculturas de espejo y cerámica, y vivió dentro de La Emperatriz. Su historia, con fuentes.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/jung-y-el-tarot-lo-que-dijo.html">
-            <p class="post-meta" data-i18n="post.jung.meta"><time datetime="2026-11-20">20 nov 2026</time> · Jung y los arquetipos</p>
-            <h2 data-i18n="post.jung.title">Jung y el tarot: lo que de verdad dijo sobre las cartas</h2>
-            <p class="post-excerpt" data-i18n="post.jung.excerpt">Jung nunca escribió un libro sobre el tarot, pero lo llamó «símbolos con los que se juega». Sus palabras, con fecha y fuente, y lo que nos dicen hoy.</p>
+            <img class="post-thumb" src="assets/og/og-jung-tarot.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.jung.meta"><time datetime="2026-11-20">20 nov 2026</time> · Jung y los arquetipos</p>
+              <h2 data-i18n="post.jung.title">Jung y el tarot: lo que de verdad dijo sobre las cartas</h2>
+              <p class="post-excerpt" data-i18n="post.jung.excerpt">Jung nunca escribió un libro sobre el tarot, pero lo llamó «símbolos con los que se juega». Sus palabras, con fecha y fuente, y lo que nos dicen hoy.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <li class="post-card">
           <a href="blog/el-tarot-no-nacio-para-adivinar.html">
-            <p class="post-meta" data-i18n="post.tarot.meta"><time datetime="2026-11-17">17 nov 2026</time> · Historia del tarot</p>
-            <h2 data-i18n="post.tarot.title">El tarot no nació para adivinar: era un juego de cartas de la nobleza italiana</h2>
-            <p class="post-excerpt" data-i18n="post.tarot.excerpt">Los mazos más antiguos se pintaron a mano para las cortes del norte de Italia en el siglo XV. Su uso adivinatorio llegó más de tres siglos después.</p>
+            <img class="post-thumb" src="assets/og/og-tarot-origen.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+            <div class="post-card-body">
+              <p class="post-meta" data-i18n="post.tarot.meta"><time datetime="2026-11-17">17 nov 2026</time> · Historia del tarot</p>
+              <h2 data-i18n="post.tarot.title">El tarot no nació para adivinar: era un juego de cartas de la nobleza italiana</h2>
+              <p class="post-excerpt" data-i18n="post.tarot.excerpt">Los mazos más antiguos se pintaron a mano para las cortes del norte de Italia en el siglo XV. Su uso adivinatorio llegó más de tres siglos después.</p>
+              <p class="post-author">Tania Alemán Esquivel</p>
+            </div>
           </a>
         </li>
         <!-- POSTS:END -->

@@ -42,12 +42,22 @@ Cada tarjeta nueva entre `<!-- POSTS:START -->` y `<!-- POSTS:END -->` usa clave
 ```html
 <li class="post-card">
   <a href="blog/<slug>.html">
-    <p class="post-meta" data-i18n="post.<id>.meta"><time datetime="AAAA-MM-DD">17 nov 2026</time> · Historia del tarot</p>
-    <h2 data-i18n="post.<id>.title">Título en español</h2>
-    <p class="post-excerpt" data-i18n="post.<id>.excerpt">Resumen en español</p>
+    <img class="post-thumb" src="assets/og/og-<slug>.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+    <div class="post-card-body">
+      <p class="post-meta" data-i18n="post.<id>.meta"><time datetime="AAAA-MM-DD">17 nov 2026</time> · Historia del tarot</p>
+      <h2 data-i18n="post.<id>.title">Título en español</h2>
+      <p class="post-excerpt" data-i18n="post.<id>.excerpt">Resumen en español</p>
+      <p class="post-author">Tania Alemán Esquivel</p>
+    </div>
   </a>
 </li>
 ```
+
+La cuadrícula del índice es simétrica: 3 columnas en escritorio, 2 en tableta y 1 en móvil. Toda la tarjeta, incluida la imagen, va dentro de un solo enlace a la entrada.
+
+- **Imagen:** usa la imagen horizontal aprobada de esa misma entrada. Puedes usar su imagen de `assets/og/` (1200 × 630 px) o una versión horizontal `.webp` de la ilustración, ajustando `width` y `height` a sus dimensiones reales. No uses el logotipo genérico en lugar de la imagen de la entrada. Conserva `loading="lazy"` y `alt=""`: la imagen es decorativa dentro del enlace y el título traducido identifica la entrada.
+- **Autoría:** conserva `Tania Alemán Esquivel` en ES, EN y FR, sin añadir otros nombres.
+- Usa un extracto breve en los tres idiomas. Traduce solo la fecha y categoría, el título y el extracto; no pongas `data-i18n` en el enlace ni en `.post-card-body`, porque eso borraría la imagen o la autoría al cambiar de idioma.
 
 Agrega las tres claves (`post.<id>.meta`, `.title`, `.excerpt`) en los tres bloques `es`, `en` y `fr` del objeto `STRINGS` de `blog.html`, junto a `"blog.empty"`. Si se enlaza la entrada desde el inicio (`index.html`), su texto también va en los tres idiomas.
 
@@ -146,7 +156,7 @@ Cada entrada lleva **una ilustración original de Gitania** en vertical 3:4 (for
 ## Lista de revisión antes de subir
 
 1. `python3 -m http.server 8000` y abre la entrada. Cambia ES → EN → FR con los botones: solo debe verse un `<article>`, y deben cambiar el título de la pestaña, el H1 y el menú.
-2. Revisa el índice `blog.html` en los tres idiomas.
+2. Revisa el índice `blog.html` en los tres idiomas, en escritorio y en móvil. La tarjeta nueva debe mostrar la imagen horizontal de su entrada, la fecha, el título, un extracto breve y «Tania Alemán Esquivel», y toda la tarjeta debe enlazar a la entrada.
 3. `grep -i "in spanish\|en espagnol\|solo en español"` no debe encontrar nada. Revisa también que no quede ninguna raya larga (U+2014) ni sus entidades. Tampoco `grep -i "wikip\|wikim\|wikisource\|wikidata"`.
 4. Revisa en móvil (390 px) y escritorio (1440 px).
 5. Agrega la URL a `sitemap.xml` y sube con la cuenta de Gitania (`gitaniatarot-creator`).
